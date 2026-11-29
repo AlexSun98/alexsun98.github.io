@@ -38,5 +38,6 @@
   .term-row { grid-template-columns: auto 1fr; gap: 8px; font-size: 12px; }
   .term-row .date, .term-row .tags, .term-row .rt { display: none; }
   .now-stack, .featured-grid { grid-template-columns: 1fr; }
+  .now-snapshot-item { flex-direction: column; gap: 6px; }
 }
 

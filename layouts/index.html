@@ -130,7 +130,7 @@
         {{ range .Site.Params.now }}
         <div class="now-item">
           <div class="label">{{ .label }}</div>
-          <div class="text">{{ .text }}</div>
+          <div class="text">{{ .text }}{{ with .points }}<ul class="now-points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}</div>
         </div>
         {{ end }}
       </div>
