@@ -125,18 +125,50 @@ title = "Alex's Blog"
 
   # "What I'm up to" card on the homepage and the /now page.
   # Side-of-desk stuff, not day-job work. Keep each text to one line.
+  # When one line is not enough, keep text as a short headline and put the
+  # detail in points, which render as a bullet list under it.
+  # When the focus shifts, copy these blocks into a new [[params.nowHistory]]
+  # entry at the top of the history list below, then edit them here and bump
+  # lastmod in content/now.md.
   [[params.now]]
     label = "Building"
-    text = "Make the Impossible Boring: A Knowledge Engineering Framework for Coding Agents"
+    text = "Make the Impossible Boring: the systems around AI models"
+    points = [
+      "Mirana, my personal agent",
+      "Mustr, an AI native builder's cockpit for running an agentic software factory",
+    ]
   [[params.now]]
     label = "Writing"
-    text = "Beyond the Chatbox: Moving from Copilot to Self-Evolving Coding Agents Part 1: The Bottlenecks, the Paradigm Shift, and the X-Stage Roadmap (Since Feb 2026)"
+    text = "Lessons and gotchas from an agentic front end workflow"
+    points = [
+      "PRDs, mockups and design QA shift left, while Figma and pixel level alignment shift right",
+      "A few fixes and tools for the PRD and mockup work that charges an attention tax",
+      "Where we get e2e testing wrong, its trade offs, and why it is so slow",
+    ]
   [[params.now]]
     label = "Reading"
-    text = "Self-Evolving Coding Agents"
+    text = "Agentic QA, verification engineering and dark factories"
   [[params.now]]
     label = "Playing"
-    text = "Claude Code plus bot automation workflows"
+    text = "Starship, and rounding up the farm animals in Mustr, my name for its role based SOPs"
+
+  # Past versions of the cards above, newest first, shown at the foot of the
+  # /now page. "from" and "to" are the dates the snapshot was current.
+  [[params.nowHistory]]
+    from = "2026-07-24"
+    to = "2026-11-29"
+    [[params.nowHistory.items]]
+      label = "Building"
+      text = "Make the Impossible Boring: A Knowledge Engineering Framework for Coding Agents"
+    [[params.nowHistory.items]]
+      label = "Writing"
+      text = "Beyond the Chatbox: Moving from Copilot to Self-Evolving Coding Agents Part 1: The Bottlenecks, the Paradigm Shift, and the X-Stage Roadmap (Since Feb 2026)"
+    [[params.nowHistory.items]]
+      label = "Reading"
+      text = "Self-Evolving Coding Agents"
+    [[params.nowHistory.items]]
+      label = "Playing"
+      text = "Claude Code plus bot automation workflows"
 
   # Navigation links across the top.
   [[params.nav]]

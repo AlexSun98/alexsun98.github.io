@@ -47,6 +47,50 @@
 }
 .now-entry .text { flex: 1; font-size: 17px; line-height: 1.5; }
 
+/* Detail bullets under a card's headline, on the homepage card, the /now
+   entries and the history. They inherit the size and colour of the text. */
+.now-points { margin: 6px 0 0; padding-left: 18px; }
+.now-points li { margin-top: 3px; }
+.now-points li::marker { color: var(--ink-soft); }
+
+/* Past snapshots of the cards, quieter than the current ones. */
+.now-history { margin-top: 48px; }
+.now-history h2 { font-size: 40px; margin: 0; line-height: 1.1; }
+.now-history-lede { color: var(--ink-soft); font-size: 15px; margin: 8px 0 18px; }
+.now-snapshot {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+.now-snapshot summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.now-snapshot[open] summary { border-bottom: 2px dashed var(--line); }
+.now-snapshot-items {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.now-snapshot-item { display: flex; gap: 16px; align-items: flex-start; }
+.now-snapshot-item .label {
+  min-width: 90px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+}
+.now-snapshot-item .text { flex: 1; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+
 .now-footnote {
   margin-top: 40px;
   padding: 24px;

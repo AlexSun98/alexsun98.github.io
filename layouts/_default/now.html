@@ -8,13 +8,33 @@
     {{ range .Site.Params.now }}
     <div class="now-entry">
       <div class="label">{{ .label }}</div>
-      <div class="text">{{ .text }}</div>
+      <div class="text">{{ .text }}{{ with .points }}<ul class="now-points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}</div>
     </div>
     {{ end }}
   </div>
   <div class="md" style="margin-top:30px">
     {{ .Content }}
   </div>
+  {{ with .Site.Params.nowHistory }}
+  <section class="now-history">
+    <div class="mono" style="font-size:13px;color:var(--coral);margin-bottom:8px">~/now $ git log status.yml</div>
+    <h2 class="display">History</h2>
+    <p class="now-history-lede">What used to sit at the top of this page, newest first.</p>
+    {{ range $i, $s := . }}
+    <details class="now-snapshot"{{ if eq $i 0 }} open{{ end }}>
+      <summary class="mono">{{ $s.from }} to {{ $s.to }}</summary>
+      <div class="now-snapshot-items">
+        {{ range $s.items }}
+        <div class="now-snapshot-item">
+          <div class="label">{{ .label }}</div>
+          <div class="text">{{ .text }}{{ with .points }}<ul class="now-points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}</div>
+        </div>
+        {{ end }}
+      </div>
+    </details>
+    {{ end }}
+  </section>
+  {{ end }}
   <div class="now-footnote">If you are also building agents, harnesses, or backend tooling, <a href="mailto:{{ .Site.Params.email }}">send me an email</a>. Happy to compare notes.</div>
 </div>
 {{ end }}
