@@ -199,6 +199,10 @@ title = "Alex's Blog"
     name = "Mirana"
     url = "/mirana/"
     color = "var(--mirana)"
+  [[params.nav]]
+    name = "Zoocraft"
+    url = "/zoocraft/"
+    color = "var(--lime)"
 
   # Comments at the foot of every post, run by giscus. Each post gets one
   # GitHub Discussion in `repo`, and readers sign in with their own GitHub

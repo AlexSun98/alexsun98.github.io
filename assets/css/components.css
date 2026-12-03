@@ -41,6 +41,7 @@
 .cta.paper { background: var(--paper); }
 .cta.mint { background: var(--mint); }
 .cta.mirana { background: var(--mirana); }
+.cta.lime { background: var(--lime); }
 
 /* ─── Squiggle + mascot helpers ─── */
 .squiggle { display: block; }

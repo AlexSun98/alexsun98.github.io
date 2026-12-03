@@ -29,6 +29,9 @@
   {{- with $chapters }}{{ $p = index . 0 }}{{ end -}}
 {{- end -}}
 {{- with $p.File }}{{ $custom = printf "partials/covers/%s.html" .BaseFileName }}{{ end -}}
+{{- /* A section page outside /series/ (the Zoocraft map) is a file named
+     _index, so it is looked up by its section name instead. */ -}}
+{{- if and (eq $p.Kind "section") (ne $p.Section "series") }}{{ $custom = printf "partials/covers/%s.html" $p.Section }}{{ end -}}
 {{- if eq $p.Section "series" }}{{ with $p.Parent }}{{ $q := printf "partials/covers/%s-%s.html" (path.Base .RelPermalink) $p.File.BaseFileName }}{{ if templates.Exists $q }}{{ $custom = $q }}{{ end }}{{ end }}{{ end -}}
 {{- if and $custom (templates.Exists $custom) -}}
 {{ partial (strings.TrimPrefix "partials/" $custom) (dict "page" $p "height" $h) }}

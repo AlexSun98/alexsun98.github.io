@@ -30,6 +30,7 @@
         <a class="cta lg" href="{{ "/posts/" | relURL }}">Read the latest posts →</a>
         <a class="cta lg paper" href="{{ "/about/" | relURL }}">About me</a>
         <a class="cta lg mirana" href="{{ "/mirana/" | relURL }}">Meet Mirana →</a>
+        <a class="cta lg lime" href="{{ "/zoocraft/" | relURL }}">Tour Zoocraft →</a>
         <svg width="60" height="10" viewBox="0 0 120 10" class="squiggle">
           <path d="M2 6q8-5 18 0T40 6 60 6 80 6t20 0 18 0" fill="none" stroke="#ef7065" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
@@ -61,8 +62,15 @@
     </div>
     <div class="featured-grid">
       {{ range first 2 . }}
-      <a class="featured-card" href="{{ .RelPermalink }}">
-        {{ partial "cover.html" (dict "page" . "height" 180) }}
+      {{- /* A series in planning has no page of its own, so its pin stands for
+             the page planningLink names (the Zoocraft map). The card takes its
+             link, cover, title and description from that page, so the card
+             and the page it opens cannot say different things. */ -}}
+      {{- $planning := and (eq .Kind "section") .Params.planning -}}
+      {{- $card := . -}}
+      {{- if $planning }}{{ with site.GetPage .Params.planningLink }}{{ $card = . }}{{ end }}{{ end -}}
+      <a class="featured-card" href="{{ $card.RelPermalink }}">
+        {{ partial "cover.html" (dict "page" $card "height" 180) }}
         <div class="body">
           <div class="meta">
             <span class="chip sm pinned">★ PINNED</span>
@@ -71,12 +79,16 @@
           {{- /* A pinned card has no subtitle line under the heading, so a
                  series needs its joined name here or the card shows half of
                  it. A post has no fullTitle and falls back to its title. */ -}}
-          <h3 class="display">{{ .Params.fullTitle | default .Title }}</h3>
-          <p class="desc">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 140 }}{{ end }}</p>
+          <h3 class="display">{{ $card.Params.fullTitle | default $card.Title }}</h3>
+          <p class="desc">{{ with $card.Description }}{{ . }}{{ else }}{{ $card.Summary | plainify | truncate 140 }}{{ end }}</p>
           <div class="foot">
             {{- /* A post is dated and has a reading time. A series has neither,
                    so it shows how far along it is instead. */ -}}
-            {{ if eq .Kind "section" }}
+            {{ if $planning }}
+            <span>map</span>
+            <span>·</span>
+            <span>chapters in planning</span>
+            {{ else if eq .Kind "section" }}
             {{ $ch := where .RegularPages "Params.hidden" "!=" true }}
             <span>series</span>
             <span>·</span>
@@ -86,7 +98,7 @@
             <span>·</span>
             <span>{{ .ReadingTime }} min read</span>
             {{ end }}
-            <span class="read">Read ↗</span>
+            <span class="read">{{ if $planning }}Open{{ else }}Read{{ end }} ↗</span>
           </div>
         </div>
       </a>

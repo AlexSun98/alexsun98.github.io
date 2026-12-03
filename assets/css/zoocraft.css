@@ -1,0 +1,119 @@
+/* The Zoocraft page: the map in a frame under the blog's header.
+   The map is an app that fills its window, so the frame is as wide as the
+   screen allows and as tall as the header and the title bar leave. Nothing
+   here styles the inside of the map. That is done in the map file itself. */
+
+/* The header reuses the about-hero rules from about.css, so the heading, the
+   boxed word, the intro and the buttons match the Mirana page without a
+   second set of sizes here. Two things differ: there is no "read this first"
+   box to line the card up with, so the card starts at the top, and the map
+   follows straight after, so the gap under the hero is smaller. */
+.about-hero.zoo-hero { margin-bottom: 28px; align-items: center; }
+/* Four classes on purpose. responsive.css loads after this file and resets
+   the Mirana card's top margin on a narrow screen with three. */
+.about-hero.mirana-hero.zoo-hero .terminal-card { margin-top: 0; }
+
+.zoo-page {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+.zoo-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zoo-frame {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 230px);
+  min-height: 620px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.zoo-frame iframe {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+}
+
+.zoo-fullbar button.cta { box-shadow: 2px 2px 0 var(--yellow); }
+
+/* Full screen: the frame covers the window, and a bar on top holds the way out. */
+.zoo-fullbar { display: none; }
+
+html.zoo-fullscreen { overflow: hidden; }
+
+html.zoo-fullscreen .zoo-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html.zoo-fullscreen .zoo-fullbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 13px;
+}
+
+/* Shown in place of the map on a narrow screen. It is the site's dashed
+   "read this first" box, at full width. */
+.zoo-narrow { display: none; }
+.zoo-narrow.disclosure { max-width: none; margin-top: 0; }
+
+.zoo-narrow p { margin: 0 0 14px; }
+
+/* Under the map. The rows are the now page's History rows, so now.css styles
+   them. Here: the width every other page uses (the 1400px page wrap less its
+   40px sides), and a wider label, because "Move the picture" is longer than
+   "Building". */
+.zoo-below {
+  max-width: 1320px;
+  margin: 64px auto 0;
+}
+.zoo-below section { margin-bottom: 0; }
+.zoo-below .now-history { margin-top: 0; }
+.zoo-around .now-snapshot { margin-bottom: 0; }
+.zoo-around .now-snapshot-item { align-items: center; }
+.zoo-around .now-snapshot-item .label { min-width: 150px; }
+
+@media (max-width: 900px) {
+  .zoo-frame { display: none; }
+  .zoo-narrow { display: block; }
+  /* The buttons in the hero act on the map, which is not shown here. The box
+     that takes the map's place has its own. */
+  .zoo-hero .zoo-links { display: none; }
+  .about-hero.zoo-hero { gap: 24px; }
+  .zoo-below { margin-top: 48px; }
+  .zoo-around .now-snapshot-item { align-items: flex-start; }
+  .zoo-around .now-snapshot-item .label { min-width: 0; }
+}
+
+/* "Read the series" while the series is in planning. Same size as the live
+   button, greyed, and it does not move on hover, so it does not read as a link. */
+.cta.is-disabled,
+.cta.is-disabled:hover {
+  background: var(--cream-warm);
+  color: var(--mute);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

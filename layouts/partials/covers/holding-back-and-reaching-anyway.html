@@ -1,0 +1,112 @@
+{{- $h := int (default 180 .height) -}}
+{{- /* A traditional Santa in the middle, waving. On his left a stack of chapter
+       books with a mug of cocoa on top, the reading that says hold back. On
+       his right the Zoocraft zoo turns up: a tortoise carrying a gift on its
+       shell, a meerkat in its own small Santa hat, and an owl.
+
+       Crop note. preserveAspectRatio is "slice", so the canvas is cropped to a
+       wide strip rather than fitted. The tightest crop shows y=44.4 to y=95.6.
+       Art stops at y=84 and the caption sits on y=92, because a caption at 92
+       and art at 88 overlap. See layouts/partials/cover.html. */ -}}
+<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:{{ $h }}px;display:block;background:var(--yellow-soft)">
+  <!-- the chapters. five books stacked, a number on each spine -->
+  <g stroke="#151415" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="26" y="77" width="54" height="5" rx="1" fill="var(--lavender)"/>
+    <rect x="30" y="72" width="47" height="5" rx="1" fill="var(--mint)"/>
+    <rect x="27" y="67" width="49" height="5" rx="1" fill="var(--peach)"/>
+    <rect x="32" y="62" width="44" height="5" rx="1" fill="var(--sky)"/>
+    <rect x="29" y="57" width="46" height="5" rx="1" fill="var(--coral)"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="3.4" font-weight="700" fill="#151415" text-anchor="middle">
+    <text x="53" y="80.7">ch 05</text>
+    <text x="53.5" y="75.7">ch 04</text>
+    <text x="51.5" y="70.7">ch 03</text>
+    <text x="54" y="65.7">ch 02</text>
+    <text x="52" y="60.7">ch 01</text>
+  </g>
+  <!-- cocoa on top of the stack, still warm -->
+  <g stroke="#151415" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M53 51H60V55.5A1.5 1.5 0 0 1 58.5 57H54.5A1.5 1.5 0 0 1 53 55.5Z" fill="#fdfcf5" stroke-width="1.5"/>
+    <path d="M60 52.3A2 2 0 0 1 60 56" fill="none" stroke-width="1.3"/>
+    <path d="M55 49.6Q56 48 55 46.6M58 49.6Q59 48 58 46.6" fill="none" stroke-width="1" opacity=".55"/>
+  </g>
+  <!-- santa. sleeves first, then the coat, trim, belt and buckle -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M105 66Q99 68 98 73" stroke="#151415" stroke-width="6.4"/>
+    <path d="M105 66Q99 68 98 73" stroke="var(--coral)" stroke-width="3.6"/>
+    <path d="M135 66Q141 63 143 58.5" stroke="#151415" stroke-width="6.4"/>
+    <path d="M135 66Q141 63 143 58.5" stroke="var(--coral)" stroke-width="3.6"/>
+  </g>
+  <circle cx="97.8" cy="74.6" r="2.6" fill="#151415"/>
+  <circle cx="143.6" cy="56.6" r="2.6" fill="#151415"/>
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round">
+    <path d="M100 82C100 68 107 62 120 62C133 62 140 68 140 82Z" fill="var(--coral)"/>
+    <rect x="118" y="63" width="4" height="17" fill="#fdfcf5" stroke-width="1.2"/>
+    <rect x="100.5" y="72" width="39" height="4" fill="#151415" stroke-width="1"/>
+    <rect x="116.5" y="71.2" width="7" height="5.6" rx=".8" fill="var(--yellow)" stroke-width="1.2"/>
+    <rect x="100" y="79" width="40" height="3.5" rx="1.75" fill="#fdfcf5"/>
+  </g>
+  <!-- santa's head. face, the big beard, moustache, rosy nose, hat -->
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round">
+    <circle cx="120" cy="55" r="6.5" fill="var(--peach)"/>
+    <path d="M110 55C109 63 113 69.5 120 69.5C127 69.5 131 63 130 55C127 58.5 113 58.5 110 55Z" fill="#fdfcf5"/>
+    <path d="M114.5 58.2C116.5 56.6 118.6 57 120 58.2C121.4 57 123.5 56.6 125.5 58.2C123.5 60 121.5 59.6 120 58.6C118.5 59.6 116.5 60 114.5 58.2Z" fill="#fdfcf5" stroke-width="1.2"/>
+    <circle cx="120" cy="56.4" r="1.4" fill="var(--coral)" stroke-width="1"/>
+    <path d="M111 50C111.5 46 115.5 44.8 121 44.8C127 44.8 131 46.6 133 49.6L129.5 50Z" fill="var(--coral)"/>
+    <rect x="109.5" y="48.6" width="21" height="4" rx="2" fill="#fdfcf5"/>
+    <circle cx="134" cy="50.2" r="2.5" fill="#fdfcf5"/>
+  </g>
+  <!-- smiling eyes and pink cheeks -->
+  <path d="M115.6 54.2Q116.9 53 118.2 54.2M121.8 54.2Q123.1 53 124.4 54.2" fill="none" stroke="#151415" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="114.4" cy="56.4" r="1.2" fill="var(--pink)"/>
+  <circle cx="125.6" cy="56.4" r="1.2" fill="var(--pink)"/>
+  <!-- the tortoise, slow but on its way, with the gift on its shell -->
+  <g stroke="#151415" stroke-linejoin="round">
+    <ellipse cx="155" cy="81.6" rx="2" ry="1.2" fill="var(--lime)" stroke-width="1.3"/>
+    <ellipse cx="171" cy="81.6" rx="2" ry="1.2" fill="var(--lime)" stroke-width="1.3"/>
+    <circle cx="148.5" cy="77" r="3" fill="var(--lime)" stroke-width="1.6"/>
+    <path d="M151 81C151 73 156 69.5 163 69.5C170 69.5 175 73 175 81Z" fill="var(--mint)" stroke-width="2"/>
+    <path d="M156.5 75.5L163 72.5L169.5 75.5M163 72.5V81M156.5 75.5V81M169.5 75.5V81" fill="none" stroke-width="1" opacity=".45"/>
+    <rect x="158.5" y="61.5" width="9" height="8" rx="1" fill="var(--coral)" stroke-width="1.6"/>
+    <path d="M163 61.5V69.5M158.5 65.5H167.5" stroke="#fdfcf5" stroke-width="1.6"/>
+    <path d="M163 61.5C160 58 158.5 60.5 163 61.5C167.5 60.5 166 58 163 61.5Z" fill="#fdfcf5" stroke-width="1.2"/>
+  </g>
+  <circle cx="147.4" cy="76.3" r=".75" fill="#151415"/>
+  <path d="M146.2 78.4Q147.2 79.2 148.2 78.4" fill="none" stroke="#151415" stroke-width=".8" stroke-linecap="round"/>
+  <!-- the meerkat, standing guard, dressed for the season -->
+  <g stroke="#151415" stroke-linejoin="round">
+    <path d="M189 80Q195 82 194 76" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="186" cy="72.5" rx="4.6" ry="9" fill="var(--peach)" stroke-width="2"/>
+    <ellipse cx="186" cy="74" rx="2.4" ry="5.5" fill="#fdfcf5" stroke="none"/>
+    <ellipse cx="183.5" cy="81.6" rx="2" ry="1" fill="var(--peach)" stroke-width="1.3"/>
+    <ellipse cx="188.5" cy="81.6" rx="2" ry="1" fill="var(--peach)" stroke-width="1.3"/>
+    <circle cx="184" cy="68" r="1.3" fill="var(--peach)" stroke-width="1"/>
+    <circle cx="188" cy="68" r="1.3" fill="var(--peach)" stroke-width="1"/>
+    <circle cx="186" cy="58.5" r="4.2" fill="var(--peach)" stroke-width="2"/>
+    <ellipse cx="182.6" cy="59.6" rx="2.2" ry="1.6" fill="var(--peach)" stroke-width="1.4"/>
+    <path d="M182.5 55.2L187 49.5L190.2 55Z" fill="var(--coral)" stroke-width="1.4"/>
+    <rect x="182" y="54.4" width="8.6" height="1.8" rx=".9" fill="#fdfcf5" stroke-width="1"/>
+    <circle cx="187" cy="49.2" r="1.1" fill="#fdfcf5" stroke-width="1"/>
+  </g>
+  <circle cx="180.6" cy="59.4" r=".8" fill="#151415"/>
+  <ellipse cx="185" cy="57.9" rx="1.3" ry="1" fill="#151415"/>
+  <circle cx="188.8" cy="57" r="1" fill="#151415"/>
+  <!-- the owl, wide awake, watching santa -->
+  <g stroke="#151415" stroke-linejoin="round">
+    <path d="M200 69L200.8 64.6L203.6 67.6ZM212 69L211.2 64.6L208.4 67.6Z" fill="var(--lavender)" stroke-width="1.6"/>
+    <ellipse cx="206" cy="74.5" rx="7" ry="7.5" fill="var(--lavender)" stroke-width="2"/>
+    <ellipse cx="206" cy="77.6" rx="4" ry="3.8" fill="#fdfcf5" stroke="none"/>
+    <circle cx="203.4" cy="71.5" r="2.5" fill="#fdfcf5" stroke-width="1.3"/>
+    <circle cx="208.6" cy="71.5" r="2.5" fill="#fdfcf5" stroke-width="1.3"/>
+    <path d="M205 73.6H207L206 75.4Z" fill="var(--yellow)" stroke-width="1"/>
+  </g>
+  <circle cx="202.8" cy="71.7" r="1.1" fill="#151415"/>
+  <circle cx="208" cy="71.7" r="1.1" fill="#151415"/>
+  <!-- a little sparkle on each side -->
+  <g fill="var(--yellow)" stroke="#151415" stroke-width="1" stroke-linejoin="round">
+    <path d="M90 48.5L90.9 51.1L93.5 52L90.9 52.9L90 55.5L89.1 52.9L86.5 52L89.1 51.1Z"/>
+    <path d="M172 55L172.7 57L174.7 57.7L172.7 58.4L172 60.4L171.3 58.4L169.3 57.7L171.3 57Z"/>
+  </g>
+  <!-- caption. names the idea, never the title -->
+  <text x="10" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#151415" opacity=".6">ho ho hold back, then build the zoo</text>
+</svg>
