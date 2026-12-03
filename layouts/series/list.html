@@ -30,7 +30,11 @@
     {{- $pct := 0 -}}
     {{- if $chapters }}{{ $pct = div (mul (len $chapters) 100) (int (default (len $chapters) .Params.plannedChapters)) }}{{ end -}}
     {{- if gt $pct 100 }}{{ $pct = 100 }}{{ end -}}
-    <div class="shelf-item" style="--accent:{{ .Params.accent | default "var(--aqua)" | safeCSS }}">
+    {{- /* A series in planning is a closed book. Its pages are not built, so
+           the card has no link, and a placeholder holds the jump row's line so
+           the card stays the same height as the others. */ -}}
+    {{- $planning := .Params.planning -}}
+    <div class="shelf-item{{ if $planning }} is-planning{{ end }}" style="--accent:{{ .Params.accent | default "var(--aqua)" | safeCSS }}">
       {{- /* The spine is not its own link. The title's anchor is stretched over
              the whole card below, so a click anywhere on it opens the series, the
              same way a chapter row works. Nesting anchors would be invalid, so
@@ -43,7 +47,7 @@
         {{- /* The shelf takes the short name and the subtitle under it. The full
                name is the two of them joined, so printing it here and then the
                subtitle again would say the same words twice. */ -}}
-        <h2><a class="stretch" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <h2>{{ if $planning }}{{ .Title }}{{ else }}<a class="stretch" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</h2>
         {{ with .Params.subtitle }}<div class="shelf-sub">{{ . }}</div>{{ end }}
         {{ with .Description }}<p>{{ . }}</p>{{ end }}
         <div class="shelf-meta">
@@ -69,6 +73,8 @@
           {{ end }}
           <a href="{{ .RelPermalink }}">all {{ len $chapters }} &rarr;</a>
         </div>
+        {{ else if $planning }}
+        <div class="shelf-jump"><span class="closed">not open yet</span></div>
         {{ end }}
       </div>
     </div>

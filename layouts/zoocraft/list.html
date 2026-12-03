@@ -1,0 +1,114 @@
+{{ define "main" }}
+{{- /* The Zoocraft page. The map is its own self contained HTML file in
+       static/zoocraft/map.html, so it is shown here in a frame, under the
+       blog's header, instead of being rebuilt as a Hugo page. The frame takes
+       the height the header and the title bar leave, because the map is an
+       app that fills its window.
+
+       The map needs a wide screen. Under 900px the frame is hidden and a card
+       points to the series instead.
+
+       Full screen does not open a new tab. It stretches the frame over the
+       whole window and shows a bar with an exit button, so the map keeps the
+       view the reader was on and there is always a way back. It is not the
+       browser's own full screen, because there the Esc key leaves full screen,
+       and in the map Esc means "up one level". */ -}}
+{{- /* The map is one large static file. A short hash of it goes on the end of
+       its address, so a browser that kept an older copy asks for the new one
+       after every change to the map. */ -}}
+{{- $v := substr (md5 (readFile "static/zoocraft/map.html")) 0 8 -}}
+{{- $map := printf "%s?v=%s" ("/zoocraft/map.html" | relURL) $v -}}
+{{- /* While the series is in planning its pages are not built, so the button
+       to it is greyed out instead of pointing at a page that is not there. */ -}}
+{{- $planning := (site.GetPage "/series/zoocraft").Params.planning -}}
+{{- /* The header is the same hero the Mirana and about pages use: the coral
+       prompt line, the 84px heading with one boxed word, the intro at 20px,
+       the buttons under it, and a terminal card on the right. It sits in the
+       normal page wrap. Only the map below it runs wider. */ -}}
+<div class="page-wrap zoo-head">
+  <div class="mono" style="font-size:13px;color:var(--coral);margin-bottom:12px">~/zoocraft $ open map</div>
+
+  <div class="about-hero mirana-hero zoo-hero">
+    <div>
+      <h1 class="display">{{ .Title }} <span class="hl" style="background:var(--lime)">map</span>.</h1>
+      <p>{{ .Params.intro }}</p>
+      <div class="links zoo-links">
+        {{ if $planning }}<span class="cta is-disabled" aria-disabled="true" title="The series is still in planning">Read the series</span>{{ else }}<a class="cta" href="{{ "/series/zoocraft/" | relURL }}">Read the series →</a>{{ end }}
+        <button class="cta mint" type="button" id="zoo-full" aria-controls="zoo-frame">Full screen ⤢</button>
+      </div>
+    </div>
+    {{ with .Params.status }}
+    <div class="hero-right">
+      {{ partial "terminal-card.html" (dict "who" "zoocraft" "file" "factory.yml" "entries" .) }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+
+<div class="zoo-page">
+  <div class="zoo-frame" id="zoo-frame">
+    <div class="zoo-fullbar">
+      <span class="mono">~/zoocraft $ map</span>
+      <button class="cta sm" type="button" id="zoo-exit">Exit full screen ✕</button>
+    </div>
+    <iframe src="{{ $map }}" title="The Zoocraft map" id="zoo-map"></iframe>
+  </div>
+
+  <div class="zoo-narrow disclosure">
+    <div class="label">Wide screen needed</div>
+    <p>{{ .Params.narrow }}</p>
+    <div class="zoo-links">
+      {{ if $planning }}<span class="cta is-disabled" aria-disabled="true" title="The series is still in planning">Read the series</span>{{ else }}<a class="cta" href="{{ "/series/zoocraft/" | relURL }}">Read the series →</a>{{ end }}
+      <a class="cta mint" href="{{ $map }}">Open the map anyway ↗</a>
+    </div>
+  </div>
+
+  {{- /* Under the map the page uses the parts of the now page's History
+         section: the coral prompt line, a plain heading, one line of lede, and
+         a single paper card with a bordered label and a line of text per row.
+         It sits at the width of the other pages, not at the map's width. */ -}}
+  <div class="zoo-below">
+    {{ with .Params.tips }}
+    <section class="now-history zoo-around">
+      <div class="mono" style="font-size:13px;color:var(--coral);margin-bottom:8px">~/zoocraft $ man map</div>
+      <h2 class="display">Getting around</h2>
+      {{ with $.Params.tipsLead }}<p class="now-history-lede">{{ . }}</p>{{ end }}
+      <div class="now-snapshot">
+        <div class="now-snapshot-items">
+          {{ range . }}
+          <div class="now-snapshot-item">
+            <div class="label">{{ .key }}</div>
+            <div class="text">{{ .value }}</div>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+    {{ end }}
+
+    {{ with .Content }}<div class="md">{{ . }}</div>{{ end }}
+
+    {{ with .Params.footnote }}<div class="now-footnote">{{ . }}</div>{{ end }}
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var enter = document.getElementById('zoo-full');
+    var exit = document.getElementById('zoo-exit');
+    var map = document.getElementById('zoo-map');
+    function set(on) {
+      root.classList.toggle('zoo-fullscreen', on);
+      enter.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { map.focus(); } else { enter.focus(); }
+    }
+    enter.addEventListener('click', function () { set(true); });
+    exit.addEventListener('click', function () { set(false); });
+    /* Esc leaves full screen only while the keys are on the blog's own bar.
+       Inside the map the key belongs to the map. */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.classList.contains('zoo-fullscreen')) { set(false); }
+    });
+  })();
+</script>
+{{ end }}
