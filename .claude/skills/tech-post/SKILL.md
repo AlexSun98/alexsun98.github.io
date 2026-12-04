@@ -1,0 +1,132 @@
+---
+name: tech-post
+description: The template and reading rules for a technical blog post about a tool, a library or an architecture. Starts from the reader's pain and is written for a tired reader. The write-post skill calls this when the post is a technical explainer, a "101", a tool review or an architecture write up. Can also be used alone for a quick draft.
+---
+
+# Write a technical post
+
+A technical post has one job. A tired engineer opens it at 4pm, and ten minutes
+later knows what problem the thing solves, whether it is their problem, and what
+to do next.
+
+Everything here serves that. The template is in `template.md`. Read it before
+you write anything.
+
+## The order of work
+
+1. **Find the pain first.** Before any outline, answer the five questions in
+   "The pain sheet" below. If the sources cannot answer them, the post is not
+   ready and no amount of architecture detail will save it.
+2. **Check the facts at the source.** Read the project's own README and docs.
+   A model answer, a chat summary or a news article is a lead, not a fact.
+   Every command, flag, name and number in the post comes from a page you
+   opened. Keep a plain list of those pages for the References section.
+3. **Draft into the template.** Write to `drafts/<slug>/04-draft.md`. Fill every
+   section. If a section has nothing true to say, cut the section. Do not pad.
+4. **Run the review list** at the end of this file, on your own draft, and fix
+   what it finds.
+5. **Hand back to write-post** for the question batch, the checks and
+   publishing. Give the date a time and an offset, for example `2026-12-04T09:00:00+11:00`. A bare
+   date is midnight UTC, and Hugo skips a post dated in the future.
+
+## The pain sheet
+
+Write the answers into `drafts/<slug>/02-outline.md`.
+
+- **Who hurts?** One role, doing one task. "A developer running five coding
+  agents", not "teams".
+- **When does it hurt?** The moment. What is on the screen when it goes wrong.
+- **What does it cost?** Time, money, a lost afternoon, a bad review. One real
+  number or one real consequence.
+- **What do people do today?** The workaround everyone already uses.
+- **Why is that not enough?** The exact point where the workaround fails.
+
+The opening paragraph and the section called "The problem" are written from
+this sheet and from nothing else. The tool does not appear until the pain is on
+the page.
+
+## Rules for a tired reader
+
+These decide the shape of every sentence. They set the reading level. They are
+never printed in the post, and the post never says who it is for.
+
+- **The answer is in the first hundred words.** A reader who stops there still
+  leaves with what the thing does and who needs it.
+- **Each section opens with its conclusion.** Evidence comes after. Nobody
+  should have to read to the end of a section to learn its point.
+- **Headings say the point.** "It stops when the core stops" beats
+  "Limitations". A reader who only reads the headings should get the argument.
+- **One idea per paragraph, four sentences at most.**
+- **One table or one figure per section, not both.** A table has five rows and
+  four columns at most. A bigger table is two tables or a paragraph.
+- **Every new term gets one plain line the first time.** Daemon, PTY, escape
+  sequence. Assume the reader knows a terminal and nothing else.
+- **No forward references.** Do not write "more on this later". Say it now or
+  say it there.
+- **Numbers over adjectives.** "Starts in two seconds" or nothing. Never
+  "fast".
+- **Each mechanism is tied to a pain.** If a feature removes no pain from the
+  pain sheet, it does not go in the post.
+- **Length.** 1,000 to 1,500 words. Past that, cut the weakest section.
+
+## Voice
+
+`.claude/skills/write-post/voice.md` still holds the voice rules and the banned
+word list, and they apply here. The short form:
+
+- Short declarative sentences in plain words. Australian spelling.
+- No em dash and no section sign. In post body text, no colons and no hyphens
+  either, outside code, links and proper names.
+- No "not X but Y" turns, no three part lists built to sound complete, no
+  closing line that restates the headings.
+- First person only for things Alex did. If he has not run the tool, the post
+  says so once, plainly, and reports what the docs say. Never invent a test, a
+  result or an opinion for him.
+- Credit other people's findings by name in the sentence that uses them.
+
+The repo's `humanizer` skill is a good last pass when a draft still sounds
+machine made.
+
+## Review list
+
+Run this on the finished draft. Fix, then run it again once.
+
+Pain:
+
+- Does the opening describe a moment the reader has been in, with no product
+  name in the first two sentences?
+- Is there one real cost in "The problem"?
+- Can every mechanism in "How it works" be traced to a line on the pain sheet?
+
+Tired reader:
+
+- Read only the first hundred words. Do you know what it does and who needs it?
+- Read only the headings. Do they carry the argument?
+- Is any paragraph over four sentences, or any table over five rows?
+- Is any term used before it is explained?
+
+Truth:
+
+- Was every command, flag and number seen on a primary page?
+- Does the post say what the thing costs and where it breaks, in its own
+  section?
+- Does any "I" sentence describe something Alex did not do?
+- Do two sources disagree anywhere? Then the post says which one it follows.
+
+Voice:
+
+- Search for the em dash, the section sign, and colons and hyphens in body
+  text.
+- Search for the banned words in `voice.md`.
+- Is the same sentence used twice? The source article this template came from
+  repeats its one line summary three times. Say it once.
+
+## How this fits with write-post
+
+`write-post` is the entry point for every post on this site. For a technical
+post it uses this skill for the pain sheet, the template, the rules above and
+the review list. It keeps the parts this skill does not have: the tagged source
+file, the claims ledger, one batch of three questions after the draft, and one
+fresh checker with a disclosure gate. The pre-commit hook looks for the ledger
+and the checker's findings, so a post drafted here still goes through those two
+steps before it is committed.

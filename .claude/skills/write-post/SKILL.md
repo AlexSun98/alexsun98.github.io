@@ -1,6 +1,6 @@
 ---
 name: write-post
-description: Turn a Notion draft or research notes into a first-person post for this blog. Runs intake, an outline with a gap map, two grill interviews, a sourced draft, and a fresh-eyes check with a disclosure gate before publishing. Use when the user wants to write, draft or publish a blog post, or points at a Notion page or notes to turn into a post.
+description: Turn a Notion draft or research notes into a first-person post for this blog. Runs intake, an outline, a sourced draft, one short batch of questions, and a fresh-eyes check with a disclosure gate before publishing. Technical posts are drafted with the tech-post skill's template. Use when the user wants to write, draft or publish a blog post, or points at a Notion page or notes to turn into a post.
 ---
 
 # Write a post
@@ -10,7 +10,19 @@ asked for a first-person post will invent the first person, and this site
 carries Alex's real name. So this skill mines the human for the personal
 material and refuses to ship a first-person claim that nothing backs.
 
-Six stages. Resumable. The human is in the loop at three gates.
+Six stages. Resumable. The draft comes first and the questions come after it,
+in one short batch.
+
+## Technical posts use the tech-post template
+
+A post that explains a tool, a library or an architecture is drafted with
+`.claude/skills/tech-post/`. Read its `SKILL.md` and `template.md` at Stage 2
+and follow them for the pain sheet, the section order, the rules for a tired
+reader and the review list. This skill still owns the workspace, the sourcing
+rule, the single question batch, the checks and publishing.
+
+A personal post or a series chapter does not use that template. It follows the
+stages below as written.
 
 ## Invocation
 
@@ -86,29 +98,17 @@ Read the source. Write `02-outline.md` with:
 Gap types: `no-story`, `no-number`, `no-failure`, `no-stakes`, `borrowed`.
 Defined in `interview.md`.
 
-**Gate 1.** Show Alex the thesis, the claims and the gap map. Get agreement
-before spending his time on an interview. If the thesis is wrong, the whole
-interview is wasted.
+Do not stop here for approval. Go on to the draft. The thesis and the gap map
+go to Alex together with the draft, so he reacts to a post and not to a plan.
 
-## Stage 3: grill, round one
+## Stage 3: draft
 
-Read `interview.md` and follow it. Use the `grilling` skill for the stance if
-available.
-
-One question at a time. Questions come from the gap map, not from a generic
-questionnaire. Answers go into `03-interview.md` verbatim with line IDs.
-
-Stop when every claim has a story, a number, a failure, or an explicit "I have
-not tested this" from Alex. Report any gap still open.
-
-## Stage 4: draft
-
-Read `voice.md`, then `01-source.md`, `02-outline.md` and `03-interview.md`.
+Read `voice.md`, then `01-source.md` and `02-outline.md`.
 
 Write `04-draft.md`. The hard rule:
 
-> Every sentence containing "I", "my", "me" or "we" must cite an interview line
-> ID or a `[mine]` source line, recorded as a row in `05-claims.md`.
+> Every sentence containing "I", "my", "me" or "we" must cite a `[mine]` source
+> line or, after Stage 4, an interview line ID, recorded as a row in `05-claims.md`.
 
 If a sentence needs a citation you do not have, do not write the sentence. Add
 the gap to `00-state.md` and raise it.
@@ -119,6 +119,22 @@ section at the end, matching the style of the existing posts.
 Structure follows the site: a short opening that lands the stakes, H2 sections
 that become the table of contents, code blocks only where the code is real, and
 a closing section on what changed rather than a summary.
+
+For a technical post, the draft is the tech-post template filled in.
+
+## Stage 4: one batch of questions
+
+Show Alex the draft, then ask. One message, three questions at most, taken from
+the gap map. No one at a time interview and no second interview later.
+
+Ask only what changes the post. Whether he ran the thing, what it replaced for
+him, and whether a pasted block is his own writing are the usual three.
+
+Record his answers verbatim in `03-interview.md` with line IDs, in the shape
+`interview.md` shows. Work them into the draft and add the ledger rows. If he
+does not answer a question, the post says plainly what is not known and moves
+on. `interview.md` keeps the question banks. Its one question per message
+stance no longer applies.
 
 ## Stage 5: checks
 
@@ -131,16 +147,16 @@ or `generalise` on each. Do not decide for him.
 
 Publish stays blocked while any sourcing finding or any disclosure hit is open.
 
-## Stage 6: grill round two, then publish
+## Stage 6: fix, then publish
 
-Round two asks only about sections the checker marked `GENERIC` or `ABSTRACT`,
-and about anything `UNSOURCED`. Show Alex the flagged paragraph, then ask. Cap
-at eight questions.
+Fix what the checker found. Sections marked `GENERIC` or `ABSTRACT` get
+tightened or cut. They do not start another interview. If a fix needs a fact
+only Alex has, add it to one follow up message with the disclosure decisions,
+and keep it to two questions.
 
-Revise the draft, update the ledger, re-run the checks. Cap the whole loop at
-three rounds. If the verdict is still `BLOCKED` after three, stop and report
-what is failing and what each round tried. Never weaken a check to reach a clear
-verdict.
+Run the checks a second time after the fixes. Two rounds is the cap. If the
+verdict is still `BLOCKED`, stop and report what is failing and what each round
+tried. Never weaken a check to reach a clear verdict.
 
 Once the verdict is `CLEAR`:
 
