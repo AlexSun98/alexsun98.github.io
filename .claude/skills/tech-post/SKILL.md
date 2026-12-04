@@ -102,15 +102,35 @@ Rules.
   After that it is plain text. A page striped in lime highlights nothing.
 - **The token marks the name, and a plain line explains it** in the same
   sentence or the next. A token with no explanation is decoration.
-- **Not in headings, not in the TL;DR table, not in References.** Headings
-  have their own weight and the TL;DR is read before any term is defined.
+- **Not in headings and not in References.** The TL;DR table may carry tokens,
+  because the glossary tip explains them on hover.
 - **A table that defines terms tokens its label column.** The Space, Tab, Pane
   table is the model.
-- **If the reader would type it, it is a code chip, never a token.** `hc` is a
-  chip. herdr-core, the thing `hc` talks to, is a token.
+- **A command is a token once, where it is named, and a code chip everywhere
+  it is typed.** "A CLI called ***hc***" is a token. `hc run --bg` is a chip.
 - **Three tokens in one paragraph is the ceiling.** More than that means the
   paragraph is a table.
 - **Never tokens for emphasis.** Not for "important", "key" or "note".
+
+### Every token has a glossary row
+
+A post that uses tokens ends with a `## Glossary` section, placed just before
+References. It holds one line of how to use it and one table.
+
+```
+| Term | Meaning |
+|---|---|
+| daemon | A program that runs in the background with no window of its own |
+```
+
+- The term cell matches the token text exactly, apart from case.
+- One row per token, in alphabetical order. One plain sentence each, two at
+  most. Product names say whose product it is.
+- `static/js/glossary.js` does the rest. A token with a row gets a dotted line,
+  shows its meaning on hover or focus, and jumps to its row on click. This is
+  the same behaviour as the Zoocraft map.
+- A token with no row gets no tip, which is a bug in the post. Check that the
+  count of tokens equals the count of tokens with a tip.
 
 ## Geek density
 

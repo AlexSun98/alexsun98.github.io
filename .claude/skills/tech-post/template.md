@@ -33,8 +33,8 @@ the answer in one line. Use these rows unless one does not apply.>
 |---|---|
 | What it does | <one line, in the reader's words> |
 | What it is | <form: CLI, daemon, library, hosted service, licence> |
-| How it works | <the one mechanism that matters most> |
-| What it costs | <setup weight, money, risk> |
+| Architecture | <the shape in one line: what holds the work, what talks to it, over what> |
+| The catch | <the one limit a reader must know before trying it, said as a consequence> |
 | Skip it if | <the reader this is wrong for> |
 
 ## The problem
