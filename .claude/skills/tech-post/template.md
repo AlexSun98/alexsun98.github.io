@@ -49,8 +49,8 @@ End on the gap. The next section fills it.>
 
 ## How it works
 
-<If there is an architecture, open with an ASCII diagram in a code block and
-one line on what can fail without taking the rest down.
+<If there is an architecture, open with a drawn diagram (the diagram
+shortcode, never ASCII in a code block) and one line on what can fail without taking the rest down.
 Two to four mechanisms. No more. For each one, in this order.
 - A bold lead sentence that says which pain it removes and how.
 - Two or three sentences on the mechanism.

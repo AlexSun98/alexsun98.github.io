@@ -307,6 +307,19 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+/* Key line. The one sentence that carries a section's argument, written in
+   markdown as ==sentence==. Body type, a little heavier, with a red marker pen
+   wash over the whole line. Red and full height, so it never reads as a term token
+   (lime, mono) or as a link. One per section at most. */
+.md mark {
+  color: var(--ink);
+  font-weight: 600;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--mirana);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 /* A term token that has a row in the post's Glossary table. static/js/glossary.js
    adds the class. Dotted line says "hover me", as on the Zoocraft map. */
 .md .has-gloss {
@@ -589,3 +602,146 @@
   transition: width 0.1s;
 }
 
+
+/* Diagram. A drawing in a post, placed with the diagram shortcode. The look
+   follows the Zoocraft map: a dotted grid stage, rounded boxes filled by role,
+   and the legend in a band under the drawing so it never covers it. Things the
+   reader types go in a code block, never in a diagram. */
+.md figure.diagram {
+  margin: 28px 0;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--line);
+  background: var(--paper);
+  overflow: hidden;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+.diagram .stage {
+  padding: 14px 10px;
+  overflow-x: auto;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(21,20,21,0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.diagram svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.diagram svg text { font-family: 'JetBrains Mono', monospace; }
+.diagram .band rect { fill: rgba(21,20,21,0.045); }
+.diagram .lane text { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.diagram .lane-note text { font-size: 9.5px; fill: var(--mute); }
+.diagram .node rect { stroke: var(--line); stroke-width: 2; fill: var(--paper); }
+.diagram .node.view rect { fill: var(--sky); }
+.diagram .node.core rect { fill: var(--ink); }
+.diagram .node.holder rect { fill: var(--yellow); }
+.diagram .node.agent rect { fill: var(--lime); }
+.diagram .label text { font-size: 12px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.diagram .label.left text { text-anchor: start; }
+.diagram .label.on-dark text { fill: var(--paper); }
+.diagram .wire path { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .wire.cut path { stroke-dasharray: 1 6; stroke-width: 2.4; }
+.diagram .pill rect { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.diagram .pill text { font-size: 10.5px; fill: var(--ink); text-anchor: middle; }
+.diagram .light circle { stroke: var(--line); stroke-width: 1.5; }
+.diagram .light .ok, .diagram .legend .dot.ok { fill: var(--lime); background: var(--lime); }
+.diagram .light .wait, .diagram .legend .dot.wait { fill: var(--coral); background: var(--coral); }
+.diagram .fate { fill: none; stroke-width: 2; stroke-dasharray: 7 5; }
+.diagram .fate.bad { stroke: var(--coral); fill: rgba(239,112,101,0.14); }
+.diagram .fate.good { stroke: #3f8f1f; fill: rgba(181,242,106,0.22); }
+.diagram .verdict text { font-size: 10.5px; font-weight: 700; fill: var(--ink); }
+.diagram .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 12px;
+  border-top: 2px solid var(--line);
+  background: var(--cream-warm);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.diagram .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.diagram .legend i { display: inline-block; flex: none; }
+.diagram .legend .sw { width: 16px; height: 12px; border: 1.5px solid var(--line); border-radius: 3px; background: var(--paper); }
+.diagram .legend .sw.view { background: var(--sky); }
+.diagram .legend .sw.core { background: var(--ink); }
+.diagram .legend .sw.holder { background: var(--yellow); }
+.diagram .legend .ln { width: 22px; border-top: 2px solid var(--line); }
+.diagram .legend .ln.cut { border-top: 3px dotted var(--line); }
+.diagram .legend .dot { width: 10px; height: 10px; border: 1.5px solid var(--line); border-radius: 50%; }
+.diagram .legend .fr { width: 18px; height: 12px; border-radius: 3px; border: 2px dashed var(--coral); background: rgba(239,112,101,0.14); }
+.diagram .legend .fr.good { border-color: #3f8f1f; background: rgba(181,242,106,0.22); }
+.md figure.diagram figcaption {
+  padding: 8px 12px 10px;
+  border-top: 1px solid rgba(21,20,21,0.15);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+
+/* Code window. Every fenced code block, drawn by the render-codeblock hook as
+   a small terminal window: a title bar with three dots, the language or a
+   title, and a copy button. Same window as the terminal card on the home page.
+   The frame carries the border and the shadow, so the pre inside is flat. */
+.md figure.codewin {
+  margin: 28px 0;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--line);
+  background: var(--ink);
+  overflow: hidden;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+.codewin .bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px 7px 14px;
+  background: #222;
+  border-bottom: 2px solid var(--line);
+}
+.codewin .bar .dot { width: 10px; height: 10px; border-radius: 5px; flex: none; }
+.codewin .bar .dot:nth-child(1) { background: var(--coral); }
+.codewin .bar .dot:nth-child(2) { background: var(--yellow); }
+.codewin .bar .dot:nth-child(3) { background: var(--mint); }
+.codewin .bar .who {
+  margin-left: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #9a9a9a;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.codewin .bar .copy {
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 9px;
+  color: #ddd;
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.codewin .bar .copy:hover { color: var(--ink); background: var(--yellow); border-color: var(--yellow); }
+.codewin .bar .copy:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.codewin .bar .copy.done { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+.md .codewin .highlight { margin: 0; }
+.md .codewin pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 18px;
+}
+/* Comments in code. The tokyonight style paints them #414868, which is under
+   2 to 1 against the block's own background and cannot be read. Comments here
+   carry the explanation, so they get a colour that passes 7 to 1. The style is
+   inline (noClasses), so the rule matches on the colour itself. */
+.md pre span[style*="#414868"] { color: #9aa5ce !important; }

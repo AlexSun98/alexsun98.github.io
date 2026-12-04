@@ -1,0 +1,59 @@
+{{- /* Who holds the terminal. In Herdr TUI the TUI server does, so the three share
+       one fate. In herdr-core a holder does, so the core sits outside the
+       group that has to survive. The dashed frame is the group that lives or
+       dies together. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 190" role="img" aria-label="Two rows. In Herdr TUI the TUI server, the terminal and the agent are one group, and when the TUI server stops all three stop. In herdr-core the holder, the terminal and the agent are one group and the core is outside it, so when the core stops the holder keeps the terminal.">
+  <g class="lane">
+    <text x="14" y="48">Herdr TUI</text>
+    <text x="14" y="140">herdr-core</text>
+  </g>
+
+  <!-- the groups that share one fate -->
+  <rect class="fate bad" x="110" y="14" width="390" height="60" rx="10"/>
+  <rect class="fate good" x="226" y="106" width="344" height="60" rx="10"/>
+
+  <g class="wire">
+    <path d="M210 44H250M350 44H400"/>
+    <path d="M320 136H350M450 136H480"/>
+  </g>
+  <g class="wire cut">
+    <path d="M190 136H236"/>
+  </g>
+
+  <!-- Herdr TUI -->
+  <g class="node core"><rect x="120" y="24" width="90" height="40" rx="6"/></g>
+  <g class="node term"><rect x="250" y="24" width="100" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="400" y="24" width="90" height="40" rx="6"/></g>
+  <g class="label on-dark"><text x="165" y="48">TUI server</text></g>
+  <g class="label">
+    <text x="300" y="48">terminal</text>
+    <text x="445" y="48">agent</text>
+  </g>
+
+  <!-- herdr-core -->
+  <g class="node core"><rect x="120" y="116" width="70" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="236" y="116" width="84" height="40" rx="6"/></g>
+  <g class="node term"><rect x="350" y="116" width="100" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="480" y="116" width="80" height="40" rx="6"/></g>
+  <g class="label on-dark"><text x="155" y="140">core</text></g>
+  <g class="label">
+    <text x="278" y="140">holder</text>
+    <text x="400" y="140">terminal</text>
+    <text x="520" y="140">agent</text>
+  </g>
+
+  <g class="verdict">
+    <text x="514" y="40">TUI server stops,</text>
+    <text x="514" y="55">all three stop</text>
+    <text x="584" y="132">core stops,</text>
+    <text x="584" y="147">holder keeps it</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="fr bad"></i>dies together</span>
+  <span><i class="fr good"></i>survives together</span>
+  <span><i class="ln cut"></i>can be cut</span>
+  <span><i class="ln"></i>must hold</span>
+</div>

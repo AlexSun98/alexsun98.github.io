@@ -1,0 +1,22 @@
+{{- /* Every fenced code block in a post or a chapter is drawn as a small
+       terminal window: a title bar with three dots, a label and a copy button,
+       then the highlighted code. It is the same window as the terminal card on
+       the home page, so code looks like one thing across the site.
+
+       The label is the language of the fence. A fence can name the window
+       instead, for a file or a step:
+
+           ```bash {title="install"}
+
+       static/js/codewin.js runs the copy button. The style is .codewin in
+       assets/css/post.css. */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $title := .Attributes.title | default $lang -}}
+<figure class="codewin" data-lang="{{ $lang }}">
+  <div class="bar">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="who">{{ $title }}</span>
+    <button class="copy" type="button" aria-label="Copy this code">copy</button>
+  </div>
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+</figure>

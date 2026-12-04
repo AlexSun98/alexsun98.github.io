@@ -88,13 +88,32 @@ Write it in markdown as three asterisks each side.
 ***daemon***    ***OSC 7501***    ***JSON-RPC 2.0***
 ```
 
-There are three inline styles and each has one job.
+There are four inline styles and each has one job.
 
 | Style | Markdown | Used for |
 |---|---|---|
 | Term token | `***term***` | A named concept, protocol, product or piece of jargon. Daemon, OSC 7501, tmux, Space, Pane |
 | Code chip | `` `text` `` | Anything the reader types or sees on screen. Commands, flags, paths, state values, key presses |
-| Bold | `**text**` | The lead sentence of a point, or a label cell in a table that is not a term |
+| Bold | `**text**` | A label, in a table cell or at the start of a list item, that is not a term |
+| Key line | `==sentence==` | The sentence that carries a section's argument. Red marker pen wash |
+
+### The key line
+
+A reader who reads only the underlined sentences should get the whole argument
+of the post.
+
+- **One per section at most**, and a section may have none. The takeaways
+  section is the exception, with one per takeaway. Ten in a post is the
+  ceiling.
+- **A whole sentence, or two that make one point.** Never a phrase, never a
+  heading, never a table cell.
+- **It states a claim or a conclusion.** A fact from the docs, a command or a
+  definition is not a key line.
+- **Read them in order as a test.** If they do not add up to the argument, the
+  wrong sentences are marked.
+- A term token does not go inside a key line. A code chip may.
+- `==text==` needs the goldmark `mark` extension, switched on in `hugo.toml`.
+  The style is `.md mark` in `assets/css/post.css`.
 
 Rules.
 
@@ -137,11 +156,25 @@ References. It holds one line of how to use it and one table.
 Show the thing. A reader who builds software trusts a command, a diagram or a
 table before a paragraph about them.
 
-- **Every section carries an artefact.** A code block, an ASCII diagram, a
+- **Every section carries an artefact.** A code block, a diagram, a
   table or an exact name from the docs. A section of prose alone is a section
   to cut or to rebuild.
-- **Draw the architecture in ASCII** when the post has one. Boxes and lines in a
-  code block. Label what can die without taking the rest down.
+- **Draw the architecture as a diagram, not as ASCII.** A diagram is an SVG
+  partial in `layouts/partials/diagrams/<name>.html`, placed with
+  `{{< diagram "<name>" "caption" >}}`. The look follows the Zoocraft map: a
+  dotted grid stage, rounded boxes filled by role, a dotted line for a link
+  that can be cut, and a legend band under the drawing. Reuse the classes in
+  `.diagram` in `assets/css/post.css`. The caption tells the reader what to
+  look at. Check it at 1440px wide, where it must fit with no scroll.
+- **A code block is for code.** Commands, scripts, config and screen output go
+  in a fenced block with a language, `bash` or `powershell`. A drawing never
+  goes in a code block, and a command never goes in a diagram. Steps the
+  reader will type are one block with `#` comments, not a numbered list.
+- **A code block is a window with a title.** The render hook in
+  `layouts/_default/_markup/render-codeblock.html` draws every fence as a
+  terminal window with a copy button. Name the window after what the reader
+  is doing, `` ```bash {title="run it and come back"} ``, not after the
+  language. A block with no title shows the language.
 - **Real identifiers.** Flags, file paths, state names, protocol numbers. `hc
   run --bg`, `~/.config/herdr-app`, OSC 7501. Never "a simple command".
 - **A list of limits is a table.** One row per catch, the detail beside it. The

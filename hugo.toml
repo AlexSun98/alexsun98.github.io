@@ -20,6 +20,10 @@ title = "Alex's Blog"
   style = "tokyonight-night"
   lineNos = false
 
+# ==text== in markdown becomes <mark>, the key line highlight in posts.
+[markup.goldmark.extensions.extras.mark]
+  enable = true
+
 [markup.tableOfContents]
   startLevel = 2
   endLevel = 3
