@@ -33,7 +33,7 @@ the answer in one line. Use these rows unless one does not apply.>
 |---|---|
 | What it does | <one line, in the reader's words> |
 | What it is | <form: CLI, daemon, library, hosted service, licence> |
-| Architecture | <the shape in one line: what holds the work, what talks to it, over what> |
+| How it works | <the architecture in plain words: what holds the work, what talks to it, over what. No term the reader has not met> |
 | The catch | <the one limit a reader must know before trying it, said as a consequence> |
 | Skip it if | <the reader this is wrong for> |
 
