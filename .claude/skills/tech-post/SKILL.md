@@ -56,7 +56,7 @@ never printed in the post, and the post never says who it is for.
   should have to read to the end of a section to learn its point.
 - **Headings say the point.** "It stops when the core stops" beats
   "Limitations". A reader who only reads the headings should get the argument.
-- **One idea per paragraph, four sentences at most.**
+- **One idea per paragraph, three sentences at most.**
 - **One table or one figure per section, not both.** A table has five rows and
   four columns at most. A bigger table is two tables or a paragraph.
 - **Every new term gets one plain line the first time.** Daemon, PTY, escape
@@ -68,6 +68,36 @@ never printed in the post, and the post never says who it is for.
 - **Each mechanism is tied to a pain.** If a feature removes no pain from the
   pain sheet, it does not go in the post.
 - **Length.** 1,000 to 1,500 words. Past that, cut the weakest section.
+
+## Geek density
+
+Show the thing. A reader who builds software trusts a command, a diagram or a
+table before a paragraph about them.
+
+- **Every section carries an artefact.** A code block, an ASCII diagram, a
+  table or an exact name from the docs. A section of prose alone is a section
+  to cut or to rebuild.
+- **Draw the architecture in ASCII** when the post has one. Boxes and lines in a
+  code block. Label what can die without taking the rest down.
+- **Real identifiers.** Flags, file paths, state names, protocol numbers. `hc
+  run --bg`, `~/.config/herdr-app`, OSC 7501. Never "a simple command".
+- **A list of limits is a table.** One row per catch, the detail beside it. The
+  "five rows" cap does not apply to that table. Eight honest rows beat five
+  tidy ones.
+- **Comment the code block, not the paragraph after it.** A short `#` note on a
+  line saves a sentence.
+- **No empty sentences.** Cut any sentence that could sit in a post about a
+  different tool. "It is worth noting", "in the world of", "plays a key role",
+  "takes this a step further", "at its core". If the sentence names nothing
+  from this tool, it goes.
+- **No warm up.** A section starts on its first fact. No line that says what
+  the section is about to say.
+
+How the LoopForge article does this, and it is the part worth copying. Each
+feature gets a bold claim, the mechanism in two sentences with the real
+directory or flag named, one figure, and a line that tells the reader what to
+look at in the figure. Each case names its cost. The getting started block is
+real commands with comments, then a numbered list of what to do next.
 
 ## Serious engineering, and funny
 
@@ -133,7 +163,8 @@ Tired reader:
 
 - Read only the first hundred words. Do you know what it does and who needs it?
 - Read only the headings. Do they carry the argument?
-- Is any paragraph over four sentences, or any table over five rows?
+- Is any paragraph over three sentences?
+- Does every section have an artefact, and could any paragraph be a table?
 - Is any term used before it is explained?
 
 Truth:

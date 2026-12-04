@@ -45,7 +45,9 @@ End on the gap. The next section fills it.>
 
 ## How it works
 
-<Two to four mechanisms. No more. For each one, in this order.
+<If there is an architecture, open with an ASCII diagram in a code block and
+one line on what can fail without taking the rest down.
+Two to four mechanisms. No more. For each one, in this order.
 - A bold lead sentence that says which pain it removes and how.
 - Two or three sentences on the mechanism.
 - One piece of proof. A command, a diagram from the project, or a short
@@ -75,7 +77,8 @@ costs".>
 
 ## What it costs
 
-<Its own section. Do not scatter limits through the post.
+<Its own section. Do not scatter limits through the post. Write it as a
+table, one row per catch, with the detail beside it.
 - What has to be installed, run and kept running.
 - Where it breaks. The failure the pitch does not mention.
 - The security or trust boundary, if there is one.
