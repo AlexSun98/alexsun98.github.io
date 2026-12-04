@@ -3,6 +3,9 @@
 Copy the block below into `drafts/<slug>/draft.md` and fill it in. Lines in
 `<angle brackets>` are instructions. Delete them as you go.
 
+Mark each technical term once with the term token, `***term***`. The rule is in
+`SKILL.md`.
+
 The headings here are placeholders. Replace each one with a heading that says
 that section's point for this post.
 

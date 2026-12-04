@@ -59,9 +59,7 @@ never printed in the post, and the post never says who it is for.
   Otherwise the heading says the point, "It stops when the core stops", never
   "Limitations". The table of contents should read as the list of things a
   reader would search for.
-- **Highlight the key terms.** Bold each technical term once, where it is
-  introduced, and bold the label cell of a table row. Two bold spans in a
-  paragraph at most. Flags, paths and state names go in code font instead.
+- **Highlight the key terms** with the term token. See "The term token" below.
 - **Every pain point goes in one table** in the problem section. One row per
   pain, what it looks like, and what the tool does about it. That table is the
   map of the post.
@@ -77,6 +75,42 @@ never printed in the post, and the post never says who it is for.
 - **Each mechanism is tied to a pain.** If a feature removes no pain from the
   pain sheet, it does not go in the post.
 - **Length.** 1,000 to 1,500 words. Past that, cut the weakest section.
+
+## The term token
+
+A design rule for the whole site. A technical term or a piece of jargon gets
+one visual treatment, the term token. It is mono type with a lime marker stripe
+under it, defined in `assets/css/post.css`.
+
+Write it in markdown as three asterisks each side.
+
+```
+***daemon***    ***OSC 7501***    ***JSON-RPC 2.0***
+```
+
+There are three inline styles and each has one job.
+
+| Style | Markdown | Used for |
+|---|---|---|
+| Term token | `***term***` | A named concept, protocol, product or piece of jargon. Daemon, OSC 7501, tmux, Space, Pane |
+| Code chip | `` `text` `` | Anything the reader types or sees on screen. Commands, flags, paths, state values, key presses |
+| Bold | `**text**` | The lead sentence of a point, or a label cell in a table that is not a term |
+
+Rules.
+
+- **Once per term per post**, at the place the term is introduced or defined.
+  After that it is plain text. A page striped in lime highlights nothing.
+- **The token marks the name, and a plain line explains it** in the same
+  sentence or the next. A token with no explanation is decoration.
+- **Not in headings, not in the TL;DR table, not in References.** Headings
+  have their own weight and the TL;DR is read before any term is defined.
+- **A table that defines terms tokens its label column.** The Space, Tab, Pane
+  table is the model.
+- **If the reader would type it, it is a code chip, never a token.** `hc` is a
+  chip. herdr-core, the thing `hc` talks to, is a token.
+- **Three tokens in one paragraph is the ceiling.** More than that means the
+  paragraph is a table.
+- **Never tokens for emphasis.** Not for "important", "key" or "note".
 
 ## Geek density
 

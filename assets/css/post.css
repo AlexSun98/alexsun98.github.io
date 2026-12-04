@@ -289,6 +289,24 @@
 }
 .md strong { color: var(--ink); }
 .md em { font-style: italic; }
+/* Term token. A technical term at the point it is introduced, written in
+   markdown as ***term***. Mono type with a lime marker stripe under it, so it
+   reads as a highlighted token and not as shouting. Different on purpose from
+   inline code (a cream chip, for things the reader types) and from bold (for a
+   lead sentence). One per term per post. */
+.md em > strong,
+.md strong > em {
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding: 0 3px;
+  background: linear-gradient(transparent 58%, var(--lime) 58%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .md ul, .md ol { padding-left: 20px; margin: 0 0 1em; }
 .md li { margin-bottom: 0.35em; }
 .md h2 {
