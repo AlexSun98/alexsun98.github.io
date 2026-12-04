@@ -54,8 +54,17 @@ never printed in the post, and the post never says who it is for.
   leaves with what the thing does and who needs it.
 - **Each section opens with its conclusion.** Evidence comes after. Nobody
   should have to read to the end of a section to learn its point.
-- **Headings say the point.** "It stops when the core stops" beats
-  "Limitations". A reader who only reads the headings should get the argument.
+- **Headings are the key term or the point.** When a section is about a named
+  thing, the heading is the name: "Daemon", "Protocols", "Space, Tab, Pane".
+  Otherwise the heading says the point, "It stops when the core stops", never
+  "Limitations". The table of contents should read as the list of things a
+  reader would search for.
+- **Highlight the key terms.** Bold each technical term once, where it is
+  introduced, and bold the label cell of a table row. Two bold spans in a
+  paragraph at most. Flags, paths and state names go in code font instead.
+- **Every pain point goes in one table** in the problem section. One row per
+  pain, what it looks like, and what the tool does about it. That table is the
+  map of the post.
 - **One idea per paragraph, three sentences at most.**
 - **One table or one figure per section, not both.** A table has five rows and
   four columns at most. A bigger table is two tables or a paragraph.
