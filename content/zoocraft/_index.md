@@ -3,7 +3,7 @@ title: "Zoocraft"
 fullTitle: "Zoocraft map"
 date: 2026-12-02
 description: "The map of Zoocraft, a software factory I am building. One page that can be clicked through from the whole factory down to a single file."
-intro: "Zoocraft is a software factory I am building. This is its map, one page that can be clicked through from the whole factory down to what is inside a single file."
+intro: "Zoocraft is a software factory I am building. It runs each ticket through AWS AI-DLC by default. This is its map, one page that can be clicked through from the whole factory down to what is inside a single file."
 narrow: "The map needs a wide screen, so it is not shown at this width."
 # The terminal card beside the heading, the same card the Mirana page has.
 status:
@@ -13,6 +13,8 @@ status:
     value: "one ticket"
   - key: "out"
     value: "one mergeable PR"
+  - key: "engine"
+    value: "AWS AI-DLC (default)"
   - key: "chapters"
     value: "planning"
 # Shown under the map as one card of rows, the way the now page shows its
