@@ -21,7 +21,7 @@ Give two or three concrete ways it goes wrong.
 Only then name the thing, in one sentence, with what it does about the pain.
 A reader who stops here should know what it is and whether it is for them.>
 
-## The short version
+## TL;DR
 
 <One table, five rows at most. Left column is the question, right column is
 the answer in one line. Use these rows unless one does not apply.>
@@ -114,7 +114,7 @@ part.>
 The reader's questions arrive in a fixed order, and the template follows them.
 
 1. Is this my problem? (opening, the problem)
-2. What is the answer in one screen? (the short version)
+2. What is the answer in one screen? (TL;DR)
 3. Why should I believe it? (how it works, how it compares, where it has been
    used)
 4. What is the catch? (what it costs)
@@ -140,7 +140,7 @@ source note. That structure is good and most of it is kept. What changed.
 | Five lessons, two of them really limits | Three lessons, limits moved out | Keeps the lessons portable |
 | Sections are numbered "SECTION one" to "SECTION seven" | Plain headings that state the point | The number carries no information |
 
-Kept as they were: the summary table near the top, a figure or command as proof
+Kept as they were: the TL;DR table near the top, under that name, a figure or command as proof
 under each mechanism with a note on what to look at, cases with their cost
 stated, the shortest runnable path, and a source note with the date the facts
 were checked.

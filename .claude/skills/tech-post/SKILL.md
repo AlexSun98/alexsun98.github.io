@@ -69,6 +69,37 @@ never printed in the post, and the post never says who it is for.
   pain sheet, it does not go in the post.
 - **Length.** 1,000 to 1,500 words. Past that, cut the weakest section.
 
+## Serious engineering, and funny
+
+Both, in the same post. The engineering is serious and the tone is not solemn.
+
+Serious means the post earns trust the way a design review does.
+
+- Every mechanism comes with its failure mode. What happens when it stops,
+  restarts, loses the network or meets a program that does not cooperate.
+- Every choice comes with its trade. What the authors gave up to get it.
+- Claims are sized to the evidence. "Herdr says" and "one review reports" are
+  different sentences from "it does".
+- What is not measured gets said out loud. A missing benchmark is a finding.
+
+Funny means Alex's kind of funny, which is dry and comes from deflation. Make
+the claim, then let the air out of it in the same breath. From the site:
+"flat white, and I am fussy about it", "my knees now get a vote", "weekend
+loops, no lycra ambitions".
+
+- The joke is a short sentence after a true one. "An agent has no way to
+  cough." "It is crash proof with an asterisk."
+- One dry line per section is plenty. Two in a row is a routine.
+- A joke never carries a fact and never replaces one. Delete every joke and the
+  post must still be complete and correct.
+- Aim it at the situation, the pitch or the industry. Never at a named person,
+  and never at the reader.
+- No exclamation marks, no puns in headings, no memes, no "spoiler alert".
+- A joke that needs Alex to have done something he did not do is an invented
+  claim. Cut it.
+- If a line would not make a tired engineer breathe out through the nose,
+  cut it. A flat joke costs more than no joke.
+
 ## Voice
 
 `.claude/skills/write-post/voice.md` still holds the voice rules and the banned
@@ -110,6 +141,7 @@ Truth:
 - Was every command, flag and number seen on a primary page?
 - Does the post say what the thing costs and where it breaks, in its own
   section?
+- Does every mechanism name its failure mode and its trade?
 - Does any "I" sentence describe something Alex did not do?
 - Do two sources disagree anywhere? Then the post says which one it follows.
 
@@ -118,6 +150,8 @@ Voice:
 - Search for the em dash, the section sign, and colons and hyphens in body
   text.
 - Search for the banned words in `voice.md`.
+- Does each section have at most one dry line, and does the post still stand
+  with all of them removed?
 - Is the same sentence used twice? The source article this template came from
   repeats its one line summary three times. Say it once.
 
