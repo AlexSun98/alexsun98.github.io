@@ -4202,9 +4202,9 @@ var NAV_LABEL = { home: 'Start here', layers: 'Layers and boundaries', src: 'How
 function navLabel(v) { return NAV_LABEL[v.id] || v.title; }
 /* The sections of the menu, by the question of the reader. A view with views below it shows as a tree. */
 var NAV = [
-  { n: 'Start', items: ['home', 'tune', 'jobs', 'layers', 'src'] },
+  { n: 'Start', items: ['home', 'jobs', 'layers', 'src'] },
   { n: 'Who works', items: ['roles', 'whois', 'teams', 'addmember'] },
-  { n: 'What it is made of', items: ['ctx', 'ac', 'h-ctx', 'dep'] },
+  { n: 'What it is made of', items: ['mu', 'ctx', 'ac', 'tune', 'h-ctx', 'dep'] },
   { n: 'How it runs', items: ['seq', 'pipe', 'f2', 'f3', 'f4'] },
   { n: 'Words', items: ['gloss'] }
 ];
@@ -4593,6 +4593,7 @@ document.addEventListener('click', function (e) {
 function docHome() {
   var tiles = [
     ['ctx', 'What is Zoocraft?', 'A factory for software. A ticket goes in, and a pull request that is ready to merge comes out.', 'Context'],
+    ['mu', 'What is Mustr?', 'The part that I built: the operations layer of the factory. It hands out the work, runs each ticket by its recipe, and stops at each gate.', 'What is Mustr'],
     ['tune', 'Can I change the method engine?', 'AWS AI-DLC is the default. Choose which stages run, turn plugins on or off, or put a different engine in its place.', 'Change the method engine'],
     ['jobs', 'How is it layered?', 'Ten layers, each with one job: from the cockpit down to the runtime. You can change one layer and leave the others as they are.', 'Factory layers'],
     ['roles', 'Who does the work?', 'One team of AI agents, from the AWS method. Each has an animal name. Mustr adds seats: the places where their sessions run.', 'Team and seats'],
@@ -4635,6 +4636,35 @@ function docTune() {
 VIEWS.push({ id: 'tune', grp: 'start', lvl: 'A', doc: 1, title: 'Change the method engine', breath: 'AWS AI-DLC is the <b>default</b>. Three levels of change: tune it, extend it, or replace it.', breathShort: 'Tune, extend or replace the default engine.' });
 DOCS.tune = docTune();
 LV_ICON.tune = 'E'; NAV_LABEL.tune = 'Change the method engine';
+/* Mustr is the part of the factory that is mine. One page says what it is, before a reader meets its parts. */
+function docMustr() {
+  var parts = [
+    ['Governance', 'Who may decide what, and the proof of each decision: the gates, the sign-off and the ledger.', 'Built in part'],
+    ['SOPs and runs', 'What happens, and in which order: the SOP library, the conductor and the run store.', 'Built'],
+    ['Harness', 'What a session gets to do a step well: a seat, skills, checks, a worktree and the engine ports.', 'Built in part']
+  ];
+  var links = [['zc', 'The parts of Zoocraft'], ['pipe', 'The pipeline of a run'], ['layers', 'Mustr in the tech layers'], ['h-use', 'How Mustr uses Herdr'], ['tune', 'Change the method engine']];
+  return '<h2>What is Mustr?</h2>'
+    + '<p>Mustr is the operations layer of Zoocraft: the floor manager of the factory. It hands out the work, runs each ticket by its recipe (SOP), and stops at each gate. It has no window, and it works with the window closed.</p>'
+    + '<p>' + ownPill('ours', 'Mustr') + ' The other large parts come from outside: the method engine from AWS, and the terminals from Herdr.</p>'
+    + '<h3>What Mustr holds</h3><table class="t"><tr><th>Part</th><th>What it is</th><th>Status</th></tr>'
+    + parts.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td style="white-space:nowrap">' + r[2] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>Where Mustr sits</h3><ul style="margin-left:20px">'
+    + '<li><b>You.</b> You give the work and you decide at each human gate. Mustr stops there and waits for you.</li>'
+    + '<li><b>AWS AI-DLC.</b> It is the default method engine. Mustr runs each ticket through it and reads its state file. Mustr does not write its records.</li>'
+    + '<li><b>Herdr.</b> Mustr starts and reads terminals through the kernel, herdr-core. The Mustr panels are mods in the Herdr window.</li></ul>'
+    + '<h3>What Mustr never does</h3><ul style="margin-left:20px">'
+    + '<li>It does not draw. The panels are a different layer, and Mustr does not depend on them.</li>'
+    + '<li>It does not answer a gate of the engine. A person answers it.</li>'
+    + '<li>It does not let a second writer change a run. Only the conductor writes run.json.</li>'
+    + '<li>It does not let an agent publish a change of an SOP.</li>'
+    + '<li>It has no team of its own. The team is the agents of the engine.</li></ul>'
+    + '<h3>One word, two meanings</h3><p>The conductor of Mustr is code. It takes one ticket through its SOP. The conductor skill of AI-DLC is a different thing: it is the main agent session of the engine.</p>'
+    + '<p>' + links.map(function (l) { return '<button class="link" data-go="' + l[0] + '">' + l[1] + '</button>'; }).join(' · ') + '</p>';
+}
+VIEWS.push({ id: 'mu', grp: 'start', lvl: 'A', doc: 1, title: 'What is Mustr', breath: '<b>Mustr</b> is the operations layer of Zoocraft, and the part that is mine. What it holds, where it sits, and what it never does.', breathShort: 'The operations layer of the factory.' });
+DOCS.mu = docMustr();
+LV_ICON.mu = 'M'; NAV_LABEL.mu = 'What is Mustr';
 LV_ICON.home = 'S';
 
 /* ==========================================================================================
