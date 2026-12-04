@@ -26,15 +26,16 @@ A reader who stops here should know what it is and whether it is for them.>
 
 ## TL;DR
 
-<One table, five rows at most. Left column is the question, right column is
+<One table, six rows at most. Left column is the question, right column is
 the answer in one line. Use these rows unless one does not apply.>
 
 | | |
 |---|---|
+| The pain | <the reader's problem before the tool, one line> |
 | What it does | <one line, in the reader's words> |
 | What it is | <form: CLI, daemon, library, hosted service, licence> |
 | How it works | <the architecture in plain words: what holds the work, what talks to it, over what. No term the reader has not met> |
-| The catch | <the one limit a reader must know before trying it, said as a consequence> |
+| Limits of <tool> | <what the tool itself still does not fix, said as a consequence. Name the tool in the label> |
 | Skip it if | <the reader this is wrong for> |
 
 ## The problem
@@ -114,6 +115,19 @@ would change that answer. Then stop.>
 they were checked. For anything taken from someone else's write up, say which
 part.>
 ```
+
+## Three things that must never be mixed up
+
+A reader confuses these the moment the labels are loose. Keep them in separate
+sections and name whose problem each one is, in the label itself.
+
+| Thing | Whose problem | Where it goes | Label it |
+|---|---|---|---|
+| The pain | The reader's, before the tool | Opening, TL;DR row, the problem section | "The pain, before <tool>" |
+| Gaps in the older option | The thing the reader uses today, or the tool's previous version | The comparison section | "Was <old thing> not enough?" |
+| Limits | The new tool's own | TL;DR row, the limits section | "Limits of <tool>" |
+
+Never write "the catch", "the cost" or "the downside" with no owner. Say whose.
 
 ## Why the sections are in this order
 
