@@ -10,7 +10,9 @@
   .hero .hero-right .hero-mascot, .about-hero.mirana-hero .hero-mascot { top: -20px; }
   .about-hero h1 { font-size: 52px; }
   .now-stack { grid-template-columns: 1fr; }
-  .post-detail { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr), not 1fr: a bare 1fr track cannot go narrower than its
+     widest child, so one wide table stretched the whole post past the screen. */
+  .post-detail { grid-template-columns: minmax(0, 1fr); }
   .toc, .side-meta { position: static; }
   /* Stacked above the article, the sidebar post nav would sit between the
      reader and the post. The breadcrumb and the cards at the foot already
@@ -39,5 +41,9 @@
   .term-row .date, .term-row .tags, .term-row .rt { display: none; }
   .now-stack, .featured-grid { grid-template-columns: 1fr; }
   .now-snapshot-item { flex-direction: column; gap: 6px; }
+  /* A table wider than the phone scrolls inside its own box. The page itself
+     never scrolls sideways. */
+  .md table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .md th, .md td { padding: 8px 10px; }
 }
 
