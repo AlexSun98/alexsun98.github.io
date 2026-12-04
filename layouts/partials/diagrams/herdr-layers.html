@@ -1,0 +1,117 @@
+{{- /* herdr-core in four layers. Views on top, the core under them, one holder
+       per terminal, and the terminals at the bottom. A dotted line is a link
+       that can be cut without ending what is below it. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 356" role="img" aria-label="Four layers. Views such as the window, the phone, the hc command and any other client connect over a local socket to herdr-core. The core manages one holder process per terminal. A second core on another machine is reached over SSH.">
+  <!-- bands, one per layer -->
+  <g class="band">
+    <rect x="6" y="12" width="678" height="64" rx="6"/>
+    <rect x="6" y="118" width="678" height="68" rx="6"/>
+    <rect x="6" y="202" width="678" height="60" rx="6"/>
+    <rect x="6" y="278" width="678" height="64" rx="6"/>
+  </g>
+  <g class="lane">
+    <text x="18" y="40">views</text>
+    <text x="18" y="148">core</text>
+    <text x="18" y="228">holders</text>
+    <text x="18" y="306">terminals</text>
+  </g>
+  <g class="lane-note">
+    <text x="18" y="56">close any of them</text>
+    <text x="18" y="164">restart or update</text>
+    <text x="18" y="244">stay up</text>
+    <text x="18" y="322">keep running</text>
+  </g>
+
+  <!-- views to the socket: dotted, a view can go away -->
+  <g class="wire cut">
+    <path d="M193 64V92M281 64V92M369 64V92M457 64V92"/>
+  </g>
+  <g class="wire">
+    <path d="M193 92H457"/>
+    <path d="M325 92V130"/>
+    <!-- core to its holders: dotted, the core can go away -->
+  </g>
+  <g class="wire cut">
+    <path d="M325 174V194H254V214"/>
+    <path d="M325 194H396V214"/>
+    <path d="M604 174V214"/>
+  </g>
+  <!-- holder to terminal: solid, this is the link that must hold -->
+  <g class="wire">
+    <path d="M254 250V290M396 250V290M604 250V290"/>
+    <path d="M410 152H524"/>
+  </g>
+
+  <!-- views -->
+  <g class="node view">
+    <rect x="154" y="24" width="78" height="40" rx="6"/>
+    <rect x="242" y="24" width="78" height="40" rx="6"/>
+    <rect x="330" y="24" width="78" height="40" rx="6"/>
+    <rect x="418" y="24" width="78" height="40" rx="6"/>
+  </g>
+  <g class="label">
+    <text x="193" y="48">window</text>
+    <text x="281" y="48">phone</text>
+    <text x="369" y="48">hc</text>
+    <text x="457" y="48">your client</text>
+  </g>
+
+  <!-- the socket -->
+  <g class="pill">
+    <rect x="228" y="81" width="194" height="22" rx="11"/>
+    <text x="325" y="96">local socket, JSON-RPC 2.0</text>
+    <rect x="447" y="141" width="40" height="22" rx="11"/>
+    <text x="467" y="156">ssh</text>
+  </g>
+
+  <!-- the cores -->
+  <g class="node core">
+    <rect x="240" y="130" width="170" height="44" rx="6"/>
+    <rect x="524" y="130" width="150" height="44" rx="6"/>
+  </g>
+  <g class="label on-dark">
+    <text x="325" y="157">herdr-core</text>
+    <text x="599" y="157">herdr-core on box</text>
+  </g>
+
+  <!-- holders -->
+  <g class="node holder">
+    <rect x="204" y="214" width="100" height="36" rx="6"/>
+    <rect x="346" y="214" width="100" height="36" rx="6"/>
+    <rect x="554" y="214" width="100" height="36" rx="6"/>
+  </g>
+  <g class="label">
+    <text x="254" y="236">holder</text>
+    <text x="396" y="236">holder</text>
+    <text x="604" y="236">holder</text>
+  </g>
+
+  <!-- terminals, each with a status light -->
+  <g class="node term">
+    <rect x="204" y="290" width="100" height="40" rx="6"/>
+    <rect x="346" y="290" width="100" height="40" rx="6"/>
+    <rect x="554" y="290" width="100" height="40" rx="6"/>
+  </g>
+  <g class="label left">
+    <text x="216" y="314">&gt;_ t1</text>
+    <text x="358" y="314">&gt;_ t2</text>
+    <text x="566" y="314">&gt;_ box/t3</text>
+  </g>
+  <g class="light">
+    <circle cx="288" cy="310" r="5" class="ok"/>
+    <circle cx="430" cy="310" r="5" class="ok"/>
+    <circle cx="638" cy="310" r="5" class="wait"/>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw view"></i>view, a thin client</span>
+  <span><i class="sw core"></i>core</span>
+  <span><i class="sw holder"></i>holder process</span>
+  <span><i class="sw term"></i>terminal</span>
+  <span><i class="ln cut"></i>can be cut, nothing below ends</span>
+  <span><i class="ln"></i>must hold</span>
+  <span><i class="dot ok"></i>working</span>
+  <span><i class="dot wait"></i>blocked</span>
+</div>

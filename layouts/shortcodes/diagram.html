@@ -1,0 +1,18 @@
+{{- /* A drawn diagram in a post or a chapter.
+
+       {{< diagram "herdr-layers" "One line that says what to look at." >}}
+
+       The first argument names a partial in layouts/partials/diagrams/. The
+       partial holds one inline SVG and, when the drawing uses colour to mean
+       something, a legend. The second argument is the caption.
+
+       A diagram is a drawing. Anything the reader types or sees on a screen
+       goes in a fenced code block instead, never in a diagram. The look
+       follows the Zoocraft map: a dotted grid stage, rounded boxes filled by
+       role, and the legend in a band under the drawing so it never covers
+       it. The style is .diagram in assets/css/post.css. */ -}}
+{{- $name := .Get 0 -}}
+<figure class="diagram">
+  {{ partial (printf "diagrams/%s.html" $name) . }}
+  {{ with .Get 1 }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
