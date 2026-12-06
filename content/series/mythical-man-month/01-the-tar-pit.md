@@ -24,7 +24,7 @@ Brooks drew a grid showing how much harder it is to build a real product than a 
 * **Top right, 3x.** A module built for system integration, but not productised.
 * **Bottom right, 9x.** A battle tested, component grade product that others can depend on.
 
-![Brooks's matrix of software effort. A program on its own is one unit. Add interfaces and integration and it is three. Add testing, documentation and generalisation and it is three. Do both and it is nine.](/images/brooks-9x-efforts.svg)
+{{< diagram "brooks-effort-matrix" "Brooks's matrix of software effort. A program on its own is one unit. Add interfaces and integration and it is three. Add testing, documentation and generalisation and it is three. Do both and it is nine." >}}
 
 Read the matrix along its two axes and it comes down to two kinds of work. Across is integration, down is productisation, and each one triples the cost on its own.
 
@@ -37,7 +37,7 @@ Fifty years on, the four corners are exactly where Brooks left them. What has sh
 
 The other eight have not vanished. They are queued behind a much faster front end, and they get paid in maintenance, after launch, when the complaints arrive, or in the next rewrite.
 
-![The same four cells read for AI agents. The zone names came from a model I asked for help, not from Brooks. Top left, AI home field, quick scripts. Top right, sneaky sticky zone, code wired to APIs and databases. Bottom left, debt disaster, long lived tooling. Bottom right, the modern tar pit, large systems.](/images/ai-brooks-matrix.svg)
+{{< diagram "ai-brooks-matrix" "The same four cells read for AI agents. The zone names came from a model I asked for help, not from Brooks." >}}
 
 * **Top left, 1x.** AI's home field. Quick scripts, tiny demos, disposable code. Cheap to make, and cheap to throw away.
 * **Bottom left, 3x.** The debt disaster. Tools that have to last, where debt gets in between tasks even under a good harness.

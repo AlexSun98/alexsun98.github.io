@@ -1,0 +1,68 @@
+{{- /* The same four cells as the Brooks effort matrix, read for AI agents.
+       Same HTML grid, so it stacks on a phone. Lime marks the corner where
+       agents made the work cheap. The other fills match the Brooks matrix.
+       The wording is Alex's, kept from the earlier SVG. */ -}}
+<div class="stage">
+<div class="mx-head">
+  <p class="mx-title">The AI Brooks matrix</p>
+  <p class="mx-subtitle">Navigating software friction in the age of AI Agents</p>
+</div>
+<div class="matrix">
+  <div class="mx-axis x">System complexity (APIs, DBs, Microservices) <b>×3</b></div>
+  <div class="mx-axis y">Production rigour (Testing, Docs, Maintenance) <b>×3</b></div>
+
+  <div class="mx-cell tl lime">
+    <p class="mx-tag"><b>1x</b> top-left • super easy</p>
+    <h4>AI Home Field</h4>
+    <p class="mx-lead">This is AI's absolute jam.</p>
+    <ul>
+      <li>Quick scripts &amp; throwaway demos</li>
+      <li>Single file, instant execution</li>
+      <li>Disposable single-use code</li>
+    </ul>
+    <p class="mx-foot">Cost: A fraction of before • Velocity: Minutes</p>
+  </div>
+
+  <div class="mx-cell tr sky">
+    <p class="mx-tag"><b>3x</b> top-right • tricky</p>
+    <h4>Sneaky Sticky Zone</h4>
+    <p class="mx-lead">Looks fast until connections shift.</p>
+    <ul>
+      <li>Hooking scripts to APIs &amp; DBs</li>
+      <li>Prompt makes wiring feel smooth</li>
+      <li>One interface change = full cascade break</li>
+    </ul>
+    <p class="mx-foot">Trap: Illusion of integration stability</p>
+  </div>
+
+  <div class="mx-cell bl yellow">
+    <p class="mx-tag"><b>3x</b> bottom-left • messy</p>
+    <h4>Debt Disaster</h4>
+    <p class="mx-lead">Instant long-term technical debt.</p>
+    <ul>
+      <li>Personal tools meant to last long-term</li>
+      <li>AI dumps code without tests or docs</li>
+      <li>Zero edge-case handling included</li>
+    </ul>
+    <p class="mx-foot">Result: You inherited unmaintainable bloat</p>
+  </div>
+
+  <div class="mx-cell br coral">
+    <p class="mx-tag"><b>9x</b> bottom-right • the big one</p>
+    <h4>The Modern Tar Pit</h4>
+    <p class="mx-lead">Generated far faster than it can be understood.</p>
+    <ul>
+      <li>Large enterprise-grade systems</li>
+      <li>Code is generated fast, but nobody understands it</li>
+      <li>Massive context loss &amp; ghost bugs</li>
+    </ul>
+    <p class="mx-foot">Brain Status: Totally Overloaded</p>
+  </div>
+</div>
+</div>
+<div class="legend">
+  <span><i class="sw lime"></i>cheap now</span>
+  <span><i class="sw sky"></i>integration</span>
+  <span><i class="sw yellow"></i>productisation</span>
+  <span><i class="sw coral"></i>both</span>
+</div>

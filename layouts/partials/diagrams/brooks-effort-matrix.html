@@ -1,0 +1,69 @@
+{{- /* Brooks's effort matrix from The Tar Pit. Built as an HTML grid, not an
+       SVG, so the text wraps and the four cells stack into one column on a
+       phone. Fill means which kind of work a cell adds: sky for integration,
+       yellow for productisation, coral for both. The wording is Alex's, kept
+       from the earlier SVG. */ -}}
+<div class="stage">
+<div class="mx-head">
+  <p class="mx-title">The evolution of software effort</p>
+  <p class="mx-subtitle">Fred Brooks' Mythical Man-Month Matrix (1x → 9x Complexity)</p>
+</div>
+<div class="matrix">
+  <div class="mx-axis x">Interfaces &amp; integration <b>×3</b></div>
+  <div class="mx-axis y">Testing &amp; documentation <b>×3</b></div>
+
+  <div class="mx-cell tl">
+    <p class="mx-tag"><b>1x</b> top left</p>
+    <h4>A Program</h4>
+    <p class="mx-sub">Standalone Utility</p>
+    <ul>
+      <li>Written in isolation</li>
+      <li>Solves a single specific problem</li>
+      <li>Run only by the author</li>
+    </ul>
+    <p class="mx-foot">Base Effort = 1 Unit</p>
+  </div>
+
+  <div class="mx-cell tr sky">
+    <p class="mx-tag"><b>3x</b> top right</p>
+    <h4>Programming System</h4>
+    <p class="mx-sub">Component in a Larger Array</p>
+    <ul>
+      <li>Strict interface definitions</li>
+      <li>Integrated with other components</li>
+      <li>Resource &amp; memory constraints</li>
+    </ul>
+    <p class="mx-foot">Requires 3X Effort</p>
+  </div>
+
+  <div class="mx-cell bl yellow">
+    <p class="mx-tag"><b>3x</b> bottom left</p>
+    <h4>Programming Product</h4>
+    <p class="mx-sub">Generalised &amp; Maintained</p>
+    <ul>
+      <li>Thoroughly tested &amp; debugged</li>
+      <li>Full documentation</li>
+      <li>Usable &amp; extendable by anyone</li>
+    </ul>
+    <p class="mx-foot">Requires 3X Effort</p>
+  </div>
+
+  <div class="mx-cell br coral">
+    <p class="mx-tag"><b>9x</b> bottom right</p>
+    <h4>Programming System Product</h4>
+    <p class="mx-sub">The Ultimate Goal (Production Grade)</p>
+    <ul>
+      <li>Both a System AND a Product</li>
+      <li>Full interface specs + complete testing</li>
+      <li>High maintenance &amp; integration cost</li>
+    </ul>
+    <p class="mx-foot">Total Cost = 3 × 3 = 9X Effort</p>
+  </div>
+</div>
+</div>
+<div class="legend">
+  <span><i class="sw"></i>base program</span>
+  <span><i class="sw sky"></i>adds integration</span>
+  <span><i class="sw yellow"></i>adds productisation</span>
+  <span><i class="sw coral"></i>adds both</span>
+</div>

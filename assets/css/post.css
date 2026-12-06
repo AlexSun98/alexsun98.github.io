@@ -671,6 +671,131 @@
 .diagram .legend .dot { width: 10px; height: 10px; border: 1.5px solid var(--line); border-radius: 50%; }
 .diagram .legend .fr { width: 18px; height: 12px; border-radius: 3px; border: 2px dashed var(--coral); background: rgba(239,112,101,0.14); }
 .diagram .legend .fr.good { border-color: #3f8f1f; background: rgba(181,242,106,0.22); }
+.diagram .legend .sw.sky { background: var(--sky); }
+.diagram .legend .sw.yellow { background: var(--yellow); }
+.diagram .legend .sw.coral { background: var(--coral-soft); }
+.diagram .legend .sw.lime { background: var(--lime); }
+
+/* Matrix. A two by two grid of cards with an axis along the top and one down
+   the left. It is HTML, not SVG, so the text wraps on a narrow screen, and
+   under the phone breakpoint the cards stack in one column with the axes
+   written as two plain lines above them. */
+.diagram .matrix {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: ". x x" "y tl tr" "y bl br";
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink);
+}
+.diagram .mx-axis {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.diagram .mx-axis b { color: var(--ink); white-space: nowrap; }
+.diagram .mx-axis.x { grid-area: x; text-align: center; }
+.diagram .mx-axis.x b::after { content: " →"; }
+.diagram .mx-axis.y {
+  grid-area: y;
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+/* Vertical text turns the right arrow to point down. */
+.diagram .mx-axis.y b::after { content: " →"; }
+.diagram .mx-cell {
+  padding: 10px 12px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.diagram .mx-cell.tl { grid-area: tl; }
+.diagram .mx-cell.tr { grid-area: tr; }
+.diagram .mx-cell.bl { grid-area: bl; }
+.diagram .mx-cell.br { grid-area: br; }
+.diagram .mx-cell.sky { background: var(--sky); }
+.diagram .mx-cell.yellow { background: var(--yellow); }
+.diagram .mx-cell.coral { background: var(--coral-soft); }
+.diagram .mx-cell.lime { background: var(--lime); }
+.md .diagram .mx-cell .mx-tag {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.diagram .mx-tag b {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: none;
+  background: var(--ink);
+  color: var(--paper);
+}
+.md .diagram .mx-cell h4 {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+.diagram .mx-head { margin: 0 0 12px; text-align: center; font-family: 'JetBrains Mono', monospace; }
+.md .diagram .mx-head p { margin: 0; text-align: center; }
+.md .diagram .mx-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.md .diagram .mx-subtitle { font-size: 11.5px; line-height: 1.45; color: var(--ink-soft); }
+.md .diagram .mx-cell .mx-sub,
+.md .diagram .mx-cell .mx-lead,
+.md .diagram .mx-cell .mx-foot {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: left;
+}
+.md .diagram .mx-cell .mx-sub { margin-top: -4px; color: var(--ink-soft); }
+.md .diagram .mx-cell .mx-lead { font-weight: 700; color: var(--ink); }
+.md .diagram .mx-cell .mx-foot {
+  margin: auto 0 0;
+  padding: 5px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: rgba(253,252,245,0.7);
+  font-weight: 700;
+  color: var(--ink);
+}
+.md .diagram .mx-cell ul { margin: 0 0 8px; padding-left: 16px; }
+.md .diagram .mx-cell li {
+  margin: 0 0 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .diagram .matrix {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "x" "y" "tl" "tr" "bl" "br";
+    gap: 10px;
+  }
+  .diagram .mx-axis.x,
+  .diagram .mx-axis.y { text-align: left; }
+  .diagram .mx-axis.y { writing-mode: horizontal-tb; margin-top: -6px; }
+  .diagram .mx-axis.y b::after { content: " ↓"; }
+}
 .md figure.diagram figcaption {
   padding: 8px 12px 10px;
   border-top: 1px solid rgba(21,20,21,0.15);
