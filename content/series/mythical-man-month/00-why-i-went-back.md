@@ -77,8 +77,6 @@ An agent is software made of a model plus a loop, so the same limit applies. Whe
 
 Looking back after finishing the whole book, the 1975 original has not aged at all. It was waiting for its third generation of readers.
 
-Next, [the tar pit, and why software engineering is uniquely difficult](/series/mythical-man-month/01-the-tar-pit/).
-
 ## References
 
 * Frederick P. Brooks Jr, The Mythical Man-Month, 1975, and No Silver Bullet,
