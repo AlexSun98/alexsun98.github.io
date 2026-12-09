@@ -910,7 +910,7 @@ if (SNAPSHOT) { var shortBase = document.createElement('base'); shortBase.href =
 var OWN = {
   human: { tag: 'PERSON', c: 'var(--human)', bg: 'var(--human-bg)', name: 'Person' },
   zoo:   { tag: 'MINE', c: 'var(--zoo)', bg: 'var(--zoo-bg)', name: 'Mine: Zoocraft and Mustr' },
-  eng:   { tag: 'AWS AI-DLC', c: 'var(--eng)', bg: 'var(--eng-bg)', name: 'AWS AI-DLC: made by AWS, the default method engine' },
+  eng:   { tag: 'AI-DLC', c: 'var(--eng)', bg: 'var(--eng-bg)', name: 'AI-DLC: made by AWS, the default method engine' },
   plug:  { tag: 'PLUGIN', c: 'var(--plug)', bg: 'var(--plug-bg)', name: 'Plugin: my add-on inside AI-DLC' },
   ext:   { tag: 'EXTERNAL', c: 'var(--ext)', bg: 'var(--ext-bg)', name: 'External: not mine' }
 };
@@ -928,7 +928,7 @@ var M = {
   zk:    { t: 'person', o: 'human', n: 'Zookeeper', k: 'Person', d: 'You, the person who runs the factory. You give the work, you answer each gate, and you sign off the prototype page. You can do it at the desk or from the phone.' },
   author:{ t: 'person', o: 'human', n: 'Plugin author', k: 'Person, or a Zoo agent', d: 'The plugin author writes a plugin (an add-on). They keep it in git beside the skill it serves.' },
   zoo:   { t: 'system', o: 'zoo', n: 'Zoocraft', k: 'Software system: the factory', open: 'zc', d: 'Zoocraft is the software factory. A ticket goes in and a pull request, ready to merge, comes out. Mustr is its operations layer: it hands out the work, runs each ticket by its recipe (SOP), and stops at each gate. The kernel is herdr-core.' },
-  aidlc: { t: 'system', o: 'eng', n: 'AWS AI-DLC', k: 'Software system: the default method engine', open: 'ac', d: 'AI-DLC is the default method engine of Zoocraft: the AWS method that it uses to build software. Its full name is AI-Driven Development Life Cycle. It has 33 stages in 5 phases. Each stage that runs after Initialization ends at a human gate, a stop where you decide. It also has sensors, which are automatic checks, and an audit. Plugins add to it, and another engine can take its place.' },
+  aidlc: { t: 'system', o: 'eng', n: 'AI-DLC', k: 'Software system: the default method engine', open: 'ac', d: 'AI-DLC is the default method engine of Zoocraft: the AWS method that it uses to build software. Its full name is AI-Driven Development Life Cycle. It has 33 stages in 5 phases. Each stage that runs after Initialization ends at a human gate, a stop where you decide. It also has sensors, which are automatic checks, and an audit. Plugins add to it, and another engine can take its place.' },
   cc:    { t: 'system', o: 'ext', n: 'Claude Code', k: 'Software system: agent harness', d: 'Claude Code runs the agent sessions. It loads the AI-DLC skills, hooks and subagents.' },
   git:   { t: 'system', o: 'ext', n: 'Git and pull requests', k: 'Software system: git host', d: 'Git holds the product code, the branch of each ticket and its pull request. It also holds the AI-DLC records under aidlc/spaces.' },
   jira:  { t: 'system', o: 'ext', n: 'Jira', k: 'Software system: tickets', d: 'Jira is where the work comes from. When you are away, the off-desk loop can also post a brief as a comment and read your reply.' },
@@ -1257,7 +1257,7 @@ var R = {
 var VIEWS = [
   /* ---------------- structure ---------------- */
   { id: 'ctx', grp: 'tree', lvl: 'C1', title: 'Zoocraft in context',
-    breath: '<b>Zoocraft</b> is a software factory: a ticket goes in, and a pull request that is ready to merge comes out. Its <b>default method engine</b> is <b>AWS AI-DLC</b>, a method from AWS. Mustr runs each ticket through it, and you can tune it, extend it or replace it. Both run inside <b>Claude Code</b>, the program that runs the agents. Click a box with "Open" to zoom in.',
+    breath: '<b>Zoocraft</b> is a software factory: a ticket goes in, and a pull request that is ready to merge comes out. Its <b>default method engine</b> is <b>AI-DLC</b>, a method from AWS. Mustr runs each ticket through it, and you can tune it, extend it or replace it. Both run inside <b>Claude Code</b>, the program that runs the agents. Click a box with "Open" to zoom in.',
     breathShort: 'The factory, its default method engine from AWS, and the systems around them.',
     nodes: [['zk', 0, 1], ['zoo', 1, 1], ['aidlc', 2, 1], ['cc', 3, 1], ['jira', 1, 0], ['git', 2, 0], ['tg', 1, 2], ['llm', 3, 0], ['ds', 0, 0], ['herdr', 2, 2]],
     rels: [['cc_llm'], ['zoo_ds'], ['zoo_herdr', { pts: [[695, 415], [750, 415], [750, 592.5], [805, 592.5]], lp: [750, 545] }], ['zk_zoo'], ['zk_tg'], ['zoo_tg'], ['zoo_jira'], ['zoo_aidlc', { key: 1 }], ['aidlc_cc'], ['zoo_git'], ['cc_git'],
@@ -1314,10 +1314,10 @@ var VIEWS = [
     rels: [['page_menu'], ['menu_fn'], ['fn_cell']],
     notes: '<p>The spec lives in the same file as the prototype, on purpose. A person signs off what they can click, and the check proves that the spec and the prototype agree.</p>' },
 
-  { id: 'ac', grp: 'tree', up: 'ctx', lvl: 'C2', title: 'AWS AI-DLC containers',
+  { id: 'ac', grp: 'tree', up: 'ctx', lvl: 'C2', title: 'AI-DLC containers',
     breath: 'AI-DLC has <b>no server</b>. It is a set of files that <b>Claude Code</b> loads: <b>skills</b>, <b>hooks</b> and <b>tools</b>. With them come a compiled <b>stage graph</b>, the list of its stages, and its <b>records in the repo</b>.',
     breathShort: 'Skills, hooks, tools, the stage graph and the records.',
-    bnd: [[1, 0, 3, 2, 'AWS AI-DLC 2.11.5 [Software system]']],
+    bnd: [[1, 0, 3, 2, 'AI-DLC 2.11.5 [Software system]']],
     nodes: [['cc', 0, 1, { h: 590 }], ['hooks', 1, 0], ['tools', 2, 0], ['acli', 3, 0], ['skills', 1, 1], ['graph', 2, 1], ['rt', 3, 1], ['state', 1, 2], ['pstore', 3, 2], ['condr', 1, 3], ['psrc', 3, 3]],
     rels: [['cc_hooks'], ['cc_skills'], ['hooks_tools'], ['skills_tools'], ['tools_graph'], ['rt_graph'], ['acli_rt'], ['pstore_rt'], ['skills_state'], ['condr_state'], ['psrc_pstore']],
     notes: '<p>Each thing that decides in AI-DLC is a file that you can read. That is why a plugin can add to it. It is also why Zoocraft can follow it: Zoocraft reads one state file.</p><h3>What to notice</h3><ul><li>A plugin goes in at the bottom right, in this order: source, build, plugin root, sync, runtime, graph.</li><li>The records are in the product repo, so they travel with the code.</li></ul>' },
@@ -1442,20 +1442,20 @@ var GLOSS = [
   ['Zoocraft', 'Off-desk', [], 'When you are away, the Chief of Staff loop sends each question to your phone and types your reply into the session.'],
   ['Zoocraft', 'Ticket box', ['box', 'boxes'], 'A private copy of the code for one ticket (a git worktree), with its own agent session.'],
   ['Zoocraft', 'Hub', [], 'The panel in the Herdr window that holds the Zoo board (a Herdr mod). It shows each run and each gate that waits for you.'],
-  ['AWS AI-DLC', 'AI-DLC', [], 'AI-Driven Development Life Cycle: a method from AWS, and the program that runs it. It takes a piece of work through stages. At the end of each stage, a gate, a person answers.'],
-  ['AWS AI-DLC', 'Intent', ['intents'], 'One piece of work that AI-DLC runs, for example one feature.'],
-  ['AWS AI-DLC', 'Stage', ['stages'], 'One step of the AWS method, with a number, for example 2.5 refined-mockups. The stages are grouped in 5 phases. Each stage ends at a gate.'],
-  ['AWS AI-DLC', 'Gate', ['gates'], 'A stop at the end of a stage, where the work waits for a person. The person answers Approve or Request Changes.'],
-  ['AWS AI-DLC', 'Human turn', [], 'A message that a person types into the session. A gate opens only after one.'],
-  ['AWS AI-DLC', 'Sensor', ['sensors'], 'An automatic check inside AI-DLC: a command that checks a file. An advisory sensor only warns. A blocking sensor keeps the gate closed until it passes.'],
-  ['AWS AI-DLC', 'Audit', [], 'The log of an intent: each gate and stage event, with the words of the person.'],
-  ['AWS AI-DLC', 'Stage graph', [], 'The list of all stages, compiled by the engine, with what each stage writes (produces) and reads (consumes).'],
-  ['AWS AI-DLC', 'Unit', ['units'], 'One slice of the work that one agent can build on its own. Stage 2.7 cuts the work into Units.'],
-  ['AWS AI-DLC', 'Hook', ['hooks'], 'A script that Claude Code runs when a set event happens. AI-DLC uses hooks to keep its rules.'],
-  ['AWS AI-DLC', 'Conductor skill', ['orchestrator'], 'The main session of AI-DLC: the aidlc skill in the main agent session. It follows the stage graph, and only it starts another agent. It is not the conductor of Mustr. The conductor of Mustr is code.'],
-  ['AWS AI-DLC', 'Lead agent', ['lead agents'], 'The agent of the engine that does the work of a stage and owns its output. Each stage has one.'],
-  ['AWS AI-DLC', 'Reviewer agent', ['reviewer agents'], 'An agent of the engine that checks the output of a stage from outside: it did not make the work. It says READY or NOT-READY, and it writes no artifact.'],
-  ['AWS AI-DLC', 'Stage mode', [], 'How the conductor skill works with the agents of a stage: inline, subagent, pipeline or mob.'],
+  ['AI-DLC', 'AI-DLC', [], 'AI-Driven Development Life Cycle: a method from AWS, and the program that runs it. It takes a piece of work through stages. At the end of each stage, a gate, a person answers.'],
+  ['AI-DLC', 'Intent', ['intents'], 'One piece of work that AI-DLC runs, for example one feature.'],
+  ['AI-DLC', 'Stage', ['stages'], 'One step of the AWS method, with a number, for example 2.5 refined-mockups. The stages are grouped in 5 phases. Each stage ends at a gate.'],
+  ['AI-DLC', 'Gate', ['gates'], 'A stop at the end of a stage, where the work waits for a person. The person answers Approve or Request Changes.'],
+  ['AI-DLC', 'Human turn', [], 'A message that a person types into the session. A gate opens only after one.'],
+  ['AI-DLC', 'Sensor', ['sensors'], 'An automatic check inside AI-DLC: a command that checks a file. An advisory sensor only warns. A blocking sensor keeps the gate closed until it passes.'],
+  ['AI-DLC', 'Audit', [], 'The log of an intent: each gate and stage event, with the words of the person.'],
+  ['AI-DLC', 'Stage graph', [], 'The list of all stages, compiled by the engine, with what each stage writes (produces) and reads (consumes).'],
+  ['AI-DLC', 'Unit', ['units'], 'One slice of the work that one agent can build on its own. Stage 2.7 cuts the work into Units.'],
+  ['AI-DLC', 'Hook', ['hooks'], 'A script that Claude Code runs when a set event happens. AI-DLC uses hooks to keep its rules.'],
+  ['AI-DLC', 'Conductor skill', ['orchestrator'], 'The main session of AI-DLC: the aidlc skill in the main agent session. It follows the stage graph, and only it starts another agent. It is not the conductor of Mustr. The conductor of Mustr is code.'],
+  ['AI-DLC', 'Lead agent', ['lead agents'], 'The agent of the engine that does the work of a stage and owns its output. Each stage has one.'],
+  ['AI-DLC', 'Reviewer agent', ['reviewer agents'], 'An agent of the engine that checks the output of a stage from outside: it did not make the work. It says READY or NOT-READY, and it writes no artifact.'],
+  ['AI-DLC', 'Stage mode', [], 'How the conductor skill works with the agents of a stage: inline, subagent, pipeline or mob.'],
   ['Plugins', 'Plugin', ['plugins'], 'An add-on: a folder that adds to AI-DLC and changes nothing of its code.'],
   ['Plugins', 'Overlay', ['overlays', 'contribution', 'contributions'], 'A file that adds to a core stage: steps, produces, consumes or sensors.'],
   ['Plugins', 'Anchor', ['anchors'], 'Where an overlay puts its text: after-step:N, before-step:N, end-of-steps, in:<section> or after-preflight.'],
@@ -1473,7 +1473,7 @@ var GLOSS = [
   ['Pipeline', 'Engine gate', ['engine gates'], 'AI-DLC asks you, in order. Each answer opens the next stage.'],
   ['Pipeline', 'Contract', ['contracts'], 'What a file must contain, so that the next step can rely on it. Here: the fields of a file that one step writes and another reads.'],
   ['Pipeline', 'Frozen', [], 'Fixed at the Prototype sign-off. A change needs a new sign-off of the difference.'],
-    ['Zoocraft', 'Zoo roles', [], 'The nicknames of the one team: Collie, Weaver, Owl, Hawk, Capy, Raccoon, Octo, Peacock, Otter, Badger, Beaver, Ant, Goose, Tortoise, Pango and Meerkat. Each is an agent of AWS AI-DLC or its conductor skill, except Meerkat, which is mine. Mustr adds seats, not a second team.'],
+    ['Zoocraft', 'Zoo roles', [], 'The nicknames of the one team: Collie, Weaver, Owl, Hawk, Capy, Raccoon, Octo, Peacock, Otter, Badger, Beaver, Ant, Goose, Tortoise, Pango and Meerkat. Each is an agent of AI-DLC or its conductor skill, except Meerkat, which is mine. Mustr adds seats, not a second team.'],
   ['Zoocraft', 'Seat', ['seats'], 'A place where an agent session runs. A seat is a role file of Mustr with no persona. It says which agent CLI and model the session uses, with which permission, and in which worktree. An SOP names a seat for a step.']
 ];
 
@@ -2569,7 +2569,7 @@ svg.addEventListener('mouseleave', function () { if (S.hover) { S.hover = null; 
 svg.addEventListener('keydown', function (ev) { if (!isGraph(cur())) return; if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('.node, .rel')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 
 /* ---------- The contracts: every file between steps, by who owns its format ---------- */
-var FILE_GROUPS = [['Mustr owns the format', ['run', 'sop']], ['Outside tools: Jira, git, GitHub', ['ext']], ['AWS AI-DLC owns the format', ['eng']], ['Proposed', ['plan']]];
+var FILE_GROUPS = [['Mustr owns the format', ['run', 'sop']], ['Outside tools: Jira, git, GitHub', ['ext']], ['AI-DLC owns the format', ['eng']], ['Proposed', ['plan']]];
 function renderFiles() {
   defs();
   var colW = 300, maxY = 0;
@@ -2631,7 +2631,7 @@ function inspectPipeDefault() {
 
 
 /* ==========================================================================================
-   The one team: the stages and the agents of AWS AI-DLC.
+   The one team: the stages and the agents of AI-DLC.
    Zoocraft has one team: the agents that the engine ships. An animal name is a nickname of
    one of them. Mustr adds seats, not people: a seat is a role file with no persona.
    STAGES is made by a script from the engine on this machine, AI-DLC 2.11.5:
@@ -2860,7 +2860,7 @@ var OWNERS = {
   you:   { n: 'You', tone: 'human', tag: 'you' },
   ours:  { n: 'Mine: Zoocraft and Mustr', tone: 'ours', tag: 'ours' },
   herdr: { n: 'Herdr: upstream, open source', tone: 'herdr', tag: 'Herdr' },
-  aidlc: { n: 'AWS AI-DLC: upstream, open source', tone: 'engine', tag: 'AI-DLC' },
+  aidlc: { n: 'AI-DLC: upstream, open source', tone: 'engine', tag: 'AI-DLC' },
   ext:   { n: 'Outside: not mine', tone: 'ext', tag: 'outside' }
 };
 var STATES = { built: 'built', part: 'in part', plan: 'planned' };
@@ -2885,7 +2885,7 @@ var LAYERS = [
     d: 'Mustr runs the factory. It hands out the work, runs each ticket by its recipe (SOP), and stops at each gate. It also holds the rules: who decides, and how an agent works. It has no window and works with the window closed.',
     may: 'Starts and reads terminals through the kernel (herdr-core). Plugs engines in through ports. Calls outside systems through adapters, one adapter file for each system.', never: 'Draws. Depends on a mod or a layout.' },
   { id: 'engines', no: 2, n: 'Engines', role: 'Plugged into the harness', h: 150,
-    d: 'This layer holds what the harness (the guard rails around an agent) can replace. These are the method engine (AWS AI-DLC) and the agent CLI. Each has a version. Each runs inside a terminal of the kernel.',
+    d: 'This layer holds what the harness (the guard rails around an agent) can replace. These are the method engine (AI-DLC) and the agent CLI. Each has a version. Each runs inside a terminal of the kernel.',
     may: 'Runs in a terminal. Reports its status. Calls a model.', never: 'Knows the SOP (the recipe), the run or the gate that started it.' },
   { id: 'kernel', no: 1, n: 'Kernel', role: 'herdr-core', h: 110,
     d: 'The kernel runs each program in a terminal that stays alive. It keeps the status that the program reports and sends each change to its clients.',
@@ -3509,7 +3509,7 @@ function drawRoles(mode) {
         else if (r.agent) pinBadge(g, r.agent, bx.x + 9, bx.y + 9, 24);
         else el('text', { x: bx.x + 12, y: bx.y + 25, style: (r.lane === 'code' ? 'font-family:var(--mono);' : '') + 'font-size: var(--text-xs);font-weight:700;fill:' + t.c }, g, r.lane === 'code' ? '{ }' : 'AI');
         el('text', { x: bx.x + 38, y: bx.y + 25, 'class': 't-b' }, g, r.n);
-        el('text', { x: bx.x + W - 10, y: bx.y + 19, 'text-anchor': 'end', 'class': 'own', style: 'fill:' + t.c }, g, r.agent ? (AGENTS[r.agent].own === 'ours' ? 'MINE' : 'AWS AI-DLC') : r.group === 'human' ? 'YOU' : 'MINE');
+        el('text', { x: bx.x + W - 10, y: bx.y + 19, 'text-anchor': 'end', 'class': 'own', style: 'fill:' + t.c }, g, r.agent ? (AGENTS[r.agent].own === 'ours' ? 'MINE' : 'AI-DLC') : r.group === 'human' ? 'YOU' : 'MINE');
         wrapText(g, r.job, bx.x + 12, bx.y + 46, W - 24, 't-s', 16, 2);
         var n = stepsOfRole(mode, id).length;
         if (n) tag(g, bx.x + 12, bx.y + H - 30, plural(n, 'step') + ' in this flow', t.c);
@@ -3602,7 +3602,7 @@ var ADD_SEQ = [
   ['team', 'engine', 'The check of the member says pass or fail.'],
   ['engine', 'you', 'On a pass, the gate opens for you.']
 ];
-var ADD_LANES = [['you', 'You', 'write and decide', 'human'], ['plugin', 'The plugin', 'ours', 'ours'], ['engine', 'The engine', 'AWS AI-DLC', 'engine'], ['team', 'The team', 'in a session', 'engine']];
+var ADD_LANES = [['you', 'You', 'write and decide', 'human'], ['plugin', 'The plugin', 'ours', 'ours'], ['engine', 'The engine', 'AI-DLC', 'engine'], ['team', 'The team', 'in a session', 'engine']];
 /* [name, one plain line, the detail, the file] */
 var ADD_STEPS = [
   ['Write the member', 'One Markdown file: its name, its job, its model, and how it works.', 'An agent goes in the folder agents/ of the plugin. The file has a head (name, display name, plugin, description, model) and a body: its responsibilities, the stages that it supports, and its principles. A member that is a skill, as Meerkat is, has a skill folder and no agent file.', 'agents/<name>-agent.md'],
@@ -3616,7 +3616,7 @@ var ADD_STEPS = [
 function docAddMember() {
   var cell = function (x) { return '<td>' + x + '</td>'; };
   var h = '<h2>How to add a team member</h2>'
-    + '<p class="lead">The team is the agents of AWS AI-DLC. A new member joins through a plugin of the engine. No code of the engine changes.</p>'
+    + '<p class="lead">The team is the agents of AI-DLC. A new member joins through a plugin of the engine. No code of the engine changes.</p>'
     + '<div class="facts"><span><b>1</b> plugin for each new member</span><span><b>2</b> ways to join a flow</span><span><b>0</b> changes in the engine</span></div>'
     + '<h3>From a file to a turn in a stage</h3><p class="dim">Read from top to bottom. An arrow goes from the one that acts to the one that gets it.</p>'
     + '<div class="useq-wrap">' + useSeq(ADD_SEQ, ADD_LANES, 'A new member, from its file to its turn in a stage') + '</div>'
@@ -3632,7 +3632,7 @@ function docAddMember() {
     + '<tr>' + cell('<b>A new gate for you</b>') + cell('No') + cell('Yes, one') + '</tr>'
     + '<tr>' + cell('<b>The member is</b>') + cell('A skill: its steps run in the session of the stage') + cell('An agent with a file of its own') + '</tr>'
     + '<tr>' + cell('<b>A turn of its own</b>') + cell('No. The lead of the stage runs its steps, and its check runs at the gate') + cell('Yes, as the lead or as a support of the stage') + '</tr>'
-    + '<tr>' + cell('<b>Example</b>') + cell(badge('design-qa', 18) + ' Meerkat, in stage 2.5') + cell('The sample test plugin of AWS AI-DLC: a test stage with a metrics agent') + '</tr></table>'
+    + '<tr>' + cell('<b>Example</b>') + cell(badge('design-qa', 18) + ' Meerkat, in stage 2.5') + cell('The sample test plugin of AI-DLC: a test stage with a metrics agent') + '</tr></table>'
     + '<h3>The example: Meerkat ' + ownPill('ours') + '</h3><ul class="urules">'
     + '<li><b>The member:</b> the Meerkat skill, for design QA. It has no agent file. It is a skill, as Collie is.</li>'
     + '<li><b>Its place:</b> three overlays, on stages 2.5, 2.7 and 3.5. No new stage, so no new gate for you. Peacock, the lead of stage 2.5, runs the steps of Meerkat.</li>'
@@ -3696,7 +3696,7 @@ function seamNo(s) { return SEAMS.indexOf(s) + 1; }
 function seamLink(s) { return '<b>' + seamNo(s) + '</b> ' + jump('layers', 'seam:' + s.id, s.n) + ' <span class="dim">' + esc(PARTS[s.from].n) + ' to ' + esc(PARTS[s.to].n) + '</span>'; }
 function inspectLayersHome() {
   insp.innerHTML = '<div class="kind">Architecture</div><h2>Layers and boundaries</h2>'
-    + '<p class="lead">Zoocraft is the software factory: a ticket goes in, a pull request that is ready to merge comes out. It has five layers. Herdr gives the kernel and the shell host. AWS AI-DLC gives the default method engine. Mustr is mine: it holds the governance (who may decide what), the harness and the SOPs.</p>'
+    + '<p class="lead">Zoocraft is the software factory: a ticket goes in, a pull request that is ready to merge comes out. It has five layers. Herdr gives the kernel and the shell host. AI-DLC gives the default method engine. Mustr is mine: it holds the governance (who may decide what), the harness and the SOPs.</p>'
     + '<p>A card is a part with its own words. A numbered circle is the one contract between two parts. Click a card or a circle.</p>'
     + section('The rules of the layers', '<ol>' + LAYER_RULES.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>')
     + section('The boundaries', '<ul style="list-style:none;margin-left:0">' + SEAMS.map(function (s) { return '<li>' + seamLink(s) + '</li>'; }).join('') + '</ul>')
@@ -3727,7 +3727,7 @@ function inspectSeam(s) {
 function inspectRolesHome() {
   var used = Object.keys(ROLES).filter(function (r) { return !ROLES[r].agent && stepsOfRole(S.mode, r).length; }), team = Object.keys(ROLES).filter(function (r) { return ROLES[r].agent && stepsOfRole(S.mode, r).length; });
   insp.innerHTML = '<div class="kind">Architecture · a part of the harness</div><h2>The team and the seats</h2>'
-    + '<p class="lead">Zoocraft has one team: the agents of AWS AI-DLC. Each of them has an animal name. Mustr adds seats, the places where an agent session runs. An SOP names a seat for a step, and the seat says on which model, with which permission and in which worktree the session runs.</p>'
+    + '<p class="lead">Zoocraft has one team: the agents of AI-DLC. Each of them has an animal name. Mustr adds seats, the places where an agent session runs. An SOP names a seat for a step, and the seat says on which model, with which permission and in which worktree the session runs.</p>'
     + '<p>A run uses ' + plural(used.length, 'role') + ' of Mustr and ' + plural(team.length, 'member') + ' of the team.</p>'
     + section('What a seat holds: a role file', list(ROLE_FILE) + '<p class="dim">It has the same shape as a template of herdr-core. Mustr looks for a role in this order: beside the SOP, then the plugins and the baseline. After that come your own roles, then the templates of hc.</p>')
     + section('Rules', '<ul><li>One team. A persona (the way an agent works and answers) is in the agent file of the engine, and nowhere else.</li><li>An SOP names a seat. It never names a model or a persona.</li><li>The voice that builds does not give the last verdict on its work.</li><li>A reviewer does not see the reasoning of the session that it reviews.</li><li>A human gate has no seat. It waits for you.</li></ul>')
@@ -3841,8 +3841,8 @@ function legend(kind) {
   var arrow = function (c, dash) { return '<path d="M2 11 H28" stroke="' + c + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/><path d="M26 7 L32 11 L26 15 Z" fill="' + c + '"/>'; };
   var head = function (t) { return '<span class="it"><b>' + t + ':</b></span>'; };
   var states = legendItem(box('var(--card)', TONE.ink), 'Solid border: built') + legendItem(box('var(--card)', TONE.ink, 4, '10 3'), 'Long dashes: in part') + legendItem(box('var(--card)', TONE.ink, 4, '5 3'), 'Short dashes: planned');
-  if (kind === 'roles') return head('Who acts') + legendItem(tone('code', 2), 'Code: deterministic') + legendItem(tone('agent', 6), 'Agent: an AI worker acts') + legendItem(tone('human', 6), 'You: a person decides') + legendItem(tone('meerkat', 6), 'My own member: a skill, through a plugin') + legendItem(tone('engine', 6), 'A member of the team: an agent of AWS AI-DLC') + head('State') + states;
-  return head('Who owns it') + legendItem(tone('ours'), 'Mine: Zoocraft, Mustr') + legendItem(tone('herdr'), 'Herdr: upstream') + legendItem(tone('engine'), 'AWS AI-DLC: upstream') + legendItem(tone('ext'), 'Outside') + legendItem(box(TONE.human.c, TONE.human.c, 8), 'You')
+  if (kind === 'roles') return head('Who acts') + legendItem(tone('code', 2), 'Code: deterministic') + legendItem(tone('agent', 6), 'Agent: an AI worker acts') + legendItem(tone('human', 6), 'You: a person decides') + legendItem(tone('meerkat', 6), 'My own member: a skill, through a plugin') + legendItem(tone('engine', 6), 'A member of the team: an agent of AI-DLC') + head('State') + states;
+  return head('Who owns it') + legendItem(tone('ours'), 'Mine: Zoocraft, Mustr') + legendItem(tone('herdr'), 'Herdr: upstream') + legendItem(tone('engine'), 'AI-DLC: upstream') + legendItem(tone('ext'), 'Outside') + legendItem(box(TONE.human.c, TONE.human.c, 8), 'You')
     + head('State') + states
     + head('Boundaries') + legendItem(arrow(TONE.edge), 'A call, from the caller') + legendItem('<circle cx="17" cy="11" r="9" fill="var(--card)" stroke="' + TONE.ink + '" stroke-width="1.5"/><text x="17" y="15" text-anchor="middle" font-size="10" font-weight="700">3</text>', 'One contract. Click it') + legendItem(arrow(TONE.back.c, '5 4'), 'The one call that goes up');
 }
@@ -3986,8 +3986,8 @@ var TEAM = (function () {
   function docTeams() {
     var noNick = IDS.filter(function (a) { return !AGENTS[a].nick && AGENTS[a].kind !== 'conductor'; });
     var h = '<div class="wide"><h2>The team and the seats</h2>'
-      + '<p>Zoocraft has one team: the 14 agents that AWS AI-DLC ships, its conductor skill, and Meerkat. Meerkat is mine: it joins the team through a plugin of the engine. Each member has an animal name. Mustr adds no second team. It adds seats. A seat is a place where an agent session runs, and it has no persona. Its role file says which model, which permission and which worktree (a separate copy of the code) the session uses.</p>';
-    h += '<h3>The team: 15 from AWS AI-DLC, and Meerkat from me</h3><table class="t"><tr><th>Member</th><th>Why this name</th><th>From</th><th>Job</th><th>Leads</th><th>Supports</th><th>Reviews</th><th>Steps</th></tr>';
+      + '<p>Zoocraft has one team: the 14 agents that AI-DLC ships, its conductor skill, and Meerkat. Meerkat is mine: it joins the team through a plugin of the engine. Each member has an animal name. Mustr adds no second team. It adds seats. A seat is a place where an agent session runs, and it has no persona. Its role file says which model, which permission and which worktree (a separate copy of the code) the session uses.</p>';
+    h += '<h3>The team: 15 from AI-DLC, and Meerkat from me</h3><table class="t"><tr><th>Member</th><th>Why this name</th><th>From</th><th>Job</th><th>Leads</th><th>Supports</th><th>Reviews</th><th>Steps</th></tr>';
     IDS.forEach(function (id) {
       var a = AGENTS[id], st = stagesOfAgent(id), all = st.lead.concat(st.sup, st.rev), run = all.filter(function (x) { return !wrapperSkips(x.no); }).length;
       h += '<tr><td>' + agentLink(id) + '</td><td>' + esc(a.why || '') + '</td><td>' + ownPill(a.own === 'ours' ? 'ours' : 'aidlc') + '</td><td>' + esc(a.job) + '</td><td>' + nos(st.lead) + '</td><td>' + nos(st.sup) + (a.kind === 'qa' ? ' (by an overlay)' : '') + '</td><td>' + nos(st.rev) + '</td><td>' + stepsOfAgent(id).map(stepLink).join(', ') + '</td></tr>';
@@ -3995,7 +3995,7 @@ var TEAM = (function () {
     h += '</table><p>' + link('addmember', '', 'How to add a team member') + '</p><h3>The seats of Mustr</h3><table class="t"><tr><th>Seat</th><th>What it is</th><th>Steps</th><th>Voices on it</th></tr>';
     SEATS.forEach(function (id) { h += '<tr><td>' + seatLink(id) + '</td><td>' + esc(ROLES[id].d) + '</td><td>' + stepsOfSeat(id).map(stepLink).join(', ') + '</td><td>' + voicesOfSeat(id).map(agentLink).join(', ') + '</td></tr>'; });
     h += '</table>';
-    h += '<h3>Words with two meanings</h3><table class="t"><tr><th>Word</th><th>In Mustr</th><th>In AWS AI-DLC</th></tr>'
+    h += '<h3>Words with two meanings</h3><table class="t"><tr><th>Word</th><th>In Mustr</th><th>In AI-DLC</th></tr>'
       + '<tr><td><b>conductor</b></td><td>Code, with one process for each run. It runs the SOP (the recipe) and starts each session.</td><td>The aidlc skill in the main agent session. It runs the stages. The engine also names it orchestrator.</td></tr>'
       + '<tr><td><b>role, agent</b></td><td>A role file is a seat: where and how a session runs. No persona.</td><td>An agent is a member of the team: a persona file. It can start no agent itself.</td></tr>'
       + '<tr><td><b>reviewer</b></td><td>The reviewer seat has its own session, and it can only read. Its verdict is a gate.</td><td>A reviewer agent inside a stage. It says READY or NOT-READY. Its findings show at the gate of the stage.</td></tr>'
@@ -4086,7 +4086,7 @@ var TEAM = (function () {
     { id: 'agents', grp: 'tree', up: 'ac', lvl: 'C3', title: 'The one team: the agents of AI-DLC, and Meerkat',
       breath: 'Zoocraft has <b>one team</b>: the 14 agents that the engine ships, and <b>Meerkat</b>, my own member, which joins through a plugin. Each has an animal name. The <b>conductor skill</b> is the main session of the engine. Only it starts another agent. Click a box for its card.',
       breathShort: 'The 14 agents of the engine, the conductor skill, and Meerkat. Each has an animal name.',
-      bnd: [[0, 0, 3, 3, 'The one team: the agents [.claude/agents] and the conductor skill [.claude/skills/aidlc] of AWS AI-DLC 2.11.5, and Meerkat, mine [meerkat plugin]', 0, 'b']],
+      bnd: [[0, 0, 3, 3, 'The one team: the agents [.claude/agents] and the conductor skill [.claude/skills/aidlc] of AI-DLC 2.11.5, and Meerkat, mine [meerkat plugin]', 0, 'b']],
       nodes: [['ag_product-lead', 0, 0], ['ag_orchestrator', 1, 0], ['ag_composer', 2, 0], ['ag_architecture-reviewer', 3, 0],
         ['ag_product', 0, 1], ['ag_design', 1, 1], ['ag_developer', 2, 1], ['ag_architect', 3, 1],
         ['ag_delivery', 0, 2], ['ag_quality', 1, 2], ['ag_aws-platform', 2, 2], ['ag_pipeline-deploy', 3, 2],
@@ -4098,7 +4098,7 @@ var TEAM = (function () {
     { id: 'whois', grp: 'tree', up: 'zc', lvl: 'C3', title: 'Ticket box session: the seats and the one team', rh: 196, extraH: 26,
       breath: 'Who works in a <b>ticket box session</b> (an agent session with a private copy of the code for one ticket)? A <b>seat</b> of Mustr is where the session runs. It sets the model, the permission and the worktree. The <b>team</b> of the engine works inside it. A seat has no persona.',
       breathShort: 'Three seats of Mustr, and the one team that works on them.',
-      bnd: [[0, 0, 0, 3, 'Seats of Mustr [role files, no persona]', 22, 'b'], [1, 0, 3, 6, 'The one team: the agents of AWS AI-DLC [.claude/agents], and Meerkat, mine. An animal name is a nickname', 22, 'b']],
+      bnd: [[0, 0, 0, 3, 'Seats of Mustr [role files, no persona]', 22, 'b'], [1, 0, 3, 6, 'The one team: the agents of AI-DLC [.claude/agents], and Meerkat, mine. An animal name is a nickname', 22, 'b']],
       nodes: [['seat_engine', 0, 0], ['seat_ship', 0, 1], ['seat_review', 0, 3], ['ag_orchestrator', 1, 0], ['ag_product-lead', 1, 2], ['ag_architecture-reviewer', 1, 4], ['ag_composer', 2, 0]].concat(named,
         [['ag_aws-platform', 3, 1], ['ag_pipeline-deploy', 3, 2], ['ag_operations', 3, 3], ['ag_compliance', 3, 4], ['ag_devsecops', 3, 5], ['ag_design-qa', 3, 6]]),
       rels: [['k_seat_orch'], ['w_compose'], ['k_ship_del'], ['k_rev_pl'], ['k_rev_ar'], ['w_rev_product-lead_product'], ['w_rev_product-lead_design'], ['w_rev_architecture-reviewer_architect'], ['w_rev_architecture-reviewer_developer']],
@@ -4196,7 +4196,7 @@ var LV_ICON = { gloss: 'G', src: 'i', open: '?', layers: 'A', roles: 'Z', extend
 /* The menu. Short labels: one line each, the key word first. The full title is the tooltip and the crumb of the view that shows. */
 var NAV_LABEL = { home: 'Start here', layers: 'Layers and boundaries', src: 'How to read this map', roles: 'Team and seats', whois: 'Ticket box: seats and team', teams: 'Team roster and open points',
   ctx: 'Zoocraft: context', zc: 'Zoocraft containers', cond: 'Conductor', run: 'Run: data and rules', sop: 'SOP: data and rules', contracts: 'Files between steps', mk: 'Meerkat skill', page: 'Prototype page',
-  ac: 'AWS AI-DLC: containers', eng: 'Gates, sensors, plugins', intent: 'Intent: data and rules', mkp: 'meerkat plugin', plugin: 'Plugin: data and rules', agents: 'Agents: the one team', stages: 'Stages: who acts',
+  ac: 'AI-DLC: containers', eng: 'Gates, sensors, plugins', intent: 'Intent: data and rules', mkp: 'meerkat plugin', plugin: 'Plugin: data and rules', agents: 'Agents: the one team', stages: 'Stages: who acts',
   'h-ctx': 'Herdr: context', 'h-cont': 'Herdr containers', 'h-core': 'Herdr core components', 'h-app': 'Herdr app components', 'h-use': 'How Mustr uses Herdr', dep: 'Where each part runs',
   pipe: 'Pipeline of a run', f2: 'Prototype sign-off', f3: 'Plugin: from git to stage', f4: 'One stage: who acts', extend: 'Where to change', open: 'Open questions', gloss: 'Glossary' };
 function navLabel(v) { return NAV_LABEL[v.id] || v.title; }
@@ -4456,7 +4456,7 @@ document.getElementById('tinsp').onclick = function () {
 };
 
 /* ---------- The start page: one card for each question that the map answers ---------- */
-GLOSS.forEach(function (g) { if (g[1] === 'Zoo roles') g[3] = 'The animal names of the one team: ' + Object.keys(AGENTS).map(function (id) { return AGENTS[id].nick; }).filter(Boolean).join(', ') + '. Each member is an agent of AWS AI-DLC or its conductor skill, but one: Meerkat is mine, and it joins through a plugin. Mustr adds seats, not a second team.'; });
+GLOSS.forEach(function (g) { if (g[1] === 'Zoo roles') g[3] = 'The animal names of the one team: ' + Object.keys(AGENTS).map(function (id) { return AGENTS[id].nick; }).filter(Boolean).join(', ') + '. Each member is an agent of AI-DLC or its conductor skill, but one: Meerkat is mine, and it joins through a plugin. Mustr adds seats, not a second team.'; });
 /* ---------- The animal badge of a member: a small drawing in a square of 32 by 32 ----------
    K is ink, P is paper. A badge has the soft colour of the kind of its member. */
 function badgeGlyph(id) {
@@ -4490,9 +4490,9 @@ function badgeInner(id) {
 function badge(id, size) { var a = AGENTS[id]; if (!a) return ''; return '<svg class="bdg" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" role="img" aria-label="' + esc(a.nick || a.n) + '">' + badgeInner(id) + '</svg>'; }
 /* A badge pinned on a part of a picture */
 function pinBadge(parent, id, x, y, size) { if (!AGENTS[id]) return; var g = E('g', { 'class': 'bdg', transform: 'translate(' + x + ',' + y + ') scale(' + size / 32 + ')', 'aria-hidden': 'true' }); g.innerHTML = badgeInner(id); parent.appendChild(g); }
-/* ---------- Where a thing comes from: ours, AWS AI-DLC, Herdr, or an outside tool. One label, used on each page ---------- */
+/* ---------- Where a thing comes from: ours, AI-DLC, Herdr, or an outside tool. One label, used on each page ---------- */
 function ownPill(key, who) {
-  var L = { you: ['p-human', 'You'], ours: ['p-ours', 'Mine' + (who ? ': ' + who : '')], aidlc: ['p-engine', 'AWS AI-DLC' + (who ? ': ' + who : '')], herdr: ['p-herdr', 'Herdr: open source'], ext: ['p-ext', 'External' + (who ? ': ' + who : '')] }[key];
+  var L = { you: ['p-human', 'You'], ours: ['p-ours', 'Mine' + (who ? ': ' + who : '')], aidlc: ['p-engine', 'AI-DLC' + (who ? ': ' + who : '')], herdr: ['p-herdr', 'Herdr: open source'], ext: ['p-ext', 'External' + (who ? ': ' + who : '')] }[key];
   return L ? '<span class="pill ' + L[0] + '">' + esc(L[1]) + '</span>' : '';
 }
 /* Who makes an outside system */
@@ -4594,11 +4594,11 @@ function docHome() {
   var tiles = [
     ['ctx', 'What is Zoocraft?', 'A factory for software. A ticket goes in, and a pull request that is ready to merge comes out.', 'Context'],
     ['mu', 'What is Mustr?', 'The part that I built: the operations layer of the factory. It hands out the work, runs each ticket by its recipe, and stops at each gate.', 'What is Mustr'],
-    ['tune', 'Can I change the method engine?', 'AWS AI-DLC is the default. Choose which stages run, turn plugins on or off, or put a different engine in its place.', 'Change the method engine'],
+    ['tune', 'Can I change the method engine?', 'AI-DLC is the default. Choose which stages run, turn plugins on or off, or put a different engine in its place.', 'Change the method engine'],
     ['jobs', 'How is it layered?', 'Ten layers, each with one job: from the cockpit down to the runtime. You can change one layer and leave the others as they are.', 'Factory layers'],
     ['roles', 'Who does the work?', 'One team of AI agents, from the AWS method. Each has an animal name. Mustr adds seats: the places where their sessions run.', 'Team and seats'],
     ['seq', 'What happens in one run?', 'One picture, from the top down: who hands what to whom, and where the run stops for you.', 'A run over time'],
-    ['agents', 'What is inside the engine?', STAGES.length + ' stages and ' + engineAgents() + ' agents of AWS AI-DLC. Each agent has a card.', 'Agents: the one team'],
+    ['agents', 'What is inside the engine?', STAGES.length + ' stages and ' + engineAgents() + ' agents of AI-DLC. Each agent has a card.', 'Agents: the one team'],
     ['h-use', 'What is Herdr to me?', 'Herdr is the desktop app that shows the terminals, and the program below it that keeps them alive. The page shows how Mustr uses it: a picture, one step over time, and each thing in a row.', 'How Mustr uses Herdr']
   ];
   var facts = [[5, 'layers'], [VIEWS.filter(function (v) { return v.grp !== 'hidden'; }).length, 'views'], [TOBE.steps.length, 'steps in a run'], [STAGES.length, 'stages of the engine'], [Object.keys(AGENTS).length, 'members, one team'], [Object.keys(FILES).length, 'files between steps']];
@@ -4623,17 +4623,17 @@ function docTune() {
     ['3. Replace', 'Use a different method engine for the same job.', 'The method engine port of the harness.', 'The SOPs, the seats and the board.']
   ];
   return '<h2>Change the method engine</h2>'
-    + '<p>AWS AI-DLC is the default method engine of Zoocraft. Mustr runs each ticket through it, in the SOP node <code>aidlc</code>. It is a default, not a fixed part. You can change it at three levels, from small to large.</p>'
+    + '<p>AI-DLC is the default method engine of Zoocraft. Mustr runs each ticket through it, in the SOP node <code>aidlc</code>. It is a default, not a fixed part. You can change it at three levels, from small to large.</p>'
     + '<table class="t"><tr><th>Level</th><th>What you change</th><th>Where</th><th>What stays as it is</th></tr>'
     + rows.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>'
     + '<h3>What does not change</h3><ul style="margin-left:20px"><li>A plugin cannot replace or remove a core stage. It can only add.</li><li>A plugin cannot make a gate automatic. A gate that is put to you needs a real reply from you. No agent can answer it.</li><li>A stage that the scope skips has no gate.</li><li>Mustr does not write the records of the engine. It reads one state file.</li></ul>'
-    + '<h3>Why a different engine fits</h3><p>The harness has one port for the method engine. An SOP names a step, not an engine. So another engine can plug into the same port with no change of an SOP. Today the engine in that port is AWS AI-DLC.</p>'
+    + '<h3>Why a different engine fits</h3><p>The harness has one port for the method engine. An SOP names a step, not an engine. So another engine can plug into the same port with no change of an SOP. Today the engine in that port is AI-DLC.</p>'
     + '<h3>Reference</h3><p>AWS publishes AI-DLC as open source. This map follows version 2.11.5.</p><ul style="margin-left:20px">'
     + [['https://awslabs.github.io/aidlc-workflows/', 'AI-DLC Workflows: the documentation'], ['https://github.com/awslabs/aidlc-workflows', 'awslabs/aidlc-workflows: the source on GitHub'], ['https://awslabs.github.io/aidlc-workflows/guide/05-scopes-and-depth/', 'Scopes and depth: which stages run'], ['https://awslabs.github.io/aidlc-workflows/guide/13-customization/', 'Customization: a scope of your own'], ['https://awslabs.github.io/aidlc-workflows/reference/18-plugin-mechanism/', 'The plugin mechanism: what a plugin can add']]
       .map(function (l) { return '<li><a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a></li>'; }).join('') + '</ul>'
     + '<p>' + [['ctx', 'See it in the context'], ['eng', 'Gates, sensors, plugins'], ['intent', 'The scope of an intent'], ['layers', 'The port, in the tech layers']].map(function (l) { return '<button class="link" data-go="' + l[0] + '">' + l[1] + '</button>'; }).join(' · ') + '</p>';
 }
-VIEWS.push({ id: 'tune', grp: 'start', lvl: 'A', doc: 1, title: 'Change the method engine', breath: 'AWS AI-DLC is the <b>default</b>. Three levels of change: tune it, extend it, or replace it.', breathShort: 'Tune, extend or replace the default engine.' });
+VIEWS.push({ id: 'tune', grp: 'start', lvl: 'A', doc: 1, title: 'Change the method engine', breath: 'AI-DLC is the <b>default</b>. Three levels of change: tune it, extend it, or replace it.', breathShort: 'Tune, extend or replace the default engine.' });
 DOCS.tune = docTune();
 LV_ICON.tune = 'E'; NAV_LABEL.tune = 'Change the method engine';
 /* Mustr is the part of the factory that is mine. One page says what it is, before a reader meets its parts. */
@@ -4651,7 +4651,7 @@ function docMustr() {
     + parts.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td style="white-space:nowrap">' + r[2] + '</td></tr>'; }).join('') + '</table>'
     + '<h3>Where Mustr sits</h3><ul style="margin-left:20px">'
     + '<li><b>You.</b> You give the work and you decide at each human gate. Mustr stops there and waits for you.</li>'
-    + '<li><b>AWS AI-DLC.</b> It is the default method engine. Mustr runs each ticket through it and reads its state file. Mustr does not write its records.</li>'
+    + '<li><b>AI-DLC.</b> It is the default method engine. Mustr runs each ticket through it and reads its state file. Mustr does not write its records.</li>'
     + '<li><b>Herdr.</b> Mustr starts and reads terminals through the kernel, herdr-core. The Mustr panels are mods in the Herdr window.</li></ul>'
     + '<h3>What Mustr never does</h3><ul style="margin-left:20px">'
     + '<li>It does not draw. The panels are a different layer, and Mustr does not depend on them.</li>'
@@ -4674,7 +4674,7 @@ LV_ICON.home = 'S';
    two views cannot disagree: the numbers, the answers and the files are the same.
    ========================================================================================== */
 var SQ = { gut: 100, colW: 192, boxW: 172, top: 106, lead: 38, gap: 14, loop: 14, lanes: ['human', 'code', 'agent'] };
-var SQ_HEAD = { human: 'You', code: 'Mustr', agent: 'The team' }, SQ_OWN = { human: 'YOU', code: 'MINE', agent: 'AWS AI-DLC' };
+var SQ_HEAD = { human: 'You', code: 'Mustr', agent: 'The team' }, SQ_OWN = { human: 'YOU', code: 'MINE', agent: 'AI-DLC' };
 function seqNumbers() {
   var F = flow(), ans = 0, stops = 0;
   F.steps.forEach(function (s) { var a = answersOf(s); ans += a; if (a) stops++; });
