@@ -14,7 +14,7 @@ status:
   - key: "out"
     value: "one mergeable PR"
   - key: "engine"
-    value: "AWS AI-DLC (default)"
+    value: "AI-DLC (default)"
   - key: "chapters"
     value: "planning"
 # Shown under the map as one card of rows, the way the now page shows its
