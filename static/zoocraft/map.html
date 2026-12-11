@@ -350,6 +350,23 @@
   .tile .w { display: inline-block; margin-top: 10px; font-size: var(--text-xs); font-weight: var(--font-semibold); color: var(--agent); }
   .doc a { color: var(--agent); }
   html[data-skin="neo"] .doc a { color: var(--blue); }
+  /* SOP engine options: the note at the top, and the three parts of the AI Native Builder delivery loop */
+  .doc .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0 6px; max-width: 1000px; }
+  .doc .tri .edge { padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--agent); border-radius: var(--radius-xl); }
+  .doc .tri .edge.def { border-top-color: var(--agent); background: var(--agent-soft); }
+  .doc .tri .edge.ver { border-top-color: var(--human); background: var(--human-soft); }
+  .doc .tri .edge.rec { border-top-color: var(--back); background: var(--back-soft); }
+  .doc .tri .edge b { display: block; font-size: var(--text-base); }
+  .doc .tri .edge .q { display: block; font-weight: var(--font-semibold); margin: 2px 0 6px; }
+  .doc .tri .edge p { margin: 4px 0 0; max-width: none; font-size: var(--text-sm); }
+  .doc .loopsvg { display: block; width: 100%; max-width: 820px; height: auto; margin: 6px 0 4px; }
+  .doc .loopline { margin: 0 0 12px; padding: 8px 14px; max-width: 1000px; border: 1px dashed var(--plugin); border-radius: var(--radius-xl); background: var(--plugin-soft); font-size: var(--text-sm); }
+  @media (max-width: 640px) { .doc .tri { grid-template-columns: 1fr; } }
+  html[data-skin="neo"] .doc .tri .edge { border: 2px solid var(--foreground); border-top-width: 6px; border-radius: 8px; }
+  .doc .note { margin: 12px 0 16px; padding: 12px 16px; max-width: 80ch; background: var(--engine-soft); border: 1px solid var(--engine); border-left-width: 6px; border-radius: var(--radius-xl); }
+  .doc .note p { margin: 0; }
+  .doc .note p + p { margin-top: 6px; }
+  html[data-skin="neo"] .doc .note { border: 2px solid var(--foreground); border-left-width: 7px; border-radius: 8px; box-shadow: var(--shadow-1); }
   .doc .facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 6px 0 4px; }
   .doc .facts b { font-size: var(--text-xl); font-weight: var(--font-semibold); margin-right: 6px; }
   /* A word of the glossary inside a number tile is plain text, not a second tile */
@@ -928,7 +945,7 @@ var M = {
   zk:    { t: 'person', o: 'human', n: 'Zookeeper', k: 'Person', d: 'You, the person who runs the factory. You give the work, you answer each gate, and you sign off the prototype page. You can do it at the desk or from the phone.' },
   author:{ t: 'person', o: 'human', n: 'Plugin author', k: 'Person, or a Zoo agent', d: 'The plugin author writes a plugin (an add-on). They keep it in git beside the skill it serves.' },
   zoo:   { t: 'system', o: 'zoo', n: 'Zoocraft', k: 'Software system: the factory', open: 'zc', d: 'Zoocraft is the software factory. A ticket goes in and a pull request, ready to merge, comes out. Mustr is its operations layer: it hands out the work, runs each ticket by its recipe (SOP), and stops at each gate. The kernel is herdr-core.' },
-  aidlc: { t: 'system', o: 'eng', n: 'AI-DLC', k: 'Software system: the default method engine', open: 'ac', d: 'AI-DLC is the default method engine of Zoocraft: the AWS method that it uses to build software. Its full name is AI-Driven Development Life Cycle. It has 33 stages in 5 phases. Each stage that runs after Initialization ends at a human gate, a stop where you decide. It also has sensors, which are automatic checks, and an audit. Plugins add to it, and another engine can take its place.' },
+  aidlc: { t: 'system', o: 'eng', n: 'AI-DLC', k: 'Software system: the default method engine', open: 'ac', d: 'AWS AI-DLC is the default SOP engine of Zoocraft: a heavy, mature workflow engine for a software factory, with its own stages and gates. The light option is the AI Native Builder SOP on the Mustr engine. AI-DLC is the AWS method that Zoocraft uses to build software. Its full name is AI-Driven Development Life Cycle. It has 33 stages in 5 phases. Each stage that runs after Initialization ends at a human gate, a stop where you decide. It also has sensors, which are automatic checks, and an audit. Plugins add to it, and another engine can take its place.' },
   cc:    { t: 'system', o: 'ext', n: 'Claude Code', k: 'Software system: agent harness', d: 'Claude Code runs the agent sessions. It loads the AI-DLC skills, hooks and subagents.' },
   git:   { t: 'system', o: 'ext', n: 'Git and pull requests', k: 'Software system: git host', d: 'Git holds the product code, the branch of each ticket and its pull request. It also holds the AI-DLC records under aidlc/spaces.' },
   jira:  { t: 'system', o: 'ext', n: 'Jira', k: 'Software system: tickets', d: 'Jira is where the work comes from. When you are away, the off-desk loop can also post a brief as a comment and read your reply.' },
@@ -1436,6 +1453,8 @@ var GLOSS = [
   ['Zoocraft', 'Run', [], 'One ticket on its way through one recipe (SOP). Its state is kept in run.json.', 'case'],
   ['Zoocraft', 'SOP', ['SOPs'], 'The recipe for one kind of work: the steps, their order, and who does each one. SOP means standard operating procedure. Each SOP is one YAML file.'],
   ['Zoocraft', 'Node', ['nodes'], 'One step of an SOP: an agent, a script or a gate.'],
+  ['Zoocraft', 'SOP engine', ['SOP engines', 'method engine'], 'A workflow engine: it runs an SOP, the steps, their order, the gates and who does each step. Zoocraft has two defaults. AWS AI-DLC is the heavy one. The AI Native Builder SOP on the Mustr engine is the light one.'],
+  ['Zoocraft', 'AI Native Builder', ['AI Native Builder SOP'], 'A light SOP in a plugin of Mustr. It runs the delivery loop: define what is right, verify it, stay able to recover, and feed each failure into the next definition.'],
   ['Zoocraft', 'Inbox', [], 'A folder of the run. Commands go there, and the conductor reads them.'],
   ['Zoocraft', 'Effects', ['effect'], 'What the state machine asks the loop to do: start, stop or nudge a process.'],
   ['Zoocraft', 'Mirror', [], 'The conductor reads the state file of AI-DLC (aidlc-state.md) every 3 s. When AI-DLC waits for you at a gate, the board shows it.'],
@@ -2965,7 +2984,7 @@ var PARTS = {
     open: { view: 'ac', label: 'Open the AI-DLC containers' } },
   aidlc: { layer: 'engines', at: [7.0, 2.0], n: 'AI-DLC engine', own: 'aidlc', st: 'built',
     s: 'The method: stages, gates, sensors, an audit. Version 2.11.',
-    d: 'AI-DLC (AI-Driven Development Life Cycle) comes from AWS. It is the default method engine of the harness: a fixed way to build software. It runs inside the agent session as skills, hooks and tools. It owns its stages, its gates and its records.',
+    d: 'AI-DLC (AI-Driven Development Life Cycle) comes from AWS. It is the default SOP engine of the harness, heavy and mature: a fixed way to build software, the engine and its workflow in one package. AI-DLC runs inside the agent session as skills, hooks and tools. It owns its stages, its gates and its records. The light option is the AI Native Builder SOP on the Mustr engine, without AI-DLC.',
     owns: ['The stage graph: 5 phases. The scope of the intent picks the route', 'A human gate at the end of a stage', 'Sensors that block a gate', 'Its records: aidlc-state.md, the output of each stage, the audit', 'The one team: 14 agents and the conductor skill. Each one has an animal name in Zoocraft. Only the conductor skill starts another agent'],
     never: ['Is answered by an agent at a gate', 'Is written by Mustr. Mustr reads its state'],
     terms: ['intent', 'scope', 'phase', 'stage', 'Unit', 'sensor', 'audit'],
@@ -4202,7 +4221,7 @@ var NAV_LABEL = { home: 'Start here', layers: 'Layers and boundaries', src: 'How
 function navLabel(v) { return NAV_LABEL[v.id] || v.title; }
 /* The sections of the menu, by the question of the reader. A view with views below it shows as a tree. */
 var NAV = [
-  { n: 'Start', items: ['home', 'jobs', 'layers', 'src'] },
+  { n: 'Start', items: ['home', 'sopeng', 'jobs', 'layers', 'src'] },
   { n: 'Who works', items: ['roles', 'whois', 'teams', 'addmember'] },
   { n: 'What it is made of', items: ['mu', 'ctx', 'ac', 'tune', 'h-ctx', 'dep'] },
   { n: 'How it runs', items: ['seq', 'pipe', 'f2', 'f3', 'f4'] },
@@ -4594,6 +4613,7 @@ function docHome() {
   var tiles = [
     ['ctx', 'What is Zoocraft?', 'A factory for software. A ticket goes in, and a pull request that is ready to merge comes out.', 'Context'],
     ['mu', 'What is Mustr?', 'The part that I built: the operations layer of the factory. It hands out the work, runs each ticket by its recipe, and stops at each gate.', 'What is Mustr'],
+    ['sopeng', 'Heavy or light workflow?', 'Two default SOP engines. AWS AI-DLC is the heavy, mature one. The AI Native Builder SOP on the Mustr engine is the light one: define, verify, recover, and loop.', 'SOP engine options'],
     ['tune', 'Can I change the method engine?', 'AI-DLC is the default. Choose which stages run, turn plugins on or off, or put a different engine in its place.', 'Change the method engine'],
     ['jobs', 'How is it layered?', 'Ten layers, each with one job: from the cockpit down to the runtime. You can change one layer and leave the others as they are.', 'Factory layers'],
     ['roles', 'Who does the work?', 'One team of AI agents, from the AWS method. Each has an animal name. Mustr adds seats: the places where their sessions run.', 'Team and seats'],
@@ -4624,6 +4644,7 @@ function docTune() {
   ];
   return '<h2>Change the method engine</h2>'
     + '<p>AI-DLC is the default method engine of Zoocraft. Mustr runs each ticket through it, in the SOP node <code>aidlc</code>. It is a default, not a fixed part. You can change it at three levels, from small to large.</p>'
+    + '<div class="note"><p><b>Note.</b> AWS AI-DLC is the default SOP engine, and the heavy one. For light work, Mustr runs the AI Native Builder SOP instead. <button class="link" data-go="sopeng">Compare the two SOP engines</button></p></div>'
     + '<table class="t"><tr><th>Level</th><th>What you change</th><th>Where</th><th>What stays as it is</th></tr>'
     + rows.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>'
     + '<h3>What does not change</h3><ul style="margin-left:20px"><li>A plugin cannot replace or remove a core stage. It can only add.</li><li>A plugin cannot make a gate automatic. A gate that is put to you needs a real reply from you. No agent can answer it.</li><li>A stage that the scope skips has no gate.</li><li>Mustr does not write the records of the engine. It reads one state file.</li></ul>'
@@ -4636,6 +4657,83 @@ function docTune() {
 VIEWS.push({ id: 'tune', grp: 'start', lvl: 'A', doc: 1, title: 'Change the method engine', breath: 'AI-DLC is the <b>default</b>. Three levels of change: tune it, extend it, or replace it.', breathShort: 'Tune, extend or replace the default engine.' });
 DOCS.tune = docTune();
 LV_ICON.tune = 'E'; NAV_LABEL.tune = 'Change the method engine';
+/* Two default SOP engines. An SOP is a workflow, and an SOP engine runs it. AWS AI-DLC is the heavy default. Mustr runs the light AI Native Builder SOP, the delivery loop. */
+function docSopEngines() {
+  var INIT = STAGES.filter(function (x) { return x.ph === 0; }).length;
+  var FEATURE = STAGES.filter(function (x) { return x.sc === 'all' || x.sc.indexOf('feature') >= 0; }).length;
+  var what = [
+    ['The engine', 'The AI-DLC conductor skill, in the main agent session. It uses a model.', 'Mustr\'s conductor, the run engine of the operations layer. It is code, one process for each run, and it uses no model.'],
+    ['The workflow', 'Its own stage graph: ' + STAGES.length + ' stages in ' + PHASES.length + ' phases. It comes with the engine.', 'An SOP: one YAML file of script, agent and gate steps. The engine runs any SOP. AI Native Builder is one of them.'],
+    ['One run', 'One intent. Its state is in aidlc-state.md, with the stage files and the audit.', 'One SOP on one repository. Its state is in run.json, and only Mustr\'s conductor writes it.'],
+    ['Change the workflow', 'Tune it: a scope, the depth, plugins. The stage graph stays as AWS made it.', 'Write your own SOP: its steps, its order (the topology), its gates and its roles.'],
+    ['Where it comes from', 'Taken whole from AWS: open source, version 2.11.5.', 'Built for Zoocraft. The engine is part of Mustr. The AI Native Builder SOP is a plugin: three SOP files, four roles and one checking script.']
+  ];
+  var side = [
+    ['Weight', 'Heavy and mature. The default.', 'Light.'],
+    ['Shape', STAGES.length + ' stages in ' + PHASES.length + ' phases. ' + SCOPES.length + ' scopes pick which run.', 'A loop of three parts, run in order, then again with what was learned.'],
+    ['One feature', FEATURE + ' stages on the feature scope.', '16 steps in <code>anb-feature</code>.'],
+    ['Human gates', (FEATURE - INIT) + ' on feature, one at the end of each stage after Initialization. 7 on express, 6 on bugfix, 5 on poc.', '2 on a feature: agree on what is right, and sign off. 1 on a fix or a recovery.'],
+    ['Who works', 'The ' + engineAgents() + ' agents of the engine, each with an animal name.', '4 roles: definer, builder, verifier, recoverer.'],
+    ['Other workflows', 'The other scopes, from <code>poc</code> to <code>enterprise</code>.', '<code>anb-fix</code> for a bug and <code>anb-recover</code> for a failure after launch. 10 steps and 1 gate each.']
+  ];
+  var edge = function (cls, n, q, when, out, who) { return '<div class="edge ' + cls + '"><b>' + n + '</b><span class="q">' + q + '</span><p>' + when + '</p><p>' + out + '</p><p class="dim">' + who + '</p></div>'; };
+  var roles = [
+    ['1. Define', 'Definer', 'Says what is right before anyone builds: the user\'s path, the questions only you can answer, the criteria. After the run, turns what went wrong into lessons.', 'Changes code, or guesses an answer that only you can give.'],
+    ['Build', 'Builder', 'Makes the smallest change that meets the frozen criteria, with a test for each one.', 'Edits the definition, the criteria or the evidence.'],
+    ['2. Verify', 'Verifier', 'Checks the product against each frozen criterion and shows the proof. It did not build the change.', 'Edits code, tests or the definition.'],
+    ['3. Recover', 'Recoverer', 'Plans how a failure after launch is seen, fixed fast or rolled back, and rehearses what is safe to rehearse. Triages a real failure.', 'Pushes, deploys or rolls back outside the working folder.'],
+    ['Gates', 'You', 'Agree on what is right. Sign off on the evidence. Choose a quick fix or a roll back. Ship.', 'Nothing is decided for you.']
+  ];
+  var missing = [
+    ['Define', 'The agent works hard on the wrong thing.'],
+    ['Verify', 'The agent says "done", and a user finds the bug.'],
+    ['Recover', 'A small failure becomes an incident.']
+  ];
+  var weight = [
+    ['A feature', '<code>anb-feature</code>', 'Journey, questions to you, criteria, a gate', 'Each criterion, with proof', 'A recovery plan, rehearsed'],
+    ['A bug fix', '<code>anb-fix</code>', 'The reproduction, the cause, the criteria', 'The same steps, run again', 'How to see it got worse, and the revert'],
+    ['A failure after launch', '<code>anb-recover</code>', 'The incident, your choice of a quick fix or a roll back', 'The same steps, run again', 'How to undo the restore']
+  ];
+  return '<h2>SOP engine options</h2>'
+    + '<div class="note"><p><b>Note.</b> An SOP is a workflow: the steps, their order, the gates, and who does each step. An SOP engine is the workflow engine that runs it.</p>'
+    + '<p><b>Two workflow engines.</b> The AWS AI-DLC engine runs its own fixed stage graph. The run engine of Mustr, the operations layer of Zoocraft, runs any SOP file.</p>'
+    + '<p><b>Two default options.</b> The heavy one is <b>AWS AI-DLC</b>, mature, and the default. The light one is the <b>AI Native Builder SOP</b> on the Mustr engine. You can write your own SOP for the Mustr engine.</p></div>'
+    + '<h3>Engine and SOP: what is what</h3><table class="t"><tr><th></th><th>Heavy option: AWS AI-DLC</th><th>Light option: an SOP on the Mustr engine</th></tr>'
+    + what.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>'
+    + '<p>So AI-DLC is an engine and its own stage graph, shipped as one. A scope picks which of its stages run, and the graph itself stays as AWS made it. The Mustr engine runs any SOP, and the workflow is a file you choose. The two engines can also nest: an SOP on the Mustr engine can run AI-DLC as one step, the node <code>aidlc</code>, and that is how the default runs today.</p>'
+    + '<h3>The two defaults side by side</h3><table class="t"><tr><th></th><th>Heavy: AWS AI-DLC</th><th>Light: AI Native Builder SOP</th></tr>'
+    + side.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>Pain of AWS AI-DLC</h3><p>AWS AI-DLC is mature, and it suits a team that needs every stage on record. For one person and a small change, its weight lands in the wrong places. These pains are why the AI Native Builder SOP exists.</p>'
+    + '<table class="t"><tr><th>Pain</th><th>What it looks like</th><th>What the AI Native Builder SOP does</th></tr>'
+    + [['Too many stops', (FEATURE - INIT) + ' stage gates on a feature, whatever its size. One gate can hold more than one question, and a plugin cannot make a gate automatic.', '2 gates on a feature, where your judgement counts: agree on what is right, and sign off.'],
+       ['One weight per run', 'A scope cuts stages, 7 gates on express, but the route stays the method\'s.', 'The SOP itself is sized: 16 steps for a feature, 10 for a fix.'],
+       ['The graph only grows', 'A plugin can add a stage. It can never replace or remove a core stage.', 'The SOP is a file, so a step can be cut.'],
+       ['A model sets the order', 'The AI-DLC conductor skill runs inside an agent session.', 'Mustr\'s conductor is code, and it uses no model.']]
+      .map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>The light one: the AI Native Builder delivery loop</h3>'
+    + '<p>AI is a probability model, and nobody can make it right every time. So the aim is a delivery that the person controls: do it right as far as possible, prove that it is right, and catch it when it fails. Each of the three is one part of the loop.</p>'
+    + '<svg class="loopsvg" viewBox="0 0 820 340" role="img" aria-label="A round loop. Define, then Verify, then Recover, then the lessons go back into the next definition. A person decides at two gates, agree on what is right and sign off."><defs><marker id="lpArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--edge)"/></marker></defs><g fill="none" stroke="var(--edge)" stroke-width="2"><path d="M525 76A230 120 0 0 1 637 202" marker-end="url(#lpArr)"/><path d="M558 272A230 120 0 0 1 300 286" marker-end="url(#lpArr)"/><path d="M184 201A230 120 0 0 1 304 76" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#lpArr)"/></g><g stroke="var(--foreground)" stroke-width="1.5"><rect x="310" y="32" width="200" height="56" rx="10" fill="var(--agent-soft)"/><rect x="509" y="212" width="200" height="56" rx="10" fill="var(--human-soft)"/><rect x="111" y="212" width="200" height="56" rx="10" fill="var(--back-soft)"/><rect x="564" y="86" width="18" height="18" rx="3" fill="#F5DC5A"/><rect x="185" y="130" width="18" height="18" rx="3" fill="#F5DC5A"/></g><g font-size="15" font-weight="600" text-anchor="middle" fill="var(--foreground)"><text x="410" y="57">1. Define</text><text x="609" y="237">2. Verify</text><text x="211" y="237">3. Recover</text></g><g font-size="12" text-anchor="middle" fill="var(--muted-foreground)"><text x="410" y="76">What is right? Before any code.</text><text x="609" y="256">Is it right? Before release.</text><text x="211" y="256">What if it fails? After launch.</text><text x="410" y="170">The lessons go back into</text><text x="410" y="186">.anb/lessons.md, and the next</text><text x="410" y="202">definition answers each one.</text><text x="728" y="144">plan, build, tests,</text><text x="728" y="160">criteria unchanged</text></g><g font-size="12" font-weight="600" fill="var(--foreground)"><text x="586" y="100">Gate: agree on what is right</text><text x="207" y="144">Gate: sign off, on the evidence</text></g></svg>'
+    + '<div class="tri">'
+    + edge('def', '1. Define', 'What is right?', 'Before any code.', 'Acceptance criteria that a test or a person can say yes or no to. You review them one by one, then they are frozen.', 'The definer. Gate: agree on what is right.')
+    + edge('ver', '2. Verify', 'Is it right?', 'Before release.', 'A result and a proof for each frozen criterion. A test or a walk through the product, never "it looks fine".', 'The verifier, read only. It did not build the change.')
+    + edge('rec', '3. Recover', 'What if it fails?', 'After launch.', 'How you will see it, where to look first, a quick fix, and the exact roll back, rehearsed.', 'The recoverer. Gate: sign off, on the evidence.')
+    + '</div>'
+    + '<div class="loopline"><b>The loop.</b> What went wrong in a run (a rework, a send-back, a failure after launch) becomes a criterion for the next one. Each run writes its lessons to <code>.anb/lessons.md</code>, and the next definition must answer each lesson.</div>'
+    + '<h3>Each part has its own role</h3><p>Four agent roles share the loop. Each one owns one job, and each one has a line it never crosses.</p><table class="t"><tr><th>Part</th><th>Role</th><th>Its job</th><th>It never</th></tr>'
+    + roles.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td style="white-space:nowrap">' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>One part missing</h3><table class="t"><tr><th>Part missing</th><th>What happens</th></tr>'
+    + missing.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>Same loop, different weight</h3><p>Less weight, never fewer parts.</p><table class="t"><tr><th>Work</th><th>SOP</th><th>Define</th><th>Verify</th><th>Recover</th></tr>'
+    + weight.map(function (r) { return '<tr><td style="white-space:nowrap"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>'; }).join('') + '</table>'
+    + '<h3>Code decides what code can decide</h3><ul style="margin-left:20px"><li>The criteria have the right shape, and nobody changed them after they were frozen. The cheapest way to pass a criterion is to rewrite it, so a changed definition stops the run.</li><li>The evidence covers every frozen criterion, and nothing failed.</li><li>You decide the rest: the criteria, the sign-off, a quick fix or a roll back, and the release.</li></ul>'
+    + '<h3>Reference</h3><ul style="margin-left:20px">'
+    + [['https://awslabs.github.io/aidlc-workflows/', 'AWS AI-DLC Workflows: the documentation']]
+      .map(function (l) { return '<li><a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a></li>'; }).join('') + '</ul>'
+    + '<p>' + [['tune', 'Change the method engine'], ['sop', 'The Mustr SOP: data and rules'], ['agents', 'The stages and agents of AI-DLC'], ['mu', 'What is Mustr']].map(function (l) { return '<button class="link" data-go="' + l[0] + '">' + l[1] + '</button>'; }).join(' · ') + '</p>';
+}
+VIEWS.push({ id: 'sopeng', grp: 'start', lvl: 'A', doc: 1, title: 'SOP engine options', breath: 'Two default SOP engines. <b>AWS AI-DLC</b> is the heavy, mature one. the <b>AI Native Builder SOP</b> on the Mustr engine is the light one, a delivery loop.', breathShort: 'Heavy AWS AI-DLC, or the light AI Native Builder SOP on the Mustr engine.' });
+DOCS.sopeng = docSopEngines();
+LV_ICON.sopeng = 'W'; NAV_LABEL.sopeng = 'SOP engine options';
 /* Mustr is the part of the factory that is mine. One page says what it is, before a reader meets its parts. */
 function docMustr() {
   var parts = [
@@ -4643,7 +4741,7 @@ function docMustr() {
     ['SOPs and runs', 'What happens, and in which order: the SOP library, the conductor and the run store.', 'Built'],
     ['Harness', 'What a session gets to do a step well: a seat, skills, checks, a worktree and the engine ports.', 'Built in part']
   ];
-  var links = [['zc', 'The parts of Zoocraft'], ['pipe', 'The pipeline of a run'], ['layers', 'Mustr in the tech layers'], ['h-use', 'How Mustr uses Herdr'], ['tune', 'Change the method engine']];
+  var links = [['zc', 'The parts of Zoocraft'], ['pipe', 'The pipeline of a run'], ['layers', 'Mustr in the tech layers'], ['h-use', 'How Mustr uses Herdr'], ['tune', 'Change the method engine'], ['sopeng', 'SOP engine options']];
   return '<h2>What is Mustr?</h2>'
     + '<p>Mustr is the operations layer of Zoocraft: the floor manager of the factory. It hands out the work, runs each ticket by its recipe (SOP), and stops at each gate. It has no window, and it works with the window closed.</p>'
     + '<p>' + ownPill('ours', 'Mustr') + ' The other large parts come from outside: the method engine from AWS, and the terminals from Herdr.</p>'
