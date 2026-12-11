@@ -1,0 +1,73 @@
+{{- /* The AI Native Builder delivery loop, as the anb-feature SOP of Mustr
+       runs it. Three parts in order round one loop: Define, Verify, Recover.
+       The build sits on the arc from Define to Verify. Yellow squares are the
+       two gates where a person decides. The dotted arc runs after the sign off:
+       the lessons of one run feed the next definition. Step names come from
+       plugins/anb/sops/anb-feature.yaml. */ -}}
+<div class="stage">
+<svg viewBox="0 0 820 372" role="img" aria-label="A round loop with three parts. Define, at the top, asks what is right, before any code. Verify, on the right, asks is it right, before release. Recover, on the left, asks what if it fails, after launch. The arc from Define to Verify carries the build, plan, build, tests and a check that the criteria did not change. A person decides at two gates, agree on what is right after Define, and sign off after Recover. A dotted arc runs from the sign off gate back to Define, so the lessons of each run feed the next definition.">
+  <g class="band">
+    <rect x="6" y="10" width="808" height="352" rx="6"/>
+  </g>
+  <g class="wire">
+    <path d="M525 86A230 120 0 0 1 637 207"/>
+    <path d="M558 282A230 120 0 0 1 300 294"/>
+  </g>
+  <g class="wire cut">
+    <path d="M184 211A230 120 0 0 1 298 85"/>
+  </g>
+  <g style="fill: var(--line)">
+    <path d="M629 206L645 206L637 221Z"/>
+    <path d="M292 294L306 290L297 279Z"/>
+    <path d="M296 78L311 85L296 92Z"/>
+  </g>
+  <g class="node view">
+    <rect x="310" y="42" width="200" height="56" rx="8"/>
+  </g>
+  <g class="node agent">
+    <rect x="509" y="222" width="200" height="56" rx="8"/>
+  </g>
+  <g class="node recover">
+    <rect x="111" y="222" width="200" height="56" rx="8"/>
+  </g>
+  <g class="label">
+    <text x="410" y="66">1  Define</text>
+    <text x="609" y="246">2  Verify</text>
+    <text x="211" y="246">3  Recover</text>
+  </g>
+  <g class="lane-note" style="text-anchor: middle">
+    <text x="410" y="84">what is right? before any code</text>
+    <text x="609" y="264">is it right? before release</text>
+    <text x="211" y="264">what if it fails? after launch</text>
+    <text x="410" y="184">lessons go back into</text>
+    <text x="410" y="198">.anb/lessons.md, and the next</text>
+    <text x="410" y="212">definition answers each one</text>
+  </g>
+  <g class="pill">
+    <rect x="650" y="132" width="156" height="40" rx="6"/>
+    <rect x="70" y="50" width="200" height="22" rx="6"/>
+    <rect x="620" y="300" width="186" height="22" rx="6"/>
+    <rect x="30" y="300" width="186" height="22" rx="6"/>
+    <text x="728" y="148">plan, build, tests</text>
+    <text x="728" y="164">criteria unchanged</text>
+    <text x="170" y="65">journey, questions, criteria</text>
+    <text x="713" y="315">a proof for each criterion</text>
+    <text x="123" y="315">recovery plan, rehearsed</text>
+  </g>
+  <g class="gate">
+    <rect x="566" y="98" width="14" height="14" rx="2"/>
+    <rect x="187" y="142" width="14" height="14" rx="2"/>
+  </g>
+  <g class="verdict">
+    <text x="586" y="110">gate, agree on what is right</text>
+    <text x="207" y="154">gate, sign off on the evidence</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw sky"></i>Define, the definer</span>
+  <span><i class="sw lime"></i>Verify, the verifier</span>
+  <span><i class="sw coral"></i>Recover, the recoverer</span>
+  <span><i class="sq on"></i>a gate where a person decides</span>
+  <span><i class="ln cut"></i>after sign off, back to the next definition</span>
+</div>
