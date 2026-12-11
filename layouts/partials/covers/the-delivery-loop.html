@@ -1,0 +1,75 @@
+{{- $h := int (default 180 .height) -}}
+{{- /* The claim: an agent's "done" is only a claim until the loop proves it.
+       The agent chip on the left hands its work into a loop of three parts,
+       define, verify, recover. A person stands inside the loop and holds the
+       only two gates. The frozen criteria on the right are what verify checks
+       against.
+
+       Crop note. preserveAspectRatio is "slice", so the tightest crop shows
+       y=44.4 to y=95.6. Art stops at y=84 and the caption sits on y=92. */ -}}
+<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:{{ $h }}px;display:block;background:var(--peach)">
+  <!-- the loop. the track the work runs round -->
+  <ellipse cx="128" cy="65" rx="64" ry="16" fill="none" stroke="#151415" stroke-width="2"/>
+  <!-- direction of the loop. define to verify to recover and back -->
+  <g fill="#151415">
+    <path d="M140 47.2L146 49.6L140 52Z"/>
+    <path d="M187 73.5L181 77.6L182.6 71.6Z"/>
+    <path d="M96 81.4L90 79.2L96 76.6Z"/>
+  </g>
+  <!-- the agent. a dark chip that says done before anything proved it -->
+  <g stroke="#151415" stroke-linecap="round">
+    <path d="M19 54V50M26 54V50M33 54V50M19 78V74M26 78V74M33 78V74" stroke-width="1.6"/>
+    <rect x="12" y="54" width="28" height="20" rx="3" fill="#151415" stroke-width="2.2"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-weight="700" fill="#fdfcf5" text-anchor="middle">
+    <text x="26" y="63" font-size="7">AI</text>
+    <text x="26" y="70.5" font-size="5.5">done?</text>
+  </g>
+  <!-- the hand over. the agent's work goes into the loop at define -->
+  <path d="M41 60Q56 53 70 52.5" fill="none" stroke="#151415" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M69 49.6L74.5 52.4L69 55.2Z" fill="#151415"/>
+  <!-- the three parts of the loop -->
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round">
+    <rect x="74" y="47" width="34" height="10" rx="3" fill="var(--sky)"/>
+    <rect x="148" y="47" width="34" height="10" rx="3" fill="var(--lime)"/>
+    <rect x="109" y="75" width="38" height="9" rx="3" fill="var(--coral)"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700" fill="#151415" text-anchor="middle">
+    <text x="91" y="54.2">define</text>
+    <text x="165" y="54.2">verify</text>
+    <text x="128" y="81.6">recover</text>
+  </g>
+  <!-- the person. inside the loop, the one who decides -->
+  <g stroke="#151415" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="128" cy="58.5" r="3" fill="#fdfcf5"/>
+    <path d="M128 61.5V67.5M123.5 64H132.5M128 67.5L125 72M128 67.5L131 72"/>
+  </g>
+  <!-- the person's reach to the two gates. muted, they are links not wires -->
+  <g fill="none" stroke="#151415" stroke-width="1.2" stroke-dasharray="1.5 2.5" stroke-linecap="round" opacity=".55">
+    <path d="M133 63L127 52"/>
+    <path d="M123 64L77 72"/>
+  </g>
+  <!-- the two gates. agree on what is right, and sign off -->
+  <g stroke="#151415" stroke-width="1.6" stroke-linejoin="round" fill="var(--yellow)">
+    <rect x="124" y="46" width="7" height="7" rx="1.2"/>
+    <rect x="69" y="69" width="7" height="7" rx="1.2"/>
+  </g>
+  <!-- the frozen criteria. a checklist with a lock, what verify checks against -->
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round">
+    <rect x="200" y="52" width="26" height="30" rx="2.5" fill="#fdfcf5"/>
+  </g>
+  <g fill="none" stroke="#151415" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 60L205.6 61.6L208.4 58.6M211 60.2H222M204 67L205.6 68.6L208.4 65.6M211 67.2H222M204 74L205.6 75.6L208.4 72.6M211 74.2H219"/>
+    <path d="M214 51V49A3.6 3.6 0 0 1 221.2 49V51" stroke-width="1.6"/>
+  </g>
+  <rect x="212" y="50" width="11" height="6" rx="1.2" fill="var(--yellow)" stroke="#151415" stroke-width="1.4"/>
+  <!-- verify reads the criteria. muted link -->
+  <path d="M182 54H199" fill="none" stroke="#151415" stroke-width="1.2" stroke-dasharray="1.5 2.5" stroke-linecap="round" opacity=".55"/>
+  <!-- accents only -->
+  <g fill="var(--yellow)" stroke="#151415" stroke-width="1" stroke-linejoin="round">
+    <path d="M52 76.5L52.7 78.6L54.8 79.3L52.7 80L52 82.1L51.3 80L49.2 79.3L51.3 78.6Z"/>
+    <path d="M196 79L196.6 80.8L198.4 81.4L196.6 82L196 83.8L195.4 82L193.6 81.4L195.4 80.8Z"/>
+  </g>
+  <!-- caption. names the idea, never the title -->
+  <text x="10" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#151415" opacity=".6">the agent works, the loop proves it</text>
+</svg>

@@ -635,6 +635,7 @@
 .diagram .node.core rect { fill: var(--ink); }
 .diagram .node.holder rect { fill: var(--yellow); }
 .diagram .node.agent rect { fill: var(--lime); }
+.diagram .node.recover rect { fill: var(--coral-soft); }
 .diagram .label text { font-size: 12px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
 .diagram .label.left text { text-anchor: start; }
 .diagram .label.on-dark text { fill: var(--paper); }
@@ -675,6 +676,11 @@
 .diagram .legend .sw.yellow { background: var(--yellow); }
 .diagram .legend .sw.coral { background: var(--coral-soft); }
 .diagram .legend .sw.lime { background: var(--lime); }
+/* A gate or a stage as one small square. Yellow is where a person decides. */
+.diagram .gate rect { fill: var(--yellow); stroke: var(--line); stroke-width: 1.2; }
+.diagram .gate.off rect { fill: var(--paper); }
+.diagram .legend .sq { width: 10px; height: 10px; border: 1.5px solid var(--line); border-radius: 2px; background: var(--paper); }
+.diagram .legend .sq.on { background: var(--yellow); }
 
 /* Matrix. A two by two grid of cards with an axis along the top and one down
    the left. It is HTML, not SVG, so the text wraps on a narrow screen, and
