@@ -1,0 +1,121 @@
+{{- /* Three ways a design gets made. Left, the OS/360 control program in
+       Brooks's chapter 4: the 150 person implementation team wrote the
+       external specification, so it came out in many hands. Middle, the agent
+       era version from Meari-Prototype's chapter 4: ten agents propose, a
+       scorer picks one. Right, Brooks's own answer: a few minds write the
+       spec of what the user sees, many hands build to it, the vertical
+       division of labour in his closing paragraph. The marks inside the small
+       boxes stand for each builder's private idea of the design. */ -}}
+<div class="stage">
+<svg viewBox="0 0 840 300" role="img" aria-label="Three panels. Left, 1975, many hands write the OS/360 spec and it comes out as a patchwork, three months late and about a year more debugging. Middle, 2026, ten agents each propose a design with a different mark and a scorer picks one on what it can measure. Right, Brooks's answer, a few minds write one spec of what the user sees and many builders build to it, every part with the same mark.">
+  <g class="band">
+    <rect x="6" y="10" width="268" height="282" rx="6"/>
+    <rect x="286" y="10" width="268" height="282" rx="6"/>
+    <rect x="566" y="10" width="268" height="282" rx="6"/>
+  </g>
+  <g class="lane">
+    <text x="18" y="32">1975, many hands</text>
+    <text x="298" y="32">2026, ten agents</text>
+    <text x="578" y="32">Brooks's answer</text>
+  </g>
+  <g class="lane-note">
+    <text x="18" y="47">150 people write the spec</text>
+    <text x="298" y="47">each proposes, a scorer picks</text>
+    <text x="578" y="47">a few minds, many hands</text>
+  </g>
+
+  <!-- left: ten of the many implementers, each writing a piece of the spec -->
+  <g class="node">
+    <rect x="24" y="62" width="18" height="22" rx="3"/><rect x="47" y="62" width="18" height="22" rx="3"/>
+    <rect x="70" y="62" width="18" height="22" rx="3"/><rect x="93" y="62" width="18" height="22" rx="3"/>
+    <rect x="116" y="62" width="18" height="22" rx="3"/><rect x="139" y="62" width="18" height="22" rx="3"/>
+    <rect x="162" y="62" width="18" height="22" rx="3"/><rect x="185" y="62" width="18" height="22" rx="3"/>
+    <rect x="208" y="62" width="18" height="22" rx="3"/><rect x="231" y="62" width="18" height="22" rx="3"/>
+  </g>
+  <g class="wire thin">
+    <path d="M33 84L70 130M56 84L85 130M79 84L100 130M102 84L115 130M125 84L130 130M148 84L145 130M171 84L160 130M194 84L175 130M217 84L190 130M240 84L205 130"/>
+  </g>
+  <!-- the spec they wrote: four pieces that do not match -->
+  <g class="patch">
+    <rect x="44" y="130" width="48" height="36" class="p1"/>
+    <rect x="92" y="130" width="44" height="36" class="p2"/>
+    <rect x="136" y="130" width="52" height="36" class="p3"/>
+    <rect x="188" y="130" width="42" height="36" class="p4"/>
+    <rect x="44" y="130" width="186" height="36" rx="4" class="edge"/>
+  </g>
+  <g class="lane-note"><text x="44" y="182">one spec, written in pieces</text></g>
+  <g class="wire"><path d="M137 188V208"/><path d="M131 202l6 8 6-8"/></g>
+  <g class="node recover"><rect x="72" y="212" width="130" height="32" rx="6"/></g>
+  <g class="label"><text x="137" y="233">OS/360</text></g>
+  <g class="verdict">
+    <text x="18" y="266">three months late, and</text>
+    <text x="18" y="281">about a year more debugging</text>
+  </g>
+
+  <!-- middle: ten agents, ten private ideas of the design -->
+  <g class="node agent">
+    <rect x="304" y="62" width="18" height="22" rx="3"/><rect x="327" y="62" width="18" height="22" rx="3"/>
+    <rect x="350" y="62" width="18" height="22" rx="3"/><rect x="373" y="62" width="18" height="22" rx="3"/>
+    <rect x="396" y="62" width="18" height="22" rx="3"/><rect x="419" y="62" width="18" height="22" rx="3"/>
+    <rect x="442" y="62" width="18" height="22" rx="3"/><rect x="465" y="62" width="18" height="22" rx="3"/>
+    <rect x="488" y="62" width="18" height="22" rx="3"/><rect x="511" y="62" width="18" height="22" rx="3"/>
+  </g>
+  <g class="mark">
+    <circle cx="313" cy="73" r="4"/>
+    <rect x="332" y="69" width="8" height="8"/>
+    <path d="M354 77l5-9 5 9z"/>
+    <path d="M378 69l8 8M378 77l8-8"/>
+    <path d="M400 77l10-8"/>
+    <path d="M423 73h10"/>
+    <rect x="445" y="70" width="12" height="6" rx="3"/>
+    <path d="M469 75a5 5 0 0 1 10 0"/>
+    <circle cx="497" cy="73" r="2"/>
+    <path d="M516 69v8h8"/>
+  </g>
+  <g class="wire thin">
+    <path d="M313 84L380 130M336 84L390 130M359 84L400 130M382 84L410 130M405 84L415 130M428 84L420 130M451 84L430 130M474 84L440 130M497 84L450 130M520 84L460 130"/>
+  </g>
+  <g class="node holder"><rect x="360" y="130" width="120" height="36" rx="6"/></g>
+  <g class="label"><text x="420" y="153">scorer, 9.4</text></g>
+  <g class="wire"><path d="M420 168V208"/><path d="M414 202l6 8 6-8"/></g>
+  <g class="node agent"><rect x="390" y="212" width="60" height="32" rx="6"/></g>
+  <g class="mark"><rect x="410" y="225" width="20" height="8" rx="4"/></g>
+  <g class="verdict">
+    <text x="298" y="266">picked on what it could measure,</text>
+    <text x="298" y="281">the rest of the requirement unseen</text>
+  </g>
+
+  <!-- right: a few minds write one spec, many hands build to it -->
+  <g class="node holder"><rect x="640" y="58" width="120" height="30" rx="6"/></g>
+  <g class="label"><text x="700" y="78">a few minds</text></g>
+  <g class="wire"><path d="M700 89V104"/><path d="M694 98l6 8 6-8"/></g>
+  <g class="node view"><rect x="606" y="108" width="188" height="34" rx="6"/></g>
+  <g class="label"><text x="700" y="130">spec of what a user sees</text></g>
+  <g class="wire thin">
+    <path d="M700 142L611 170M700 142L643 170M700 142L675 170M700 142L707 170M700 142L739 170M700 142L771 170"/>
+  </g>
+  <g class="node agent">
+    <rect x="600" y="170" width="22" height="26" rx="3"/><rect x="632" y="170" width="22" height="26" rx="3"/>
+    <rect x="664" y="170" width="22" height="26" rx="3"/><rect x="696" y="170" width="22" height="26" rx="3"/>
+    <rect x="728" y="170" width="22" height="26" rx="3"/><rect x="760" y="170" width="22" height="26" rx="3"/>
+  </g>
+  <g class="mark">
+    <circle cx="611" cy="183" r="4.5"/><circle cx="643" cy="183" r="4.5"/><circle cx="675" cy="183" r="4.5"/>
+    <circle cx="707" cy="183" r="4.5"/><circle cx="739" cy="183" r="4.5"/><circle cx="771" cy="183" r="4.5"/>
+  </g>
+  <g class="wire"><path d="M700 198V208"/><path d="M694 202l6 8 6-8"/></g>
+  <g class="node"><rect x="640" y="212" width="120" height="32" rx="6"/></g>
+  <g class="label"><text x="700" y="233">one system</text></g>
+  <g class="verdict">
+    <text x="578" y="266">the same mark on every part,</text>
+    <text x="578" y="281">labour split top to bottom</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw"></i>a person</span>
+  <span><i class="sw lime"></i>an agent</span>
+  <span><i class="sw yellow"></i>who decides</span>
+  <span><i class="sw sky"></i>the spec</span>
+  <span><i class="sw coral"></i>the result Brooks regretted</span>
+</div>
