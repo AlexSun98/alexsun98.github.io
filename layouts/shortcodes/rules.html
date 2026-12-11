@@ -1,0 +1,13 @@
+{{- /* A set of numbered rule cards.
+
+       {{< rules >}}
+       1. **Name.** What the rule says.
+       2. **Name.** What the rule says.
+       {{< /rules >}}
+
+       The inner Markdown is one ordered list. Each item becomes a card with its
+       number on a dark tab, two cards to a row, one on a phone. The style is
+       .rules in assets/css/post.css. */ -}}
+<div class="rules">
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+</div>

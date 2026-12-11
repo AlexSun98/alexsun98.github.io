@@ -92,7 +92,7 @@
       <div class="cover-wrap">
         {{ partial "cover.html" (dict "page" . "height" 220) }}
       </div>
-      <div class="md">
+      <div class="md{{ if .Params.numbered }} numbered{{ end }}">
         {{ .Content }}
       </div>
       {{ if or $prev $next }}

@@ -1,0 +1,68 @@
+{{- /* Brooks's test from chapter 4: ease of use is the ratio of function to
+       conceptual complexity, and neither function alone nor simplicity alone
+       makes a good design. He names OS/360 as the system its builders praised
+       for function, and the PDP-10 Time Sharing System as the one praised for
+       spare concepts, and calls both unbalanced. He gives no numbers, so the
+       dots are placed from his words, not measured. Brooks never compares their
+       ratios, so the two dots are not meant to sit on one ray. Each ray from the corner
+       is one ratio: steeper is easier to use. */ -}}
+<div class="stage">
+<svg viewBox="0 0 840 300" role="img" aria-label="A chart with conceptual complexity along the bottom and function up the side. Rays from the corner show equal ease of use, steeper is easier. OS/360 sits far right, much function and much to learn. The PDP-10 Time Sharing System sits near the corner, little to learn and little function. Both sit well below the aim. The aim sits high and to the left, on the steepest ray.">
+  <!-- the plot -->
+  <g class="axis">
+    <path d="M110 260H600"/><path d="M110 260V24"/>
+    <path d="M594 254l8 6-8 6"/><path d="M104 30l6-8 6 8"/>
+  </g>
+  <g class="lane-note">
+    <text x="110" y="284">conceptual complexity, how much there is to learn</text>
+    <text x="96" y="250" transform="rotate(-90 96 250)">function, how much it can do</text>
+  </g>
+
+  <!-- rays of equal ratio -->
+  <g class="ray">
+    <path d="M110 260L330 30"/>
+    <path d="M110 260L600 96"/>
+    <path d="M110 260L600 206"/>
+  </g>
+  <g class="lane-note">
+    <text x="300" y="22">easier to use</text>
+    <text x="548" y="200">harder to use</text>
+  </g>
+
+  <!-- OS/360: the most function, and the most to learn -->
+  <g class="dot bad"><circle cx="540" cy="116" r="9"/></g>
+  <g class="label left"><text x="470" y="96">OS/360</text></g>
+  <g class="lane-note"><text x="420" y="146">most function, most to learn</text></g>
+
+  <!-- PDP-10 TSS: spare concepts, little function -->
+  <g class="dot bad"><circle cx="205" cy="236" r="9"/></g>
+  <g class="label left"><text x="150" y="214">PDP-10 TSS</text></g>
+  <g class="lane-note"><text x="224" y="252">spare, and short on function</text></g>
+
+  <!-- the aim -->
+  <g class="dot good"><circle cx="250" cy="114" r="10"/></g>
+  <g class="label left"><text x="268" y="110">the aim</text></g>
+  <g class="lane-note"><text x="268" y="125">much function, few concepts</text></g>
+
+  <!-- the rule, written out -->
+  <g class="card">
+    <rect x="630" y="34" width="196" height="196" rx="8"/>
+  </g>
+  <g class="label left">
+    <text x="646" y="62">Brooks's test</text>
+  </g>
+  <g class="lane-note big">
+    <text x="646" y="90">ease of use is</text>
+    <text x="646" y="110">function divided by</text>
+    <text x="646" y="130">conceptual complexity</text>
+    <text x="646" y="162">function alone fails,</text>
+    <text x="646" y="182">simplicity alone fails,</text>
+    <text x="646" y="210">the ratio is the test</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="dot wait"></i>a design Brooks calls unbalanced</span>
+  <span><i class="dot ok"></i>what Brooks asks for</span>
+  <span><i class="ln"></i>one ratio, steeper is easier</span>
+</div>

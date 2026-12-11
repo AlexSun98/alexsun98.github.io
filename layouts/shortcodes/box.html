@@ -1,0 +1,34 @@
+{{- /* A highlighted box in a post or a chapter.
+
+       {{< box kind="brooks" label="Brooks, 1975" >}}
+       Markdown here.
+       {{< /box >}}
+
+       The kind sets the colour and says what the box is, so a reader can skim
+       a page by its boxes alone:
+
+         thesis     the one line the page argues, at the top
+         brooks     the source text, quoted short and credited
+         borrowed   an idea taken from someone else, credited by name
+         differ     where this page parts ways with a source, and why
+         mine       what I do, built or on paper, with its status
+         insight    what follows from the material above it
+         reflection what I learned looking back on my own work
+         open       what is not solved yet
+
+       Insight and reflection boxes carry a stamp in the top right corner with
+       that word, so a reader can tell a general point from a look back. Pass
+       stamp="Something" to set another word, or stamp="none" to drop it.
+
+       The label is the small tab on top. Keep it to a few words. The style is
+       .box in assets/css/post.css. */ -}}
+{{- $kind := .Get "kind" | default "insight" -}}
+{{- $stamp := .Get "stamp" | default (index (dict "insight" "Insight" "reflection" "Reflection") $kind) | default "" -}}
+{{- if eq $stamp "none" }}{{ $stamp = "" }}{{ end -}}
+<aside class="box box-{{ $kind }}">
+  {{ with .Get "label" }}<div class="box-label">{{ . }}</div>{{ end }}
+  {{ with $stamp }}<div class="box-stamp" aria-hidden="true">{{ . }}</div>{{ end }}
+  <div class="box-body">
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+  </div>
+</aside>

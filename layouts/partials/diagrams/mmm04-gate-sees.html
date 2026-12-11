@@ -1,0 +1,33 @@
+{{- /* What a scoring gate can see. My verifier grades every task on seven
+       checks, and a task passes on those seven. Everything else in the
+       requirement sits outside them and does not exist to the gate. The size
+       of the grey field is not a count. Nobody has counted what is outside
+       the seven, which is the point. */ -}}
+<div class="stage">
+<svg viewBox="0 0 840 190" role="img" aria-label="A wide grey field labelled the whole requirement. Inside it, a small bright window holds seven squares, the seven checks the verifier runs. The rest of the field, everything else in the requirement, is outside the window and the gate reports a pass without it.">
+  <g class="fog"><rect x="10" y="14" width="820" height="150" rx="10"/></g>
+  <g class="lane"><text x="26" y="40">the whole requirement</text></g>
+  <g class="lane-note">
+    <text x="26" y="56">conventions, naming, what already exists three folders over,</text>
+    <text x="26" y="70">and every rule nobody wrote down</text>
+  </g>
+  <!-- the window the gate looks through -->
+  <g class="node holder"><rect x="300" y="88" width="252" height="58" rx="8"/></g>
+  <g class="gate">
+    <rect x="316" y="104" width="22" height="22" rx="3"/><rect x="348" y="104" width="22" height="22" rx="3"/>
+    <rect x="380" y="104" width="22" height="22" rx="3"/><rect x="412" y="104" width="22" height="22" rx="3"/>
+    <rect x="444" y="104" width="22" height="22" rx="3"/><rect x="476" y="104" width="22" height="22" rx="3"/>
+    <rect x="508" y="104" width="22" height="22" rx="3"/>
+  </g>
+  <g class="lane-note"><text x="316" y="140">seven checks, all green</text></g>
+  <g class="verdict">
+    <text x="572" y="114">pass</text>
+    <text x="572" y="130">and nothing to say about</text>
+    <text x="572" y="146">the rest of the field</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sq on"></i>one check the gate runs</span>
+  <span><i class="sw fogsw"></i>what the gate cannot see</span>
+</div>

@@ -80,6 +80,34 @@ Everything in `SKILL.md` and `voice.md` applies unchanged. The claims ledger,
 both grill rounds, the checker, the disclosure gate. A chapter carries Alex's
 real name exactly like a post does.
 
+## Boxes
+
+The `box` shortcode takes a `kind`, and each kind means one thing. A reader
+learns the colours after two or three boxes and starts to skim by them, so a
+box in the wrong colour misleads. Pick the kind by what the text is, never by
+which colour would look nice in that spot.
+
+| Kind | Colour | Holds |
+|---|---|---|
+| `thesis` | yellow | The chapter's claim, once, at the top. |
+| `brooks` | cream, near white | A quotation from the original book, verbatim, with its page. Nothing else. |
+| `mine` | green | Evidence. What happened in Alex's own work, with times, counts and names. No lesson. |
+| `insight` | lavender | An idea the argument needs, stated in general terms. Gets the INSIGHT stamp. |
+| `reflection` | peach | What Alex took from his own experience. Gets the REFLECTION stamp. |
+| `open` | white, dashed | What is not solved yet. |
+
+Rules that go with it:
+
+- Title a box by what it says, not by who said it. No "From <author>" labels.
+  The `borrowed` and `differ` kinds are retired for that reason.
+- Keep the stamped kinds rare. Two or three reflections in a chapter carry
+  weight. Five read as decoration.
+- A green box that ends in a lesson is drifting toward a reflection. Either
+  cut the lesson or change the kind, and do not leave it half way.
+- Never put two boxes back to back. Plain text between them is what tells the
+  reader why the second one is there.
+- A `brooks` box holds the book's words only. A paraphrase goes in the body.
+
 ## Connective tissue is still a claim
 
 New in this file because it nearly shipped.
