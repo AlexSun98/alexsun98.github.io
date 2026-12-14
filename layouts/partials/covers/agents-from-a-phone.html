@@ -1,0 +1,47 @@
+{{- $h := int (default 180 .height) -}}
+{{- /* The claim: one phone, three doors to the same agent. The top route goes
+       through a laptop that must stay awake (dotted, it can be cut). The middle
+       route goes through the cloud and the VM dials out (solid). The bottom
+       route is a chat message that comes to the phone (solid).
+
+       Crop note. preserveAspectRatio is "slice", so the tightest crop shows
+       y=44.4 to y=95.6. Art stops at y=84 and the caption sits on y=92. */ -}}
+<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:{{ $h }}px;display:block;background:var(--lavender)">
+  <!-- the phone. a question is waiting on the screen -->
+  <g stroke="#151415" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="14" y="46" width="24" height="38" rx="4" fill="#fdfcf5" stroke-width="2.2"/>
+    <rect x="19" y="52" width="14" height="6" rx="2" fill="var(--lime)" stroke-width="1.2"/>
+    <rect x="19" y="62" width="14" height="4" rx="2" fill="#151415" opacity=".2" stroke="none"/>
+    <rect x="19" y="69" width="9" height="4" rx="2" fill="#151415" opacity=".12" stroke="none"/>
+    <path d="M23 79H29" fill="none" stroke-width="1.6"/>
+  </g>
+  <!-- door one. through the laptop, dotted because it can be cut -->
+  <g fill="none" stroke="#151415" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 4.5">
+    <path d="M40 51H88"/>
+    <path d="M124 51H194"/>
+  </g>
+  <rect x="88" y="46" width="36" height="10" rx="3" fill="var(--yellow)" stroke="#151415" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="106" y="53.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#151415">laptop</text>
+  <!-- door two. through the cloud, solid because the VM dials out -->
+  <g fill="none" stroke="#151415" stroke-width="2" stroke-linecap="round">
+    <path d="M40 65H88"/>
+    <path d="M124 65H194"/>
+  </g>
+  <rect x="88" y="60" width="36" height="10" rx="3" fill="#151415" stroke="#151415" stroke-width="1.8"/>
+  <text x="106" y="67.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#fdfcf5">cloud</text>
+  <!-- door three. a chat message, solid -->
+  <g fill="none" stroke="#151415" stroke-width="2" stroke-linecap="round">
+    <path d="M40 79H88"/>
+    <path d="M124 79H194"/>
+  </g>
+  <rect x="88" y="74" width="36" height="10" rx="3" fill="var(--mint)" stroke="#151415" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="106" y="81.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="700" fill="#151415">chat bot</text>
+  <!-- the VM and the agent that keeps running -->
+  <g stroke="#151415" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="194" y="46" width="34" height="38" rx="4" fill="var(--lime)" stroke-width="2.2"/>
+    <circle cx="221" cy="53" r="2.2" fill="#fdfcf5" stroke-width="1.2"/>
+  </g>
+  <text x="199" y="70" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#151415">&gt;_</text>
+  <!-- caption. names the idea, never the title -->
+  <text x="10" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#151415" opacity=".6">three doors, one running agent</text>
+</svg>

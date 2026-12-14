@@ -1,0 +1,105 @@
+{{- /* Three routes from a phone to an agent. Top row, Tailscale and Herdr: the
+       phone logs in to the laptop and the laptop is the one hop to the VM.
+       Middle row, Remote Control: the VM dials out to Anthropic and the phone
+       meets it there, so nobody dials the VM. Bottom row, a chat bot: the
+       off-desk loop sends the question to a chat tool and types the reply into
+       the waiting session, so the phone only talks to the chat tool. A dotted
+       line is a link that can be cut. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 296" role="img" aria-label="Three rows. Top row, Tailscale and Herdr. The phone, running the Herdr app, reaches the laptop over Tailscale and SSH, and the laptop reaches the VM over the VPN and SSH. The laptop is the one hop. Middle row, Remote Control. The phone, running the Claude app or the separate Duet app, reaches Anthropic over HTTPS, and the VM dials out to Anthropic over HTTPS. Nothing dials the VM. Bottom row, a chat bot. The phone reaches a chat tool through a chat app, and the VM sends the agent's question to the chat tool and takes your reply back. The phone never reaches the machine.">
+  <g class="lane">
+    <text x="14" y="44">Tailscale</text>
+    <text x="14" y="144">Remote Control</text>
+    <text x="14" y="244">Chat bot</text>
+  </g>
+  <g class="lane-note">
+    <text x="14" y="60">and Herdr</text>
+    <text x="14" y="160">via Anthropic</text>
+    <text x="14" y="260">via Mustr</text>
+  </g>
+
+  <!-- top row: the laptop is the one hop -->
+  <g class="wire cut">
+    <path d="M220 40H340"/>
+    <path d="M440 40H590"/>
+  </g>
+  <g class="pill">
+    <rect x="230" y="29" width="100" height="22" rx="11"/>
+    <text x="280" y="44">Tailscale, SSH</text>
+    <rect x="477" y="29" width="76" height="22" rx="11"/>
+    <text x="515" y="44">VPN, SSH</text>
+  </g>
+  <g class="node view"><rect x="140" y="20" width="80" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="340" y="20" width="100" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="590" y="20" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="38">phone</text>
+    <text x="390" y="44">laptop</text>
+    <text x="635" y="44">VM</text>
+  </g>
+  <g class="label small"><text x="180" y="52"><tspan class="who">Herdr app</tspan></text></g>
+  <g class="verdict">
+    <text x="340" y="82">laptop asleep, no route</text>
+  </g>
+
+  <!-- middle row: nobody dials the VM -->
+  <g class="wire cut">
+    <path d="M240 140H330"/>
+  </g>
+  <g class="wire">
+    <path d="M450 140H590"/>
+  </g>
+  <g class="pill">
+    <rect x="255" y="129" width="60" height="22" rx="11"/>
+    <text x="285" y="144">HTTPS</text>
+    <rect x="464" y="129" width="112" height="22" rx="11"/>
+    <text x="520" y="144">HTTPS, dials out</text>
+  </g>
+  <g class="node view"><rect x="126" y="120" width="114" height="40" rx="6"/></g>
+  <g class="node core"><rect x="330" y="120" width="120" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="590" y="120" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="183" y="138">phone</text>
+    <text x="635" y="144">VM</text>
+  </g>
+  <g class="label on-dark"><text x="390" y="144">Anthropic API</text></g>
+  <g class="label small"><text x="183" y="152"><tspan class="who">Claude / Duet app</tspan></text></g>
+  <g class="verdict">
+    <text x="330" y="182">no port open on the VM</text>
+  </g>
+
+  <!-- bottom row: the phone only talks to the chat tool -->
+  <g class="wire cut">
+    <path d="M220 240H330"/>
+  </g>
+  <g class="wire">
+    <path d="M450 240H590"/>
+  </g>
+  <g class="pill">
+    <rect x="248" y="229" width="64" height="22" rx="11"/>
+    <text x="280" y="244">chat</text>
+    <rect x="464" y="229" width="112" height="22" rx="11"/>
+    <text x="520" y="244">question, reply</text>
+  </g>
+  <g class="node view"><rect x="140" y="220" width="80" height="40" rx="6"/></g>
+  <g class="node core"><rect x="330" y="220" width="120" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="590" y="220" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="238">phone</text>
+    <text x="635" y="244">VM</text>
+  </g>
+  <g class="label on-dark"><text x="390" y="244">Chat tool</text></g>
+  <g class="label small"><text x="180" y="252"><tspan class="who">Chat app</tspan></text></g>
+  <g class="verdict">
+    <text x="330" y="282">answer in chat, no terminal</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw view"></i>phone</span>
+  <span><i class="sw holder"></i>laptop, the one hop</span>
+  <span><i class="sw core"></i>cloud service</span>
+  <span><i class="sw lime"></i>VM</span>
+  <span><i class="ln cut"></i>can be cut</span>
+  <span><i class="ln"></i>must hold</span>
+</div>
