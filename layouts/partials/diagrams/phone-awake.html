@@ -1,0 +1,122 @@
+{{- /* What has to stay up, for each route and for each place the agent runs.
+       Four rows. Tailscale and Herdr with the agent on the laptop: the laptop
+       alone. Tailscale and Herdr with the agent on a VM: the laptop, the VPN
+       and the VM share one fate. Remote Control with the agent on the laptop:
+       the laptop alone. Remote Control with the agent on a VM: the VM alone.
+       A red dashed frame is a group that must be up together. A green frame
+       is the only thing that must be up. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 410" role="img" aria-label="Five rows. Row one, Tailscale and Herdr with the agent on the laptop. Only the laptop has to be on. Row two, Tailscale and Herdr with the agent on a VM. The laptop, the VPN and the VM are one group that must all be up, and if any one is down the route is gone. Row three, Remote Control with the agent on the laptop. Only the laptop has to be on. Row four, Remote Control with the agent on a VM. Only the VM has to be online. Row five, a chat bot, with the agent on a laptop or a VM. Only that machine has to be on, and the phone and the chat tool sit outside the frame. In the Remote Control rows the phone and Anthropic sit outside the frame.">
+  <g class="lane">
+    <text x="14" y="48">Tailscale</text>
+    <text x="14" y="128">Tailscale</text>
+    <text x="14" y="208">Remote Control</text>
+    <text x="14" y="288">Remote Control</text>
+    <text x="14" y="368">Chat bot</text>
+  </g>
+  <g class="lane-note">
+    <text x="14" y="64">agent on laptop</text>
+    <text x="14" y="144">agent on a VM</text>
+    <text x="14" y="224">agent on laptop</text>
+    <text x="14" y="304">agent on a VM</text>
+    <text x="14" y="384">agent on either</text>
+  </g>
+
+  <!-- the groups that share one fate -->
+  <rect class="fate good" x="258" y="14" width="114" height="60" rx="10"/>
+  <rect class="fate bad" x="258" y="94" width="294" height="60" rx="10"/>
+  <rect class="fate good" x="438" y="174" width="114" height="60" rx="10"/>
+  <rect class="fate good" x="438" y="254" width="114" height="60" rx="10"/>
+  <rect class="fate good" x="438" y="334" width="114" height="60" rx="10"/>
+
+  <!-- row one. Tailscale, agent on the laptop -->
+  <g class="wire cut"><path d="M220 44H270"/></g>
+  <g class="node view"><rect x="140" y="24" width="80" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="270" y="24" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="48">phone</text>
+    <text x="315" y="40">laptop</text>
+  </g>
+  <g class="label small"><text x="315" y="55"><tspan class="who" style="font-size:10.5px">agent here</tspan></text></g>
+  <g class="verdict">
+    <text x="394" y="40">laptop on</text>
+    <text x="394" y="55">is enough</text>
+  </g>
+
+  <!-- row two. Tailscale, agent on a VM -->
+  <g class="wire cut"><path d="M220 124H270"/></g>
+  <g class="wire"><path d="M360 124H450"/></g>
+  <g class="pill">
+    <rect x="383" y="113" width="44" height="22" rx="11"/>
+    <text x="405" y="128">VPN</text>
+  </g>
+  <g class="node view"><rect x="140" y="104" width="80" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="270" y="104" width="90" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="450" y="104" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="128">phone</text>
+    <text x="315" y="128">laptop</text>
+    <text x="495" y="128">VM</text>
+  </g>
+  <g class="verdict">
+    <text x="566" y="120">any one off,</text>
+    <text x="566" y="135">route is gone</text>
+  </g>
+
+  <!-- row three. Remote Control, agent on the laptop -->
+  <g class="wire cut"><path d="M220 204H290"/></g>
+  <g class="wire"><path d="M390 204H450"/></g>
+  <g class="node view"><rect x="140" y="184" width="80" height="40" rx="6"/></g>
+  <g class="node core"><rect x="290" y="184" width="100" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="450" y="184" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="208">phone</text>
+    <text x="495" y="200">laptop</text>
+  </g>
+  <g class="label small"><text x="495" y="215"><tspan class="who" style="font-size:10.5px">agent here</tspan></text></g>
+  <g class="label on-dark"><text x="340" y="208">Anthropic</text></g>
+  <g class="verdict">
+    <text x="566" y="200">laptop on</text>
+    <text x="566" y="215">is enough</text>
+  </g>
+
+  <!-- row four. Remote Control, agent on a VM -->
+  <g class="wire cut"><path d="M220 284H290"/></g>
+  <g class="wire"><path d="M390 284H450"/></g>
+  <g class="node view"><rect x="140" y="264" width="80" height="40" rx="6"/></g>
+  <g class="node core"><rect x="290" y="264" width="100" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="450" y="264" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="288">phone</text>
+    <text x="495" y="288">VM</text>
+  </g>
+  <g class="label on-dark"><text x="340" y="288">Anthropic</text></g>
+  <g class="verdict">
+    <text x="566" y="280">VM online</text>
+    <text x="566" y="295">is enough</text>
+  </g>
+
+  <!-- row five. Chat bot, agent on either machine -->
+  <g class="wire cut"><path d="M220 364H290"/></g>
+  <g class="wire"><path d="M390 364H450"/></g>
+  <g class="node view"><rect x="140" y="344" width="80" height="40" rx="6"/></g>
+  <g class="node core"><rect x="290" y="344" width="100" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="450" y="344" width="90" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="180" y="368">phone</text>
+    <text x="495" y="360">machine</text>
+  </g>
+  <g class="label small"><text x="495" y="375"><tspan class="who" style="font-size:10.5px">laptop or VM</tspan></text></g>
+  <g class="label on-dark"><text x="340" y="368">Chat tool</text></g>
+  <g class="verdict">
+    <text x="566" y="360">machine on</text>
+    <text x="566" y="375">is enough</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="fr bad"></i>must all be up together</span>
+  <span><i class="fr good"></i>the only thing that must be up</span>
+  <span><i class="ln cut"></i>can be cut</span>
+  <span><i class="ln"></i>must hold</span>
+</div>

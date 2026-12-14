@@ -21,7 +21,9 @@ you write anything.
    A model answer, a chat summary or a news article is a lead, not a fact.
    Every command, flag, name and number in the post comes from a page you
    opened. Keep a plain list of those pages for the References section.
-3. **Draft into the template.** Write to `drafts/<slug>/04-draft.md`. Fill every
+3. **Draft into the template.** First read `content/posts/herdr-101.md` and the
+   partials in `layouts/partials/diagrams/`. `CLAUDE.md` makes the Herdr 101
+   shape and the map style diagrams a rule for every technical post. Write to `drafts/<slug>/04-draft.md`. Fill every
    section. If a section has nothing true to say, cut the section. Do not pad.
 4. **Run the review list** at the end of this file, on your own draft, and fix
    what it finds.

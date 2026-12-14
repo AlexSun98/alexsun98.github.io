@@ -18,6 +18,50 @@ branch cut before the skill was committed does not have it. New worktrees
 branch from `origin/main` by default, so any skill that has not reached `main`
 is invisible inside them. Check for the folder before you start, not after.
 
+## Technical posts copy the Herdr 101 shape
+
+A post about a tool, a setup, an architecture or a comparison copies the shape
+of `content/posts/herdr-101.md`. Copy the shape, never the wording. Read that
+post and the partials in `layouts/partials/diagrams/` before the first draft.
+
+- **Pain first.** The opening is a moment the reader has been in, with no
+  product name in the first two sentences. A pain table comes before any
+  mechanism: one row per pain, one column per option.
+- **Solution second.** Every mechanism names the pain row it removes. A
+  mechanism with no pain row is cut.
+- **The shape.** Opening, TL;DR table, the pain, how it works with the diagram
+  first, how it compares, where it was used, what it costs, what to take from
+  it, try it, is it worth it, glossary, references. The template is
+  `.claude/skills/tech-post/template.md`.
+- **Diagrams in the map style.** Draw the architecture and the concept, never
+  ASCII in a code block. Each diagram is a partial in
+  `layouts/partials/diagrams/`, placed with the `diagram` shortcode, with the
+  Zoocraft look: dotted grid stage, boxes filled by role, a dotted line for a
+  link that can be cut, a dashed frame for what lives or dies together, and a
+  legend band under the drawing. Reuse the `.diagram` classes in
+  `assets/css/post.css`. An architecture post carries at least two, one for how
+  the parts connect and one for what fails together. Check each at 1440px.
+- **Mobile friendly.** A post must read well on a phone, and most readers
+  open it there. Before a post is done, load it at 375px wide in the browser
+  pane and check each point below. The page itself must never scroll sideways.
+  - Tables hold three columns at most. A fourth column only works if every cell
+    is a few words. On a phone a wide table scrolls inside its own box and the
+    last column is hidden, so a pain table with four wordy columns fails. Split
+    it or turn it into a list.
+  - Keep cells short. A cell that wraps to eight lines at 330px is a paragraph.
+  - A diagram scrolls inside its stage below 600px. Its text must stay at 9px
+    or larger at that width, and nothing may clip. Keep labels short, and put
+    the point in the caption and the text, never only in the drawing.
+  - A code block holds lines short enough to read without sideways scroll, so
+    break long commands with a comment line. Names of windows stay short.
+  - Headings, key lines and the opening must work as plain text with no
+    layout, since the table of contents is hidden on a phone.
+  - Do not rely on hover. The glossary tip shows on hover, so a term must also
+    be explained in the sentence that introduces it.
+- **Terms.** Each term gets the term token once and a glossary row.
+- **Facts.** Every command, flag and number comes from a page opened in this
+  session. A chat summary is a lead, not a source.
+
 ## Post workspaces
 
 Work in progress lives in `drafts/<slug>/`, which is gitignored. The claims
