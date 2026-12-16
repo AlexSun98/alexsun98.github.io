@@ -1,0 +1,84 @@
+{{- $h := int (default 180 .height) -}}
+{{- /* The claim: a spec you can click before anyone builds it. The spec, the
+       screen and the open decisions sit in one frame, joined by solid wires, so
+       none of them can drift from the others. Meerkat stands beside the frame
+       and looks at the screen before anything moves.
+
+       Crop note. preserveAspectRatio is "slice", so the tightest crop shows
+       y=44.4 to y=95.6. Art stops at y=84 and the caption sits on y=92. */ -}}
+<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:{{ $h }}px;display:block;background:var(--mint)">
+  <!-- the one file. a frame that holds all three parts -->
+  <rect x="10" y="46" width="170" height="38" rx="5" fill="#fdfcf5" fill-opacity=".45" stroke="#151415" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- solid wires between the parts. nothing is cut -->
+  <g fill="none" stroke="#151415" stroke-width="2" stroke-linecap="round">
+    <path d="M47 65H60"/>
+    <path d="M114 65H126"/>
+  </g>
+  <!-- the spec. a sheet with text lines and a tick -->
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="16" y="51" width="31" height="28" rx="2" fill="#fdfcf5"/>
+    <path d="M21 58H42M21 63H39M21 68H42" fill="none" stroke-width="1.4" opacity=".6"/>
+    <path d="M21 74L24 77L30 71" fill="none" stroke-width="1.8"/>
+  </g>
+  <!-- the screen. a window with two number badges tied to the spec -->
+  <g stroke="#151415" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="60" y="50" width="54" height="30" rx="3" fill="#fdfcf5"/>
+    <path d="M60 58H114" fill="none" stroke-width="2"/>
+    <rect x="67" y="63" width="22" height="9" rx="2" fill="var(--sky)" stroke-width="1.6"/>
+    <rect x="93" y="63" width="15" height="9" rx="2" fill="var(--lavender)" stroke-width="1.6"/>
+  </g>
+  <g stroke="#151415" stroke-width="1.4">
+    <circle cx="67" cy="62" r="4.4" fill="#151415"/>
+    <circle cx="106" cy="62" r="4.4" fill="#151415"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="#fdfcf5" text-anchor="middle">
+    <text x="67" y="64.2">1</text>
+    <text x="106" y="64.2">2</text>
+  </g>
+  <!-- the open decisions. a card with two rows, one accepted, one waiting -->
+  <g stroke="#151415" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="126" y="51" width="48" height="28" rx="2" fill="#fdfcf5"/>
+    <rect x="131" y="57" width="7" height="7" rx="1.5" fill="var(--lime)" stroke-width="1.6"/>
+    <path d="M132.5 60.5L134 62L136.5 58.8" fill="none" stroke-width="1.3"/>
+    <path d="M142 60.5H168" fill="none" stroke-width="1.4" opacity=".6"/>
+    <rect x="131" y="68" width="7" height="7" rx="1.5" fill="var(--yellow)" stroke-width="1.6"/>
+    <path d="M142 71.5H160" fill="none" stroke-width="1.4" opacity=".6"/>
+  </g>
+  <!-- the ground meerkat stands on -->
+  <path d="M184 84H234" fill="none" stroke="#151415" stroke-width="2" stroke-linecap="round"/>
+  <!-- meerkat. upright on its hind legs, facing the screen, paws up at the chest.
+       tan coat, cream belly, dark eye patch and nose, back stripes, thin tail -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- tail, outlined by drawing a dark stroke under a tan one -->
+    <path d="M214 81Q227 82 227 72" fill="none" stroke="#151415" stroke-width="4.6"/>
+    <path d="M214 81Q227 82 227 72" fill="none" stroke="#e8b66b" stroke-width="2.2"/>
+    <!-- body -->
+    <path d="M202 58C197 64 196 76 199.5 82.5H215C218.5 76 217 64 211 58Z" fill="#e8b66b" stroke="#151415" stroke-width="2"/>
+    <!-- belly -->
+    <ellipse cx="205" cy="71" rx="3.6" ry="8" fill="#fdfcf5" stroke="#151415" stroke-width="1.2"/>
+    <!-- back stripes -->
+    <path d="M211.5 64L214 63.5M212 69L215 68.8M212 74L214.6 74.2" fill="none" stroke="#151415" stroke-width="1.3"/>
+    <!-- feet -->
+    <ellipse cx="203" cy="83.2" rx="3.6" ry="1.5" fill="#e8b66b" stroke="#151415" stroke-width="1.6"/>
+    <ellipse cx="211.5" cy="83.2" rx="3.6" ry="1.5" fill="#e8b66b" stroke="#151415" stroke-width="1.6"/>
+    <!-- paws up -->
+    <path d="M201.5 64.5L198 68.5" fill="none" stroke="#151415" stroke-width="4"/>
+    <path d="M201.5 64.5L198 68.5" fill="none" stroke="#e8b66b" stroke-width="1.8"/>
+    <!-- head -->
+    <ellipse cx="205.5" cy="53" rx="5.6" ry="6.4" fill="#e8b66b" stroke="#151415" stroke-width="2"/>
+    <!-- ear -->
+    <circle cx="210" cy="48.6" r="1.8" fill="#151415" stroke="none"/>
+    <!-- snout -->
+    <ellipse cx="200.6" cy="56.2" rx="3.4" ry="2.5" fill="#fdfcf5" stroke="#151415" stroke-width="1.5"/>
+    <circle cx="197.6" cy="56" r="1.3" fill="#151415" stroke="none"/>
+    <!-- eye patch and eye -->
+    <ellipse cx="203.6" cy="52.4" rx="2.8" ry="2.4" fill="#151415" stroke="none" transform="rotate(-20 203.6 52.4)"/>
+    <circle cx="203" cy="51.8" r=".8" fill="#fdfcf5" stroke="none"/>
+  </g>
+  <!-- accent only -->
+  <g fill="var(--yellow)" stroke="#151415" stroke-width="1" stroke-linejoin="round">
+    <path d="M226 52L226.9 54.6L229.5 55.5L226.9 56.4L226 59L225.1 56.4L222.5 55.5L225.1 54.6Z"/>
+  </g>
+  <!-- caption. names the idea, never the title -->
+  <text x="10" y="92" font-family="JetBrains Mono, monospace" font-size="8" fill="#151415" opacity=".6">one file a person clicks, an agent builds</text>
+</svg>
