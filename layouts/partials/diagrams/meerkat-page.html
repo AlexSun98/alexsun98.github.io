@@ -1,0 +1,101 @@
+{{- /* The page a reviewer gets. Left, the prototype with number badges. Right,
+       the spec panel with its five tabs and the card of function 2. One click
+       on badge 2 opens that card. A dot on the badge means an open decision.
+       The criterion is the real rooms-2.1 of the meeting room booking test.
+       The decision text is an example, not a screenshot. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 290" role="img" aria-label="A page with two panels. On the left, a prototype of a room list with a search field, a Book button and a State select. Each control has a number badge, and the badge on Book has a dot. An arrow runs from badge 2 to the spec panel on the right. The panel has five tabs, Decide, Product, Spec, Build and Test, and shows the card of function 2 with its criterion and one open decision with the buttons Accept, Change and Ask.">
+  <defs><marker id="mkPage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--line)"/></marker></defs>
+
+  <!-- the two panels -->
+  <g class="node"><rect x="15" y="15" width="360" height="260" rx="6"/></g>
+  <g class="node"><rect x="425" y="15" width="250" height="260" rx="6"/></g>
+  <g class="label left">
+    <text x="30" y="40">Prototype, real components</text>
+  </g>
+  <g class="lane-note"><text x="30" y="54">the screen of the Rooms menu</text></g>
+
+  <!-- state select -->
+  <g class="node view"><rect x="262" y="26" width="100" height="22" rx="4"/></g>
+  <g class="lane-note"><text x="273" y="41" style="fill:var(--ink)">State: Default</text></g>
+
+  <!-- controls -->
+  <g class="node"><rect x="30" y="76" width="170" height="30" rx="4"/></g>
+  <g class="lane-note"><text x="42" y="95">Search by room name</text></g>
+  <g class="node holder"><rect x="270" y="76" width="85" height="30" rx="4"/></g>
+  <g class="label"><text x="312" y="95">Book</text></g>
+
+  <!-- list rows -->
+  <g class="node"><rect x="30" y="124" width="325" height="30" rx="4"/></g>
+  <g class="node"><rect x="30" y="160" width="325" height="30" rx="4"/></g>
+  <g class="node"><rect x="30" y="196" width="325" height="30" rx="4"/></g>
+  <g class="lane-note">
+    <text x="42" y="143">Room 1, floor 1, 6 seats, free now</text>
+    <text x="42" y="179">Room 2, floor 1, 10 seats, in use</text>
+    <text x="42" y="215">Room 3, floor 2, 8 seats, free now</text>
+  </g>
+
+  <!-- number badges -->
+  <g stroke="var(--line)" stroke-width="1.5">
+    <circle cx="30" cy="76" r="10" fill="var(--ink)"/>
+    <circle cx="355" cy="76" r="10" fill="var(--ink)"/>
+    <circle cx="30" cy="124" r="10" fill="var(--ink)"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--paper)" text-anchor="middle">
+    <text x="30" y="80">1</text>
+    <text x="355" y="80">2</text>
+    <text x="30" y="128">3</text>
+  </g>
+  <!-- the dot, an open decision -->
+  <circle cx="365" cy="68" r="4.5" fill="var(--coral)" stroke="var(--line)" stroke-width="1.5"/>
+
+  <!-- the wire from badge 2 to its card -->
+  <g class="wire">
+    <path d="M365 82H398V112H441" marker-end="url(#mkPage)"/>
+  </g>
+
+  <!-- spec panel, five tabs -->
+  <g class="node"><rect x="437" y="27" width="42" height="22" rx="4"/></g>
+  <g class="node"><rect x="483" y="27" width="42" height="22" rx="4"/></g>
+  <g class="node holder"><rect x="529" y="27" width="42" height="22" rx="4"/></g>
+  <g class="node"><rect x="575" y="27" width="42" height="22" rx="4"/></g>
+  <g class="node"><rect x="621" y="27" width="42" height="22" rx="4"/></g>
+  <g class="lane-note" style="font-weight:700;font-size:9.5px">
+    <text x="458" y="42" text-anchor="middle" style="fill:var(--ink)">Decide</text>
+    <text x="504" y="42" text-anchor="middle" style="fill:var(--ink)">Product</text>
+    <text x="550" y="42" text-anchor="middle" style="fill:var(--ink)">Spec</text>
+    <text x="596" y="42" text-anchor="middle" style="fill:var(--ink)">Build</text>
+    <text x="642" y="42" text-anchor="middle" style="fill:var(--ink)">Test</text>
+  </g>
+
+  <!-- the card of function 2 -->
+  <g class="node view"><rect x="441" y="62" width="222" height="100" rx="5"/></g>
+  <g class="label left"><text x="453" y="84">2  Book a room</text></g>
+  <g class="lane-note">
+    <text x="453" y="102">priority, who can do it, which data</text>
+    <text x="453" y="122" style="fill:var(--ink)">rooms-2.1  Given valid values, when</text>
+    <text x="453" y="135" style="fill:var(--ink)">the user clicks Confirm booking,</text>
+    <text x="453" y="148" style="fill:var(--ink)">then a message says "Booked"</text>
+  </g>
+
+  <!-- one open decision on that card -->
+  <g class="node holder"><rect x="441" y="172" width="222" height="90" rx="5"/></g>
+  <g class="label left"><text x="453" y="192">Open: who sees each booking?</text></g>
+  <g class="lane-note">
+    <text x="453" y="208">Suggested: only their own</text>
+    <text x="453" y="221">Basis: a guess, look at this one</text>
+  </g>
+  <g class="node"><rect x="453" y="231" width="52" height="20" rx="4"/></g>
+  <g class="node"><rect x="511" y="231" width="52" height="20" rx="4"/></g>
+  <g class="node"><rect x="569" y="231" width="44" height="20" rx="4"/></g>
+  <g class="lane-note">
+    <text x="479" y="245" text-anchor="middle" style="fill:var(--ink)">Accept</text>
+    <text x="537" y="245" text-anchor="middle" style="fill:var(--ink)">Change</text>
+    <text x="591" y="245" text-anchor="middle" style="fill:var(--ink)">Ask</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw yellow"></i>a control, or the open decision</span>
+  <span><i class="dot" style="background:var(--coral)"></i>the function has an open decision</span>
+</div>

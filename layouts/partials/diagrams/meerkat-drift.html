@@ -1,0 +1,65 @@
+{{- /* Three things that should not drift apart. Top row, the usual way, each
+       thing in its own tool with nothing linking them. Bottom row, Meerkat, one
+       file where a badge links the screen to the spec and an id links the spec
+       to the decisions. The dashed frame is the group that stays in step. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 190" role="img" aria-label="Two rows. In the usual way the screen, the spec and the answers each live in a separate place with no link between them, so they drift apart. In Meerkat the screen, the spec and the decisions are in one file, a number badge links the screen to the spec and a stable id links the spec to the decisions, so they stay in step.">
+  <g class="lane">
+    <text x="14" y="42">usual way</text>
+    <text x="14" y="134">Meerkat</text>
+  </g>
+  <g class="lane-note">
+    <text x="14" y="58">three tools</text>
+    <text x="14" y="150">one file</text>
+  </g>
+
+  <!-- the groups -->
+  <rect class="fate bad" x="140" y="14" width="430" height="60" rx="10"/>
+  <rect class="fate good" x="140" y="106" width="430" height="60" rx="10"/>
+
+  <!-- usual way, no links -->
+  <g class="wire cut">
+    <path d="M250 44H305M405 44H460"/>
+  </g>
+  <g class="node view"><rect x="150" y="24" width="100" height="40" rx="6"/></g>
+  <g class="node"><rect x="305" y="24" width="100" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="460" y="24" width="100" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="200" y="48">mockup</text>
+    <text x="355" y="48">document</text>
+    <text x="510" y="48">chat</text>
+  </g>
+
+  <!-- Meerkat, linked -->
+  <g class="wire">
+    <path d="M250 136H305M405 136H460"/>
+  </g>
+  <g class="node view"><rect x="150" y="116" width="100" height="40" rx="6"/></g>
+  <g class="node"><rect x="305" y="116" width="100" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="460" y="116" width="100" height="40" rx="6"/></g>
+  <g class="label">
+    <text x="200" y="140">screen</text>
+    <text x="355" y="140">spec</text>
+    <text x="510" y="140">decisions</text>
+  </g>
+  <g class="pill">
+    <rect x="253" y="128" width="49" height="16" rx="8"/>
+    <text x="277.5" y="139.5">badge</text>
+    <rect x="410" y="128" width="45" height="16" rx="8"/>
+    <text x="432.5" y="139.5">id</text>
+  </g>
+
+  <g class="verdict">
+    <text x="582" y="40">each edited alone,</text>
+    <text x="582" y="55">so they drift</text>
+    <text x="582" y="132">one file, a code</text>
+    <text x="582" y="147">checks the links</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="fr bad"></i>drifts apart</span>
+  <span><i class="fr good"></i>kept in step</span>
+  <span><i class="ln cut"></i>no link</span>
+  <span><i class="ln"></i>linked by code</span>
+</div>

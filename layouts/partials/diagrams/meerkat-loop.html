@@ -1,0 +1,62 @@
+{{- /* The Meerkat loop. The agent writes two source files, assemble.js builds the
+       one page, a person decides in the browser, a short review text comes
+       back, and merge-review.js writes it into the same spec source. Numbers
+       give the order. The page is never edited by hand. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 236" role="img" aria-label="A loop of six steps. One, the agent writes src/spec.html and src/proto.tsx. Two, assemble.js builds index.html, the one offline page. Three, index.html is the page. Four, a person decides in the Decide tab. Five, the person sends a short review text. Six, merge-review.js writes the review into src/spec.html and assembles again.">
+  <!-- wires, drawn first so the boxes sit on top -->
+  <g class="wire">
+    <path d="M200 52H260M400 52H470"/>
+    <path d="M565 78V140"/>
+    <path d="M470 166H400M260 166H200"/>
+    <path d="M115 140V78"/>
+  </g>
+
+  <!-- row one -->
+  <g class="node agent"><rect x="30" y="26" width="170" height="52" rx="6"/></g>
+  <g class="node core"><rect x="260" y="26" width="140" height="52" rx="6"/></g>
+  <g class="node view"><rect x="470" y="26" width="190" height="52" rx="6"/></g>
+  <g class="label">
+    <text x="115" y="48">src/spec.html</text>
+    <text x="115" y="66">src/proto.tsx</text>
+    <text x="565" y="48">index.html</text>
+  </g>
+  <g class="label on-dark"><text x="330" y="56">assemble.js</text></g>
+  <g class="lane-note">
+    <text x="565" y="66" text-anchor="middle">one offline page</text>
+  </g>
+
+  <!-- row two -->
+  <g class="node core"><rect x="30" y="140" width="170" height="52" rx="6"/></g>
+  <g class="node holder"><rect x="260" y="140" width="140" height="52" rx="6"/></g>
+  <g class="node holder"><rect x="470" y="140" width="190" height="52" rx="6"/></g>
+  <g class="label on-dark"><text x="115" y="170">merge-review.js</text></g>
+  <g class="label">
+    <text x="330" y="170">review text</text>
+    <text x="565" y="162">person</text>
+  </g>
+  <g class="lane-note">
+    <text x="565" y="180" text-anchor="middle">decides, comments</text>
+  </g>
+
+  <!-- step numbers -->
+  <g class="pill">
+    <rect x="22" y="18" width="20" height="16" rx="8"/><text x="32" y="30">1</text>
+    <rect x="252" y="18" width="20" height="16" rx="8"/><text x="262" y="30">2</text>
+    <rect x="462" y="18" width="20" height="16" rx="8"/><text x="472" y="30">3</text>
+    <rect x="462" y="132" width="20" height="16" rx="8"/><text x="472" y="144">4</text>
+    <rect x="252" y="132" width="20" height="16" rx="8"/><text x="262" y="144">5</text>
+    <rect x="22" y="132" width="20" height="16" rx="8"/><text x="32" y="144">6</text>
+  </g>
+
+  <g class="lane-note">
+    <text x="30" y="218">the loop closes at 6, in the same source the agent wrote at 1</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw lime"></i>agent writes</span>
+  <span><i class="sw core"></i>script</span>
+  <span><i class="sw view"></i>the page</span>
+  <span><i class="sw yellow"></i>person</span>
+</div>

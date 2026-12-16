@@ -1,0 +1,64 @@
+{{- /* How Meerkat is put together. Four boxes left to right. The design system
+       of a project is not changed. An adapter fits Meerkat to it, one adapter
+       for each design system. The core is the same for everyone. The output is
+       one offline HTML file. Facts come from the Meerkat README and its
+       architecture notes. */ -}}
+<div class="stage">
+<svg viewBox="0 0 690 232" role="img" aria-label="Four boxes joined by arrows, left to right. Your design system, which is not changed. An adapter, one for each design system, such as Material UI, Ant Design or shadcn/ui. The Meerkat core, the same for everyone. One offline HTML file with the prototype, the spec and the decisions. Under the row, a person reviews the file and a short review text goes back in by id.">
+  <defs><marker id="mkArch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--line)"/></marker></defs>
+
+  <!-- arrows between the boxes -->
+  <g class="wire">
+    <path d="M155 62H190" marker-end="url(#mkArch)"/>
+    <path d="M330 62H365" marker-end="url(#mkArch)"/>
+    <path d="M505 62H540" marker-end="url(#mkArch)"/>
+  </g>
+
+  <!-- the four boxes -->
+  <g class="node view"><rect x="15" y="22" width="140" height="80" rx="6"/></g>
+  <g class="node holder"><rect x="190" y="22" width="140" height="80" rx="6"/></g>
+  <g class="node core"><rect x="365" y="22" width="140" height="80" rx="6"/></g>
+  <g class="node agent"><rect x="540" y="22" width="135" height="80" rx="6"/></g>
+
+  <g class="label">
+    <text x="85" y="52">Your design system</text>
+    <text x="260" y="52">Adapter</text>
+    <text x="607" y="52">One HTML file</text>
+  </g>
+  <g class="label on-dark"><text x="435" y="52">Meerkat core</text></g>
+  <g class="lane-note">
+    <text x="85" y="72" text-anchor="middle">not changed</text>
+    <text x="85" y="86" text-anchor="middle">real components</text>
+    <text x="260" y="72" text-anchor="middle">one for each system</text>
+    <text x="260" y="86" text-anchor="middle">runtime and manifest</text>
+    <text x="607" y="72" text-anchor="middle">works offline</text>
+    <text x="607" y="86" text-anchor="middle">spec and decisions</text>
+  </g>
+  <g class="lane-note on-dark">
+    <text x="435" y="72" text-anchor="middle" style="fill:var(--paper)">the same for everyone</text>
+    <text x="435" y="86" text-anchor="middle" style="fill:var(--paper)">scripts and page shell</text>
+  </g>
+
+  <!-- what each box is -->
+  <g class="lane-note big">
+    <text x="85" y="128" text-anchor="middle">yours</text>
+    <text x="260" y="128" text-anchor="middle">or write your own</text>
+    <text x="435" y="128" text-anchor="middle">public repository</text>
+    <text x="607" y="128" text-anchor="middle">1 to 2.5 MB</text>
+  </g>
+
+  <!-- the review loop, drawn under the row -->
+  <g class="wire cut">
+    <path d="M607 138V176H435" marker-end="url(#mkArch)"/>
+  </g>
+  <g class="node holder"><rect x="255" y="162" width="180" height="48" rx="6"/></g>
+  <g class="label"><text x="345" y="183">A person reviews</text></g>
+  <g class="lane-note"><text x="345" y="198" text-anchor="middle">review text merges by id</text></g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw view"></i>what a project already has</span>
+  <span><i class="sw yellow"></i>one for each project</span>
+  <span><i class="sw core"></i>the same for everyone</span>
+  <span><i class="sw lime"></i>what a person gets</span>
+</div>
