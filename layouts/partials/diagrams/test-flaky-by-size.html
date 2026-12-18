@@ -1,0 +1,23 @@
+{{- /* Flaky tests by size at Google, one week, from the 2017 Google Testing Blog
+       post cited in the article. Bars are to scale, 13 units for one percent. */ -}}
+<div class="stage">
+<svg viewBox="0 0 820 166" role="img" aria-label="A bar chart of the share of flaky tests in one week at Google. Small tests 0.5 percent, medium tests 1.6 percent, large tests 14 percent.">
+  <g class="band">
+    <rect x="6" y="10" width="808" height="44" rx="6"/>
+    <rect x="6" y="60" width="808" height="44" rx="6"/>
+    <rect x="6" y="110" width="808" height="44" rx="6"/>
+  </g>
+  <g class="lane"><text x="18" y="37">Small tests</text></g>
+  <g class="gate"><rect x="130" y="20" width="7" height="24" rx="3"/></g>
+  <g class="lane"><text x="149" y="37">0.5%</text></g>
+  <g class="lane"><text x="18" y="87">Medium tests</text></g>
+  <g class="gate"><rect x="130" y="70" width="21" height="24" rx="3"/></g>
+  <g class="lane"><text x="163" y="87">1.6%</text></g>
+  <g class="lane"><text x="18" y="137">Large tests</text></g>
+  <g class="gate"><rect x="130" y="120" width="182" height="24" rx="3"/></g>
+  <g class="lane"><text x="324" y="137">14%</text></g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sq on"></i>share of tests that were flaky in one week</span>
+</div>

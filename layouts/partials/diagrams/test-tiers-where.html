@@ -1,0 +1,71 @@
+{{- /* Where each layer runs. Four rows are the four moments a check can run,
+       seven columns are the layers. A yellow square means the layer runs then.
+       A pull request runs only the journeys that block a merge. The times are
+       budgets, none is measured. */ -}}
+<div class="stage">
+<svg viewBox="0 0 820 284" role="img" aria-label="A grid of four rows and seven columns. While coding, static, logic and screen tests run, under 60 seconds. A pull request runs every layer except person, with few journeys, under 10 minutes. After the merge, all service and journey tests run. Before release, a person checks the changed screens.">
+  <g class="band">
+    <rect x="6" y="46" width="808" height="52" rx="6"/>
+    <rect x="6" y="104" width="808" height="52" rx="6"/>
+    <rect x="6" y="162" width="808" height="52" rx="6"/>
+    <rect x="6" y="220" width="808" height="52" rx="6"/>
+  </g>
+  <g class="lane-note">
+    <text x="270" y="30" text-anchor="middle">static</text>
+    <text x="350" y="30" text-anchor="middle">logic</text>
+    <text x="430" y="30" text-anchor="middle">service</text>
+    <text x="510" y="30" text-anchor="middle">contract</text>
+    <text x="590" y="30" text-anchor="middle">screen</text>
+    <text x="670" y="30" text-anchor="middle">journey</text>
+    <text x="750" y="30" text-anchor="middle">person</text>
+  </g>
+  <g class="lane">
+    <text x="18" y="70">While coding</text>
+    <text x="18" y="128">Pull request</text>
+    <text x="18" y="186">After the merge</text>
+    <text x="18" y="244">Before release</text>
+  </g>
+  <g class="lane-note">
+    <text x="18" y="84">changed area, under 60 s</text>
+    <text x="18" y="142">few journeys, under 10 min</text>
+    <text x="18" y="200">all services, all journeys</text>
+    <text x="18" y="258">changed screens</text>
+  </g>
+  <g class="gate off">
+    <rect x="418" y="60" width="24" height="24" rx="3"/>
+    <rect x="498" y="60" width="24" height="24" rx="3"/>
+    <rect x="658" y="60" width="24" height="24" rx="3"/>
+    <rect x="738" y="60" width="24" height="24" rx="3"/>
+    <rect x="738" y="118" width="24" height="24" rx="3"/>
+    <rect x="258" y="176" width="24" height="24" rx="3"/>
+    <rect x="338" y="176" width="24" height="24" rx="3"/>
+    <rect x="498" y="176" width="24" height="24" rx="3"/>
+    <rect x="578" y="176" width="24" height="24" rx="3"/>
+    <rect x="738" y="176" width="24" height="24" rx="3"/>
+    <rect x="258" y="234" width="24" height="24" rx="3"/>
+    <rect x="338" y="234" width="24" height="24" rx="3"/>
+    <rect x="418" y="234" width="24" height="24" rx="3"/>
+    <rect x="498" y="234" width="24" height="24" rx="3"/>
+    <rect x="578" y="234" width="24" height="24" rx="3"/>
+    <rect x="658" y="234" width="24" height="24" rx="3"/>
+  </g>
+  <g class="gate">
+    <rect x="258" y="60" width="24" height="24" rx="3"/>
+    <rect x="338" y="60" width="24" height="24" rx="3"/>
+    <rect x="578" y="60" width="24" height="24" rx="3"/>
+    <rect x="258" y="118" width="24" height="24" rx="3"/>
+    <rect x="338" y="118" width="24" height="24" rx="3"/>
+    <rect x="418" y="118" width="24" height="24" rx="3"/>
+    <rect x="498" y="118" width="24" height="24" rx="3"/>
+    <rect x="578" y="118" width="24" height="24" rx="3"/>
+    <rect x="658" y="118" width="24" height="24" rx="3"/>
+    <rect x="418" y="176" width="24" height="24" rx="3"/>
+    <rect x="658" y="176" width="24" height="24" rx="3"/>
+    <rect x="738" y="234" width="24" height="24" rx="3"/>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sq on"></i>the layer runs at that moment</span>
+  <span><i class="sq"></i>it does not</span>
+</div>

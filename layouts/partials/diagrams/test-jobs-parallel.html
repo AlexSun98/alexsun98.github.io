@@ -1,0 +1,37 @@
+{{- /* The five pull request jobs on five machines. Bars are to scale, 18 units a minute.
+       The times are the targets from the article, not measurements. */ -}}
+<div class="stage">
+<svg viewBox="0 0 820 290" role="img" aria-label="Five runners start at the same time. Runner 1 runs static and contract in 3 minutes. Runner 2 runs logic in 3 minutes. Runner 3 runs screen in 5 minutes. Runner 4 runs service in 7 minutes. Runner 5 runs journey in 8 minutes. The pull request waits 8 minutes, the longest bar.">
+  <g class="lane"><text x="168" y="22">all start here</text></g>
+  <g class="band">
+    <rect x="6" y="34" width="808" height="44" rx="6"/>
+    <rect x="6" y="84" width="808" height="44" rx="6"/>
+    <rect x="6" y="134" width="808" height="44" rx="6"/>
+    <rect x="6" y="184" width="808" height="44" rx="6"/>
+    <rect x="6" y="234" width="808" height="44" rx="6"/>
+  </g>
+  <g class="lane"><text x="16" y="53">Runner 1</text></g>
+  <g class="lane"><text x="16" y="69">Static and contract</text></g>
+  <g class="gate"><rect x="168" y="44" width="54" height="24" rx="3"/></g>
+  <g class="lane"><text x="232" y="61">3 min</text></g>
+  <g class="lane"><text x="16" y="103">Runner 2</text></g>
+  <g class="lane"><text x="16" y="119">Logic</text></g>
+  <g class="gate"><rect x="168" y="94" width="54" height="24" rx="3"/></g>
+  <g class="lane"><text x="232" y="111">3 min</text></g>
+  <g class="lane"><text x="16" y="153">Runner 3</text></g>
+  <g class="lane"><text x="16" y="169">Screen</text></g>
+  <g class="gate"><rect x="168" y="144" width="90" height="24" rx="3"/></g>
+  <g class="lane"><text x="268" y="161">5 min</text></g>
+  <g class="lane"><text x="16" y="203">Runner 4</text></g>
+  <g class="lane"><text x="16" y="219">Service</text></g>
+  <g class="gate"><rect x="168" y="194" width="126" height="24" rx="3"/></g>
+  <g class="lane"><text x="304" y="211">7 min</text></g>
+  <g class="lane"><text x="16" y="253">Runner 5</text></g>
+  <g class="lane"><text x="16" y="269">Journey</text></g>
+  <g class="gate"><rect x="168" y="244" width="144" height="24" rx="3"/></g>
+  <g class="lane"><text x="322" y="261">8 min</text></g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sq on"></i>time target for one job</span>
+</div>
