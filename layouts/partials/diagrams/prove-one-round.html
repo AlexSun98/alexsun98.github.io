@@ -1,0 +1,49 @@
+{{- /* One round of self verification. A person freezes the criteria once.
+       Then each round runs preflight, sign in, data, states and the report
+       with no model call, and ends in an exit code. The before run plays the
+       same checks on the old code. 0 is a pass for the reviewer, 1 is a
+       finding for the builder and starts the next round, 2 means the proof is
+       missing and a person decides. */ -}}
+<div class="stage">
+<svg viewBox="0 0 720 296" role="img" aria-label="A person freezes the criteria. Then one round runs preflight, sign in, data through the API, the screens and the report, with no model call, and ends in an exit code. A before run plays the same checks on the old code and feeds the report. Exit 0 is a pass and a reviewer reads the report. Exit 1 is a fail and the agent fixes it, which starts the next round. Exit 2 means the proof is missing and a person decides.">
+  <rect class="fate good" x="114" y="42" width="498" height="60" rx="8"/>
+  <g class="lane-note"><text x="122" y="34" style="font-size:11px">one round, no model call</text></g>
+  <g class="wire">
+    <path d="M106 72H118M604 72H626"/>
+    <path d="M669 96V190M280 190H669M280 190V206M440 190V206M625 190V206"/>
+    <path d="M526 148H559V104"/><path d="M554 111L559 104L564 111"/>
+    <path d="M440 246V272H160V104"/><path d="M155 111L160 104L165 111"/>
+  </g>
+  <g class="node holder"><rect x="10" y="48" width="96" height="48" rx="6"/></g>
+  <g class="node"><rect x="122" y="48" width="90" height="48" rx="6"/><rect x="220" y="48" width="90" height="48" rx="6"/><rect x="318" y="48" width="90" height="48" rx="6"/><rect x="416" y="48" width="90" height="48" rx="6"/><rect x="514" y="48" width="90" height="48" rx="6"/></g>
+  <g class="node core"><rect x="626" y="48" width="86" height="48" rx="6"/></g>
+  <g class="label"><text x="58" y="68">Freeze</text><text x="167" y="68">Preflight</text><text x="265" y="68">Sign in</text><text x="363" y="68">Data</text><text x="461" y="68">Screens</text><text x="559" y="68">Report</text></g>
+  <g class="label on-dark"><text x="669" y="68">Exit code</text></g>
+  <g class="lane-note"><text x="58" y="85" text-anchor="middle" style="font-size:11px">by a person</text><text x="167" y="85" text-anchor="middle" style="font-size:11px">right build?</text><text x="265" y="85" text-anchor="middle" style="font-size:11px">once a round</text><text x="363" y="85" text-anchor="middle" style="font-size:11px">by the API</text><text x="461" y="85" text-anchor="middle" style="font-size:11px">in parallel</text><text x="559" y="85" text-anchor="middle" style="font-size:11px">screenshots</text></g>
+  <text x="669" y="85" text-anchor="middle" style="font-size:11px;fill:#fdfcf5;font-family:'JetBrains Mono',monospace">0, 1 or 2</text>
+  <g class="node"><rect x="430" y="126" width="96" height="44" rx="6"/></g>
+  <g class="label"><text x="478" y="145">Before run</text></g>
+  <g class="lane-note">
+    <text x="478" y="161" text-anchor="middle" style="font-size:11px">old code</text>
+    <text x="418" y="144" text-anchor="end" style="font-size:11px">if it passes on both,</text>
+    <text x="418" y="158" text-anchor="end" style="font-size:11px">cannot tell, exit 2</text>
+  </g>
+  <g class="node view"><rect x="216" y="206" width="128" height="40" rx="6"/></g>
+  <g class="node agent"><rect x="376" y="206" width="128" height="40" rx="6"/></g>
+  <g class="node holder"><rect x="562" y="206" width="126" height="40" rx="6"/></g>
+  <g class="label"><text x="280" y="223">0 Pass</text><text x="440" y="223">1 Fail</text><text x="625" y="223">2 Not run</text></g>
+  <g class="lane-note">
+    <text x="280" y="238" text-anchor="middle" style="font-size:11px">a reviewer reads</text>
+    <text x="440" y="238" text-anchor="middle" style="font-size:11px">the agent fixes</text>
+    <text x="625" y="238" text-anchor="middle" style="font-size:11px">a person decides</text>
+    <text x="170" y="288" style="font-size:11px">next round</text>
+  </g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw yellow"></i>a person decides</span>
+  <span><i class="sw lime"></i>the agent acts</span>
+  <span><i class="sw sky"></i>a reviewer reads</span>
+  <span><i class="sw core"></i>the result</span>
+  <span><i class="fr good"></i>one round</span>
+</div>

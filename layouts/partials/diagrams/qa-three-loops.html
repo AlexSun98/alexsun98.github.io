@@ -1,0 +1,61 @@
+{{- /* The three loops of the QA architecture. Each loop has three steps set
+       evenly on it, its moment and its owner above it. A solid arrow is a hand
+       over. A dotted line is a failure going back, a bug to the change and a
+       changed need to the agreement. Text is 11px or larger so it stays above
+       9px when the stage scrolls at 600px. */ -}}
+<div class="stage">
+<svg viewBox="0 0 720 300" role="img" aria-label="Three loops from left to right, each one repeating. Agree it runs before the build and a person agrees it. It asks what should this change do. The agent drafts, a person reviews, the review merges. Prove it runs for each change, the agent runs it and a person reads the result. It asks does it do what its ticket asks. The agent builds, a round of checks runs, the agent fixes. Keep it green runs on every pull request, the team owns it and it lives in the repo. It asks does the product still work. A pull request runs the light layers and the merge runs everything. Agree it hands the criteria and their ids to Prove it, and the screen and journey criteria to Keep it green. Prove it and Keep it green hand work both ways. Kept tests go to Keep it green, and test data comes back to Prove it. When the suite fails, a bug goes back to Prove it and a changed need goes back to Agree it.">
+  <g class="wire"><path d="M120 32V22H600V31"/><path d="M595 26L600 32L605 26"/></g>
+  <g class="lane-note"><text x="360" y="15" text-anchor="middle" style="font-size:11px;fill:var(--ink)">screen and journey criteria become tests</text></g>
+  <g class="wire"><path d="M197 150H282"/><path d="M276 145L283 150L276 155"/></g>
+  <g class="lane-note"><text x="240" y="142" text-anchor="middle" style="font-size:11px;fill:var(--ink)">criteria</text><text x="240" y="166" text-anchor="middle" style="font-size:11px;fill:var(--ink)">and ids</text></g>
+  <g class="wire"><path d="M437 142H522"/><path d="M516 137L523 142L516 147"/><path d="M523 164H438"/><path d="M444 159L437 164L444 169"/></g>
+  <g class="lane-note"><text x="480" y="135" text-anchor="middle" style="font-size:11px;fill:var(--ink)">kept tests</text><text x="480" y="157" text-anchor="middle" style="font-size:11px;fill:var(--ink)">test data</text></g>
+  <g class="wire cut"><path d="M592 236V250H360V240"/><path d="M608 236V276H120V240"/></g>
+  <path d="M354 243L360 234L366 243Z" fill="var(--line)"/><path d="M114 243L120 234L126 243Z" fill="var(--line)"/>
+  <g class="lane-note"><text x="476" y="265" text-anchor="middle" style="font-size:11px;fill:var(--ink)">suite fails, a bug</text><text x="360" y="292" text-anchor="middle" style="font-size:11px;fill:var(--ink)">suite fails, the need has changed</text></g>
+  <g class="lane"><text x="120" y="48" text-anchor="middle">Before the build</text></g>
+  <g class="lane-note"><text x="120" y="64" text-anchor="middle" style="font-size:11px;fill:var(--ink)">a person agrees it</text></g>
+  <circle cx="120" cy="158" r="68" fill="var(--paper)" stroke="var(--line)" stroke-width="7.5"/>
+  <circle cx="120" cy="158" r="68" fill="none" stroke="var(--yellow)" stroke-width="5"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(178.9 124.0) rotate(60)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(120.0 226.0) rotate(180)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(61.1 124.0) rotate(300)"/>
+  <g class="label"><text x="120" y="140" style="font-size:13px">Agree it</text></g>
+  <g class="lane-note"><text x="120" y="157" text-anchor="middle" style="font-size:11px;fill:var(--ink)">What should</text><text x="120" y="171" text-anchor="middle" style="font-size:11px;fill:var(--ink)">this change do?</text></g>
+  <g class="pill"><rect x="65.0" y="80.0" width="110" height="20" rx="10"/><text x="120.0" y="93.8" style="font-size:11px">agent drafts</text></g>
+  <g class="pill"><rect x="123.9" y="182.0" width="110" height="20" rx="10"/><text x="178.9" y="195.8" style="font-size:11px">person reviews</text></g>
+  <g class="pill"><rect x="6.1" y="182.0" width="110" height="20" rx="10"/><text x="61.1" y="195.8" style="font-size:11px">review merges</text></g>
+  <g class="lane"><text x="360" y="48" text-anchor="middle">For each change</text></g>
+  <g class="lane-note"><text x="360" y="64" text-anchor="middle" style="font-size:11px;fill:var(--ink)">agent runs, person reads</text></g>
+  <circle cx="360" cy="158" r="68" fill="var(--paper)" stroke="var(--line)" stroke-width="7.5"/>
+  <circle cx="360" cy="158" r="68" fill="none" stroke="var(--lime)" stroke-width="5"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(418.9 124.0) rotate(60)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(360.0 226.0) rotate(180)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(301.1 124.0) rotate(300)"/>
+  <g class="label"><text x="360" y="140" style="font-size:13px">Prove it</text></g>
+  <g class="lane-note"><text x="360" y="157" text-anchor="middle" style="font-size:11px;fill:var(--ink)">Does it do what</text><text x="360" y="171" text-anchor="middle" style="font-size:11px;fill:var(--ink)">its ticket asks?</text></g>
+  <g class="pill"><rect x="305.0" y="80.0" width="110" height="20" rx="10"/><text x="360.0" y="93.8" style="font-size:11px">agent builds</text></g>
+  <g class="pill"><rect x="363.9" y="182.0" width="110" height="20" rx="10"/><text x="418.9" y="195.8" style="font-size:11px">round of checks</text></g>
+  <g class="pill"><rect x="246.1" y="182.0" width="110" height="20" rx="10"/><text x="301.1" y="195.8" style="font-size:11px">agent fixes</text></g>
+  <g class="lane"><text x="600" y="48" text-anchor="middle">On every pull request</text></g>
+  <g class="lane-note"><text x="600" y="64" text-anchor="middle" style="font-size:11px;fill:var(--ink)">team owns, lives in repo</text></g>
+  <circle cx="600" cy="158" r="68" fill="var(--paper)" stroke="var(--line)" stroke-width="7.5"/>
+  <circle cx="600" cy="158" r="68" fill="none" stroke="var(--sky)" stroke-width="5"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(658.9 124.0) rotate(60)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(600.0 226.0) rotate(180)"/>
+  <path d="M-6 -6L7 0L-6 6Z" fill="var(--line)" transform="translate(541.1 124.0) rotate(300)"/>
+  <g class="label"><text x="600" y="140" style="font-size:13px">Keep it green</text></g>
+  <g class="lane-note"><text x="600" y="157" text-anchor="middle" style="font-size:11px;fill:var(--ink)">Does the product</text><text x="600" y="171" text-anchor="middle" style="font-size:11px;fill:var(--ink)">still work?</text></g>
+  <g class="pill"><rect x="545.0" y="80.0" width="110" height="20" rx="10"/><text x="600.0" y="93.8" style="font-size:11px">pull request</text></g>
+  <g class="pill"><rect x="603.9" y="182.0" width="110" height="20" rx="10"/><text x="658.9" y="195.8" style="font-size:11px">light layers</text></g>
+  <g class="pill"><rect x="486.1" y="182.0" width="110" height="20" rx="10"/><text x="541.1" y="195.8" style="font-size:11px">merge, full run</text></g>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw yellow"></i>a person decides</span>
+  <span><i class="sw lime"></i>an agent runs it</span>
+  <span><i class="sw sky"></i>the team's suite</span>
+  <span><i class="ln"></i>hand over</span>
+  <span><i class="ln cut"></i>a failure goes back</span>
+</div>

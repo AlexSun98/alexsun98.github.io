@@ -1,0 +1,30 @@
+{{- /* Ten minutes as a budget. The top bar is the target, drawn to scale. The
+       small first part is one real round, opened up in the bar below on its own
+       scale. The rest has not been timed, so it is a dashed frame with no split. */ -}}
+<div class="stage">
+<svg viewBox="0 0 720 214" role="img" aria-label="Two bars. The top bar is the ten minute target. One round of checks fills about an eighth of it. The rest is for updating the running copy and for fix rounds, and has not been timed. The lower bar opens up that one round, on a different scale. Checking the right code is running took 13 seconds, sign in 36, test data 15, and the screens 6, which is 70 seconds in all.">
+  <text x="24.0" y="24" text-anchor="start" style="font-size:12px;fill:var(--ink);font-weight:700">The target, ten minutes</text>
+  <rect x="24" y="34" width="672" height="44" rx="6" fill="rgba(181,242,106,0.22)" stroke="#3f8f1f" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="24" y="34" width="79.0" height="44" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text x="63.5" y="60" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">one round</text>
+  <text x="399.5" y="53" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">room to update the running copy, and for fix rounds</text>
+  <text x="399.5" y="69" text-anchor="middle" style="font-size:11px;fill:var(--ink)">not timed yet, and it depends on your build</text>
+  <g class="wire cut"><path d="M24 82V124"/><path d="M103.0 82L696 124"/></g>
+  <text x="36.0" y="116" text-anchor="start" style="font-size:12px;fill:var(--ink);font-weight:700">One real round, opened up</text>
+  <rect x="24.0" y="130" width="125.4" height="48" fill="var(--sky)" stroke="var(--line)" stroke-width="2"/>
+  <text x="86.7" y="151" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">right code?</text><text x="86.7" y="167" text-anchor="middle" style="font-size:11px;fill:var(--ink)">13 s</text>
+  <rect x="149.4" y="130" width="340.8" height="48" fill="var(--coral-soft)" stroke="var(--line)" stroke-width="2"/>
+  <text x="319.8" y="151" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">sign in</text><text x="319.8" y="167" text-anchor="middle" style="font-size:11px;fill:var(--ink)">36 s</text>
+  <rect x="490.2" y="130" width="145.5" height="48" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/>
+  <text x="562.9" y="151" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">test data</text><text x="562.9" y="167" text-anchor="middle" style="font-size:11px;fill:var(--ink)">15 s</text>
+  <rect x="635.7" y="130" width="60.3" height="48" fill="var(--lime)" stroke="var(--line)" stroke-width="2"/>
+  <text x="665.8" y="151" text-anchor="middle" style="font-size:11px;fill:var(--ink);font-weight:700">screens</text><text x="665.8" y="167" text-anchor="middle" style="font-size:11px;fill:var(--ink)">6 s</text>
+  <text x="24.0" y="200" text-anchor="start" style="font-size:11px;fill:var(--ink)">One sample, 9 checks, on a product that was already running. The two bars use different scales.</text>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="fr good"></i>the budget</span>
+  <span><i class="sw coral"></i>the slowest part</span>
+  <span><i class="sw yellow"></i>test data</span>
+  <span><i class="sw lime"></i>the checks themselves</span>
+</div>
