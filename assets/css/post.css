@@ -963,6 +963,7 @@
   font-size: 12px;
   font-weight: 700;
 }
+.md .rules-1 ol { grid-template-columns: 1fr; }
 @media (max-width: 640px) {
   .md .rules ol { grid-template-columns: 1fr; }
 }
