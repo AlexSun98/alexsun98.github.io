@@ -56,7 +56,7 @@ A ***screen spec*** is the requirements for one screen, and in Meerkat it sits b
 
 A dot on the badge means a decision is still open. The reviewer answers it on the card, or marks the function `Looks right`. ==Navigation and review are never this easy, because every function is one numbered click from its spec.==
 
-An agent can walk the numbers too. For each number it reads the criteria, runs only the checks that carry those ids, and saves one piece of evidence under the same id. ==The same numbers that guide a reviewer let an agent prove a change works in a way that is deterministic, efficient and performant.== The ids are fixed, so the walk should repeat the same way. I will talk more about it in an incoming post, Tests that people and agents will actually run.
+An agent can walk the numbers too. For each number it reads the criteria, runs only the checks that carry those ids, and saves one piece of evidence under the same id. ==The same numbers that guide a reviewer let an agent prove a change works in a way that is deterministic, efficient and performant.== The ids are fixed, so the walk should repeat the same way. I cover that walk in [Proof before review](/posts/prove-the-change-before-review/).
 
 {{< diagram "meerkat-page" "An example, not a screenshot. Click badge 2 and the card of function 2 opens in the spec panel. The dot on the badge says that function still has an open decision." >}}
 
