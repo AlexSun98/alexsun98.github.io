@@ -2,7 +2,7 @@
 title: "Now"
 layout: "now"
 date: 2026-07-24
-lastmod: 2026-11-29
+lastmod: 2026-12-22
 ---
 
 The cards above are the whole story, updated whenever the focus shifts. When

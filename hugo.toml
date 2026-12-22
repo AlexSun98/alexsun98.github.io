@@ -143,21 +143,40 @@ title = "Alex's Blog"
     ]
   [[params.now]]
     label = "Writing"
-    text = "Lessons and gotchas from an agentic front end workflow"
-    points = [
-      "PRDs, mockups and design QA shift left, while Figma and pixel level alignment shift right",
-      "A few fixes and tools for the PRD and mockup work that charges an attention tax",
-      "Where we get e2e testing wrong, its trade offs, and why it is so slow",
-    ]
+    text = "Some tools that help reduce the attention burden"
   [[params.now]]
     label = "Reading"
-    text = "Agentic QA, verification engineering and dark factories"
+    text = "Some holiday books to relax with"
   [[params.now]]
     label = "Playing"
-    text = "Starship, and rounding up the farm animals in Mustr, my name for its role based SOPs"
+    text = "Swapping the keyboard for a kayak paddle"
 
   # Past versions of the cards above, newest first, shown at the foot of the
   # /now page. "from" and "to" are the dates the snapshot was current.
+  [[params.nowHistory]]
+    from = "2026-11-29"
+    to = "2026-12-22"
+    [[params.nowHistory.items]]
+      label = "Building"
+      text = "Make the Impossible Boring: the systems around AI models"
+      points = [
+        "Mirana, my personal agent",
+        "Mustr, an AI native builder's cockpit for running an agentic software factory",
+      ]
+    [[params.nowHistory.items]]
+      label = "Writing"
+      text = "Lessons and gotchas from an agentic front end workflow"
+      points = [
+        "PRDs, mockups and design QA shift left, while Figma and pixel level alignment shift right",
+        "A few fixes and tools for the PRD and mockup work that charges an attention tax",
+        "Where we get e2e testing wrong, its trade offs, and why it is so slow",
+      ]
+    [[params.nowHistory.items]]
+      label = "Reading"
+      text = "Agentic QA, verification engineering and dark factories"
+    [[params.nowHistory.items]]
+      label = "Playing"
+      text = "Starship, and rounding up the farm animals in Mustr, my name for its role based SOPs"
   [[params.nowHistory]]
     from = "2026-07-24"
     to = "2026-11-29"
